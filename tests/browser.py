@@ -1,0 +1,83 @@
+"""Run from the root after npm run build. No messages are sent."""
+import os, threading
+from functools import partial
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from playwright.sync_api import sync_playwright
+class Handler(SimpleHTTPRequestHandler):
+ def log_message(self,*args): pass
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory='dist'))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+root='http://127.0.0.1:'+str(server.server_port)
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.getenv('BASOLA_BROWSER'))
+ errors=[]
+ for w,h in [(320,568),(390,844),(844,390),(1024,768),(1440,900)]:
+  p=b.new_page(viewport=dict(width=w,height=h),is_mobile=w<980,has_touch=w<980,reduced_motion="reduce")
+  p.set_default_timeout(4500)
+  p.on('pageerror',lambda e: errors.append(str(e)))
+  p.route('https://**',lambda route:route.abort())
+  for path in Path('dist').rglob('index.html'):
+   url=root+'/'+path.relative_to('dist').as_posix()[:-10]
+   assert p.goto(url).ok
+   p.evaluate('document.fonts.ready')
+   assert p.evaluate('document.documentElement.scrollWidth')<=w,(w,url)
+   assert p.locator('h1').count()==1
+  for loc in ['/','/en/','/es/']:
+   p.goto(root+loc)
+   p.wait_for_selector('.journey.ready',state='attached')
+   assert p.locator('.logos img').count()==7
+   p.locator('#partner').scroll_into_view_if_needed()
+   p.wait_for_function("[...document.querySelectorAll('.logos img')].every(e=>e.naturalWidth)")
+   p.evaluate('window.scrollTo(0,0)')
+   if w<=980:
+    p.tap('#toggle')
+    assert p.evaluate('document.activeElement.closest("nav")!==null')
+    p.keyboard.press('Escape')
+    p.tap('#toggle')
+    p.tap('nav a[href$="#news"]')
+    p.wait_for_url(root+loc+'#news')
+    assert p.get_attribute('#toggle','aria-expanded')=='false'
+   p.locator('.story').first.click()
+   p.wait_for_selector('.endLinks')
+   assert 'sonnencent' in p.url
+   assert all('sonnencent' in e for e in p.locator('.languages a').evaluate_all('els=>els.map(e=>e.href)'))
+   p.locator('.endLinks a').first.click()
+   p.wait_for_url(root+loc+'#news')
+   p.wait_for_function("Math.abs(document.getElementById('news').getBoundingClientRect().top)<80")
+   if w<=760:
+    assert p.locator('.people figure:visible').count()==6
+    p.click('.allPeople')
+    assert p.locator('.people figure:visible').count()==15
+    p.click('.allPeople')
+   for i in range(5):
+    p.locator('.controls button').nth(i).click()
+    assert p.locator('.chapter').nth(i).is_visible()
+   p.click('#fach summary')
+   assert p.locator('#fach p').first.is_visible()
+   p.click('.milestones summary')
+   assert p.locator('.milestones a:visible').count()>=4
+   for a in p.locator('.option').all():
+    a.click()
+    assert p.input_value('select')==a.get_attribute('data-key')
+   assert p.get_attribute('.notice','target')=='_blank'
+   assert not p.evaluate('document.querySelector("form").checkValidity()')
+   p.fill('[name=name]','Test');p.fill('textarea','Test');p.fill('[type=email]','test@example.org')
+   assert p.evaluate('document.querySelector("form").checkValidity()')
+   p.goto(root+loc+'?sent=1#contact')
+   p.wait_for_selector('.thanks')
+  p.close()
+  print(w,'OK',flush=True)
+ for w,h in [(390,844),(1440,900)]:
+  p=b.new_page(viewport=dict(width=w,height=h))
+  p.on('pageerror',lambda e: errors.append(str(e)))
+  p.goto(root+'/#idee')
+  p.wait_for_selector('.journey.ready')
+  for i in range(5):
+   p.locator('.controls button').nth(i).click()
+   p.wait_for_timeout(100)
+   assert p.locator('.chapter').nth(i).is_visible()
+  p.close()
+ assert not errors,errors
+ b.close()
+server.shutdown()

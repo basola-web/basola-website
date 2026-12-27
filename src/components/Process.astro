@@ -1,7 +1,8 @@
 ---
 import Plant from "./Plant.astro";
 import "../styles/process.css";
-const { t } = Astro.props;
+import { ui } from "../labels";
+const { t, lang } = Astro.props;
 ---
 
 <section id="idee" aria-labelledby="processTitle">
@@ -9,7 +10,8 @@ const { t } = Astro.props;
     <div class="stage">
       <div class="wrap storyHead">
         <p class="label">02 &nbsp; / &nbsp; {t.solution[0]}</p><a
-          href="#fortschritt">{t.nav[2]} ↓</a>
+          href="#fortschritt">{t.nav[2]} ↓</a
+        >
       </div>
       <div class="wrap showcase">
         <div class="processTitle">
@@ -29,14 +31,22 @@ const { t } = Astro.props;
         </div>
         <figure><Plant t={t} /><figcaption>{t.diagram}</figcaption></figure>
       </div>
-      <div class="wrap controls" role="group" aria-label={t.solution[0]}>
-        {
-          t.steps.map((name, i) => (
-            <button type="button" aria-label={name} aria-pressed={i === 0}>
-              <span>0{i + 1}</span> <b>{name}</b>
-            </button>
-          ))
-        }
+      <div class="wrap stepNav">
+        <div class="hint">
+          <span>{ui[lang as keyof typeof ui].hint}</span><span
+            >{ui[lang as keyof typeof ui].tap}</span
+          >
+          <output>01 / 05</output>
+        </div>
+        <div class="controls" role="group" aria-label={t.solution[0]}>
+          {
+            t.steps.map((name, i) => (
+              <button type="button" aria-label={name} aria-pressed={i === 0}>
+                <span>0{i + 1}</span> <b>{name}</b>
+              </button>
+            ))
+          }
+        </div>
       </div>
     </div>
   </div>

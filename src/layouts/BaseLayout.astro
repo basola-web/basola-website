@@ -1,5 +1,7 @@
 ---
 import "../styles/site.css";
+import "../styles/navigation.css";
+import { ui } from "../labels";
 const {
   lang = "de",
   t,
@@ -20,7 +22,28 @@ const [imprint, privacy, imprintURL, privacyURL] =
           "/es/politica-de-privacidad/",
         ]
       : ["Imprint", "Privacy", "/en/imprint/", "/en/privacy-policy/"];
+const u = ui[lang as keyof typeof ui];
 const sections = ["warum", "idee", "fortschritt", "team"];
+const page = Astro.url.pathname.replace(/\/?$/, "/");
+const article = page.match(/^\/news\/(.+)\/$/)?.[1]?.replace(/-(en|es)$/, "");
+function translation(l: string) {
+  const base = l === "de" ? "/" : "/" + l + "/";
+  if (home) return base;
+  if (article) return "/news/" + article + (l === "de" ? "" : "-" + l) + "/";
+  if (page === privacyURL)
+    return l === "de"
+      ? "/de/datenschutz/"
+      : l === "es"
+        ? "/es/politica-de-privacidad/"
+        : "/en/privacy-policy/";
+  if (page === imprintURL)
+    return l === "de"
+      ? "/de/impressum/"
+      : l === "es"
+        ? "/es/aviso-legal/"
+        : "/en/imprint/";
+  return base + "news/";
+}
 ---
 
 <!doctype html>
@@ -55,7 +78,8 @@ const sections = ["warum", "idee", "fortschritt", "team"];
     />
   </head>
   <body class:list={{ home }}>
-    <header id="top">
+    <div id="top"></div><a class="skip" href="#main">{u.skip}</a>
+    <header>
       <div class="wrap bar">
         <a class="brand" href={root}
           ><img
@@ -66,15 +90,20 @@ const sections = ["warum", "idee", "fortschritt", "team"];
           /></a
         >
         <nav id="menu">
+          <a class="smallonly" href={root}>{u.home}</a>
           {sections.map((s, i) => <a href={root + "#" + s}>{t.nav[i]}</a>)}<a
-            class="smallonly"
-            href={root + "#mitmachen"}>{t.nav[4]}</a>
+            class="joinMenu"
+            href={root + "#mitmachen"}>{t.nav[4]}</a
+          >
+          <a href={root + "#news"}>{t.news.title}</a>
+          <a class="smallonly" href={root + "#partner"}>{u.partners}</a>
+          <a class="smallonly" href={root + "#contact"}>{t.contact.eyebrow}</a>
         </nav>
         <div class="languages">
           {
             ["de", "en", "es"].map((l) => (
               <a
-                href={l === "de" ? "/" : "/" + l + "/"}
+                href={translation(l)}
                 aria-current={lang === l ? "page" : undefined}
                 hreflang={l}
               >
@@ -83,8 +112,8 @@ const sections = ["warum", "idee", "fortschritt", "team"];
             ))
           }
         </div>
-        <a class="pill navjoin" href={root + "#mitmachen"}
-          >{t.nav[4]}
+        <a class="pill navjoin" href={root + "#contact"}
+          >{t.contact.eyebrow}
           <span
             ><svg
               aria-hidden="true"
@@ -103,18 +132,23 @@ const sections = ["warum", "idee", "fortschritt", "team"];
           id="toggle"
           aria-expanded="false"
           aria-label={t.start[4]}
+          data-open={t.start[4]}
+          data-close={u.close}
           aria-controls="menu"><i></i><i></i></button
         >
       </div>
     </header>
-    <main class={mainClass}><slot /></main>
+    {article && <div id="readbar" />}
+    <main id="main" class={mainClass}><slot /></main>
     <footer>
       <div class="wrap">
         <a class="brand" href={root}
           ><img src="/assets/basola_logo.png" alt="BASOLA" /></a
-        ><span>Enactus Karlsruhe e.V.</span><a href="https://www.linkedin.com/company/basola/">LinkedIn ↗</a><a href={imprintURL}>{imprint}</a><a
-          href={privacyURL}>{privacy}</a
-        ><a href="#top" aria-label="Top"
+        ><span>Enactus Karlsruhe e.V.</span><a
+          href="https://www.linkedin.com/company/basola/">LinkedIn ↗</a
+        ><a href={imprintURL}>{imprint}</a><a href={privacyURL}>{privacy}</a><a
+          href="#top"
+          aria-label="Top"
           ><svg
             aria-hidden="true"
             width="21"
@@ -125,27 +159,10 @@ const sections = ["warum", "idee", "fortschritt", "team"];
             stroke-width="1.8"
             ><path transform="rotate(-90 12 12)" d="M2 12H21M13 4l8 8-8 8"
             ></path></svg
-          ></a>
+          ></a
+        >
       </div>
     </footer>
-    <script>
-      const toggle = document.querySelector("#toggle")!;
-      const setMenu = (v: boolean) => {
-        document.body.classList.toggle("open", v);
-        toggle.setAttribute("aria-expanded", String(v));
-      };
-      toggle.addEventListener("click", () =>
-        setMenu(!document.body.classList.contains("open")),
-      );
-      document.addEventListener("click", (e) => {
-        if (!(e.target as Element).closest("#toggle")) setMenu(false);
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          setMenu(false);
-          (toggle as HTMLElement).focus();
-        }
-      });
-    </script>
+    <script src="../navigation.ts"></script>
   </body>
 </html>

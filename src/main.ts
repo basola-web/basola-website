@@ -38,3 +38,31 @@ if ("IntersectionObserver" in window) {
   );
   document.querySelectorAll("[data-in]").forEach((e) => io.observe(e));
 }
+
+const team = document.getElementById("team")!;
+const more = team.querySelector<HTMLButtonElement>(".allPeople")!;
+const expandText = more.textContent;
+team.classList.add("expandable");
+more.onclick = () => {
+  const expanded = team.classList.toggle("expanded");
+  more.setAttribute("aria-expanded", String(expanded));
+  more.textContent = expanded ? more.dataset.less! : expandText;
+  if (!expanded) more.scrollIntoView({ block: "center", behavior: "instant" });
+};
+const form = document.querySelector("form")!;
+const submit = form.querySelector("button")!;
+const normal = submit.innerHTML;
+form.addEventListener("submit", () => {
+  submit.textContent = submit.dataset.send!;
+  submit.disabled = true;
+});
+addEventListener("pageshow", () => {
+  submit.disabled = false;
+  submit.innerHTML = normal;
+});
+if (new URLSearchParams(location.search).get("sent") === "1") {
+  const thanks = document.querySelector<HTMLElement>(".thanks")!;
+  thanks.hidden = false;
+  thanks.focus({ preventScroll: true });
+  history.replaceState(null, "", location.pathname + "#contact");
+}

@@ -1,4 +1,5 @@
 ---
+milestone: true
 title: "🥇 National Champion iTwin4Good Challenge & 2nd Place Worldwide"
 date: "2025-08-19"
 lang: "en"

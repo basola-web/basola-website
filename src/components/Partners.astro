@@ -3,7 +3,10 @@ const { lang } = Astro.props as { lang: "de" | "en" | "es" };
 const [heading, program] = {
   de: ["Partner und Förderer", "Gefördert durch das EWS-Sonnencent-Programm"],
   en: ["Partners and funders", "Supported by the EWS Sonnencent programme"],
-  es: ["Entidades colaboradoras y financiadoras", "Con el apoyo del programa Sonnencent de EWS"]
+  es: [
+    "Entidades colaboradoras y financiadoras",
+    "Con el apoyo del programa Sonnencent de EWS",
+  ],
 }[lang];
 const logos = [
   ["boreal_lights", "Boreal Light"],
@@ -11,27 +14,85 @@ const logos = [
   ["kit_gruenderschmiede", "KIT Gründerschmiede"],
   ["ngo_uramba", "NGO Uramba"],
   ["sena", "SENA"],
-  ["univalle", "Universidad del Valle"]
+  ["univalle", "Universidad del Valle"],
 ];
 ---
+
 <section id="partner" class="wrap supporters">
   <h2 class="label">{heading}</h2>
   <div class="logos">
-    {logos.map(([file, name]) => <img loading="lazy" decoding="async" src={`/assets/${file}_logo.png`} alt={name} />)}
-    <a class="fund" href="https://www.ews-schoenau.de/unser-foerderprogramm/projektfoerderung" title={program}>
-      <img loading="lazy" src="/assets/ews_logo.svg" alt={`Elektrizitätswerke Schönau – ${program}`} />
+    {
+      logos.map(([file, name]) => (
+        <img
+          loading="lazy"
+          decoding="async"
+          src={`/assets/${file}_logo.png`}
+          alt={name}
+        />
+      ))
+    }
+    <a
+      class="fund"
+      href="https://www.ews-schoenau.de/unser-foerderprogramm/projektfoerderung"
+      title={program}
+    >
+      <img
+        loading="lazy"
+        src="/assets/ews_logo.svg"
+        alt={`Elektrizitätswerke Schönau – ${program}`}
+      />
     </a>
   </div>
 </section>
 <style>
-  .supporters {border-top:1px solid var(--line);padding-block:clamp(40px,5vw,86px)}
-  .supporters h2 {font:750 12px/1.5 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin:0 0 32px}
-  .logos {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:32px 4%}
-  .logos > * {flex:0 0 10.85%}
-  .logos img {width:100%;height:clamp(54px,4.6vw,78px);object-fit:contain}
-  .logos > img {mix-blend-mode:multiply}
-  .fund {display:block}
-  .fund:hover {outline:1px solid var(--line);outline-offset:6px}
-  @media(max-width:1050px) {.logos > * {flex-basis:21%}}
-  @media(max-width:640px) {.logos {column-gap:10%} .logos > * {flex-basis:43%}}
+  .supporters {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(40px, 5vw, 86px);
+  }
+  .supporters h2 {
+    font:
+      750 12px/1.5 Manrope,
+      sans-serif;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    margin: 0 0 32px;
+  }
+  .logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 32px 4%;
+  }
+  .logos > * {
+    flex: 0 0 10.85%;
+  }
+  .logos img {
+    width: 100%;
+    height: clamp(54px, 4.6vw, 78px);
+    object-fit: contain;
+  }
+  .logos > img {
+    mix-blend-mode: multiply;
+  }
+  .fund {
+    display: block;
+  }
+  .fund:hover {
+    outline: 1px solid var(--line);
+    outline-offset: 6px;
+  }
+  @media (max-width: 1050px) {
+    .logos > * {
+      flex-basis: 21%;
+    }
+  }
+  @media (max-width: 640px) {
+    .logos {
+      column-gap: 10%;
+    }
+    .logos > * {
+      flex-basis: 43%;
+    }
+  }
 </style>

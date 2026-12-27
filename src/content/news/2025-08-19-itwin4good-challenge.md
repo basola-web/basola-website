@@ -1,4 +1,5 @@
 ---
+milestone: true
 title: 🥇 National Champion iTwin4Good-Challenge & 2. Platz weltweit
 date: "2025-08-19"
 summary: "Am 8. August haben wir bei den nationalen Vorausscheidungen der #iTwin4GoodChallenge im Münchner Office von Bentley Systems den 1. Platz geholt – inklusive 1.000 € Preisgeld."

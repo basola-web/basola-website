@@ -17,7 +17,9 @@ const items = (
             timeZone: "UTC",
           })}
         </time>
-        <strong>{data.title.replace(/^[🥇🥈]\s*/u, "")}</strong>
+        <strong style={"view-transition-name:story-" + id}>
+          {data.title.replace(/^[🥇🥈]\s*/u, "")}
+        </strong>
         <b>
           <svg
             aria-hidden="true"
@@ -36,9 +38,25 @@ const items = (
   ))
 }
 <a class="follow" href="https://www.linkedin.com/company/basola/">
-  {lang === "de" ? "BASOLA auf LinkedIn" : lang === "es" ? "BASOLA en LinkedIn" : "BASOLA on LinkedIn"} <span aria-hidden="true">↗</span>
+  {
+    lang === "de"
+      ? "BASOLA auf LinkedIn"
+      : lang === "es"
+        ? "BASOLA en LinkedIn"
+        : "BASOLA on LinkedIn"
+  }
+  <span aria-hidden="true">↗</span>
 </a>
 <style>
-  .follow { display:inline-block; padding-block:14px; color:var(--rust); font-size:16px; font-weight:700; }
-  .follow:hover { text-decoration:underline; text-underline-offset:4px; }
+  .follow {
+    display: inline-block;
+    padding-block: 14px;
+    color: var(--rust);
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .follow:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 </style>

@@ -1,4 +1,5 @@
 ---
+import { ui } from "../labels";
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 const portraits = import.meta.glob<{ default: ImageMetadata }>(
@@ -11,7 +12,17 @@ function portrait(src: string) {
   return portraits[key].default;
 }
 // These legacy portraits have a rounded brown frame baked into the image.
-const framed = new Set(["Friedrich_Heinen", "Lea_Bachmann", "Lilia", "Marike_Kardorff", "Paul", "Poloju", "Simon_Langner"].map(id => "/assets/Team/" + id + ".png"));
+const framed = new Set(
+  [
+    "Friedrich_Heinen",
+    "Lea_Bachmann",
+    "Lilia",
+    "Marike_Kardorff",
+    "Paul",
+    "Poloju",
+    "Simon_Langner",
+  ].map((id) => "/assets/Team/" + id + ".png"),
+);
 const { t, lang = "de" } = Astro.props;
 
 const teamMembers: Record<
@@ -249,21 +260,21 @@ const advisor = {
 
 <section id="team" class="wrap block">
   <p class="label">{t.label}</p><h2>{t.title}</h2>
-  <div class="people">
+  <div class="people" id="members">
     {
       [...team, advisor].map(({ name, role, image }) => (
         <figure>
           <>
             <div class:list={["portrait", { framed: framed.has(image) }]}>
-            <Image
-              src={portrait(image)}
-              width={280}
-              height={280}
-              widths={[160, 280, 380]}
-              sizes="(max-width:540px) 42vw, (max-width:900px) 25vw, 17vw"
-              alt=""
-              loading="lazy"
-            />
+              <Image
+                src={portrait(image)}
+                width={280}
+                height={280}
+                widths={[160, 280, 380]}
+                sizes="(max-width:540px) 42vw, (max-width:900px) 25vw, 17vw"
+                alt=""
+                loading="lazy"
+              />
             </div>
             <figcaption>
               {name}
@@ -274,6 +285,13 @@ const advisor = {
       ))
     }
   </div>
+  <button
+    class="allPeople"
+    aria-controls="members"
+    aria-expanded="false"
+    data-less={ui[lang as keyof typeof ui].less}
+    >{ui[lang as keyof typeof ui].more} (+{team.length - 5})</button
+  >
 </section>
 
 <style>

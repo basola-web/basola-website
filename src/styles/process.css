@@ -309,3 +309,103 @@
     font-size: clamp(36px, 4.2vw, 45px);
   }
 }
+.stepNav {
+  display: none;
+  margin-block: 0;
+}
+.ready .stepNav {
+  display: block;
+}
+.hint {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 10px;
+}
+.hint span:first-child {
+  display: none;
+}
+.hint output {
+  white-space: nowrap;
+  color: var(--rust);
+}
+.controls {
+  position: relative;
+}
+.controls:after {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  height: 3px;
+  width: var(--done, 20%);
+  background: var(--rust);
+  transition: width 0.34s;
+  pointer-events: none;
+}
+.controls button {
+  min-height: 44px;
+}
+.shutter {
+  display: none;
+  transform-box: fill-box;
+  transform-origin: top;
+}
+.level {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ready .shutter {
+    display: block;
+    transform: scaleY(0);
+  }
+  .ready.reveal .shutter {
+    animation: openPanel 1.15s cubic-bezier(0.5, 0, 0.2, 1) both;
+  }
+  .active .level {
+    animation: fillTank 2.8s both;
+  }
+  .active .heat {
+    animation: warm 1.25s alternate 3;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 630px) and (min-width: 345px) {
+  .ready:not(.short) .hint span:first-child {
+    display: inline;
+  }
+  .ready:not(.short) .hint span:nth-child(2) {
+    display: none;
+  }
+}
+@keyframes openPanel {
+  0%,
+  12% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0);
+  }
+}
+@keyframes fillTank {
+  from {
+    transform: scaleY(0.08);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes warm {
+  from {
+    stroke: #b36132;
+  }
+  to {
+    stroke: #ffac1b;
+    stroke-width: 11;
+  }
+}
+@media (max-width: 590px) {
+  .hint {
+    font-size: 12px;
+  }
+}

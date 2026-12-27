@@ -1,4 +1,5 @@
 ---
+milestone: true
 title: "Basola ist offiziell Enactus-Projekt (Gating)"
 date: "2025-02-19"
 lang: "de"

@@ -1,4 +1,5 @@
 ---
+milestone: true
 title: "🥈 2. Platz beim Ideenwettbewerb 2024 — der Startschuss für BASOLA"
 date: "2024-11-04"
 lang: "de"

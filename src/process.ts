@@ -13,6 +13,9 @@ let current = -1;
 function activate(i: number) {
   if (i === current) return;
   current = i;
+  stage.querySelector("output")!.textContent =
+    "0" + (i + 1) + " / 0" + buttons.length;
+  stage.style.setProperty("--done", ((i + 1) / buttons.length) * 100 + "%");
   buttons.forEach((b, j) => {
     b.setAttribute("aria-pressed", String(j === i));
     b.classList.toggle("past", j < i);
@@ -74,3 +77,18 @@ window.addEventListener("pageshow", measure);
 media.addEventListener("change", measure);
 document.fonts.ready.then(measure);
 measure();
+if ("IntersectionObserver" in window) {
+  const watch = new IntersectionObserver(
+    ([e]) => {
+      if (e.isIntersecting) {
+        journey.classList.add("reveal");
+        watch.disconnect();
+      }
+    },
+    { threshold: 0.28 },
+  );
+  watch.observe(stage.querySelector("figure")!);
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => journey.classList.remove("reveal")),
+  );
+}

@@ -1,26 +1,115 @@
 ---
 import { Image } from "astro:assets";
+import village from "../assets/village.webp";
 import olber from "../assets/Olber.png";
 const { lang } = Astro.props as { lang: "de" | "en" | "es" };
-const [quote,role] = {
-  de: ["„Mit einer Anlage zur Umwandlung von Plastikmüll in Kraftstoff könnte unsere Gemeinschaft das Müllproblem in den Küstenregionen und den Gemeinden lösen.“", "Bewohner und Unternehmer in Ladrilleros"],
-  en: ["“With a facility to convert plastic waste into fuel, our community could solve the waste problem in the coastal regions and villages.”", "Resident and entrepreneur in Ladrilleros"],
-  es: ["«Con una planta que convierta los residuos plásticos en combustible, nuestra comunidad podría resolver el problema de la basura en las regiones costeras y los pueblos.»", "Vecino y empresario de Ladrilleros"]
+const [quote, role] = {
+  de: [
+    "„Mit einer Anlage zur Umwandlung von Plastikmüll in Kraftstoff könnte unsere Gemeinschaft das Müllproblem in den Küstenregionen und den Gemeinden lösen.“",
+    "Bewohner und Unternehmer in Ladrilleros",
+  ],
+  en: [
+    "“With a facility to convert plastic waste into fuel, our community could solve the waste problem in the coastal regions and villages.”",
+    "Resident and entrepreneur in Ladrilleros",
+  ],
+  es: [
+    "«Con una planta que convierta los residuos plásticos en combustible, nuestra comunidad podría resolver el problema de la basura en las regiones costeras y los pueblos.»",
+    "Vecino y empresario de Ladrilleros",
+  ],
 }[lang];
 ---
+
 <figure class="wrap voice">
-  <blockquote>{quote}</blockquote>
-  <figcaption>
-    <div class="portrait"><Image src={olber} width={216} height={216} alt="" loading="lazy" /></div>
-    <div>Olber Grueso <span>{role}</span></div>
-  </figcaption>
+  <Image
+    class="shore"
+    src={village}
+    alt="Ladrilleros"
+    widths={[380, 700, 1100]}
+    sizes="(max-width:760px) 87vw, 36vw"
+    loading="lazy"
+  />
+  <div>
+    <blockquote>{quote}</blockquote>
+    <figcaption>
+      <div class="portrait">
+        <Image src={olber} width={216} height={216} alt="" loading="lazy" />
+      </div>
+      <div>Olber Grueso <span>{role}</span></div>
+    </figcaption>
+  </div>
 </figure>
 <style>
-  .voice {padding-bottom:clamp(60px,8vw,130px);text-align:center}
-  blockquote {max-width:42ch;margin:0 auto;text-wrap:balance;font:italic 400 clamp(25px,2.85vw,48px)/1.2 Instrument,Georgia,serif}
-  .portrait {width:76px;height:76px;overflow:hidden;border-radius:50%;flex:none}
-  .portrait :global(img) {width:100%;height:100%;object-fit:cover;transform:scale(1.09)}
-  .voice figcaption {display:flex;align-items:center;justify-content:center;gap:16px;margin-top:26px;text-align:left;color:var(--ink);font-size:15px;text-transform:none;letter-spacing:0}
-  .voice span {display:block;margin-top:4px;font-size:14px;font-weight:500}
-  @media(max-width:540px){.voice figcaption {flex-direction:column;text-align:center;gap:10px}}
+  .voice {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 6vw;
+    align-items: center;
+  }
+  .voice :global(.shore) {
+    width: 100%;
+    aspect-ratio: 1.35;
+    object-fit: cover;
+    border-radius: 48% 48% 3px 3px;
+  }
+  @media (max-width: 760px) {
+    .voice {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+    .voice :global(.shore) {
+      max-height: 280px;
+    }
+  }
+
+  .voice {
+    padding-bottom: clamp(60px, 8vw, 130px);
+    text-align: center;
+  }
+  blockquote {
+    max-width: 42ch;
+    margin: 0 auto;
+    text-wrap: balance;
+    font:
+      italic 400 clamp(25px, 2.85vw, 48px)/1.2 Instrument,
+      Georgia,
+      serif;
+  }
+  .portrait {
+    width: 76px;
+    height: 76px;
+    overflow: hidden;
+    border-radius: 50%;
+    flex: none;
+  }
+  .portrait :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.09);
+  }
+  .voice figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 26px;
+    text-align: left;
+    color: var(--ink);
+    font-size: 15px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .voice span {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  @media (max-width: 540px) {
+    .voice figcaption {
+      flex-direction: column;
+      text-align: center;
+      gap: 10px;
+    }
+  }
 </style>

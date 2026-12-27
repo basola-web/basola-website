@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
+import { ui } from "../../labels";
 import Base from "../../layouts/BaseLayout.astro";
 import de from "../../i18n/de.json";
 import en from "../../i18n/en.json";
@@ -13,6 +14,11 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, lang, date, summary } = entry.data;
 const t = { de, en, es }[lang];
+const list = (
+  await getCollection("news", ({ data }) => data.lang === lang && !data.draft)
+).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const next = list[(list.findIndex((x) => x.id === entry.id) + 1) % list.length];
+const home = lang === "de" ? "/" : "/" + lang + "/";
 ---
 
 <Base
@@ -22,17 +28,33 @@ const t = { de, en, es }[lang];
   mainClass="prose"
   description={summary}
 >
-  <a href={(lang === "de" ? "" : "/" + lang) + "/news/"}>← {t.news.back}</a><p>
+  <a href={(lang === "de" ? "" : "/" + lang) + "/#news"}>← {t.news.back}</a><p>
     {date}
-  </p><h1>{title}</h1>{date < "2026-01-01" && <aside>
+  </p><h1 style={"view-transition-name:story-" + entry.id}>{title}</h1>{
+    date < "2026-01-01" && (
+      <aside>
+        {lang === "de"
+          ? "Archivbeitrag · Die beschriebenen Anwendungen waren zum Zeitpunkt des Beitrags Entwicklungsziele."
+          : lang === "es"
+            ? "Archivo · Las aplicaciones descritas eran objetivos del proyecto en esa fecha."
+            : "Archive · The applications described were development goals at the time of writing."}
+        <a href={(lang === "de" ? "" : "/" + lang) + "/#fortschritt"}>
+          {t.progress[0]} →
+        </a>
+      </aside>
+    )
+  }<Content />
+  {
+    entry.data.partner === "EWS" && (
+      <a href={home + "#partner"}>{ui[lang].fund} · EWS →</a>
+    )
+  }
+  <div class="endLinks">
+    <a href={home + "#news"}>← {t.buttons[4]}</a>
     {
-      lang === "de"
-        ? "Archivbeitrag · Die beschriebenen Anwendungen waren zum Zeitpunkt des Beitrags Entwicklungsziele."
-        : lang === "es"
-          ? "Archivo · Las aplicaciones descritas eran objetivos del proyecto en esa fecha."
-          : "Archive · The applications described were development goals at the time of writing."
+      list.length > 1 && (
+        <a href={"/news/" + next.id + "/"}>{ui[lang].next} →</a>
+      )
     }
-    <a href={(lang === "de" ? "" : "/" + lang) + "/#fortschritt"}
-      >{t.progress[0]} →</a>
-  </aside>}<Content />
+  </div>
 </Base>

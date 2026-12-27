@@ -12,6 +12,8 @@ const news = defineCollection({
     tags: z.array(z.string()).default([]),
     heroImage: z.string().optional(), // /assets/...
     externalUrl: z.string().url().optional(), // optionaler „Mehr erfahren“-Link
+    milestone: z.boolean().default(false),
+    partner: z.string().optional(),
     featured: z.boolean().default(false),
     draft: z.boolean().optional().default(false),
   }),

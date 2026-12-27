@@ -1,0 +1,185 @@
+---
+import atlas from "../assets/atlas.json";
+const { lang } = Astro.props as { lang: "de" | "en" | "es" };
+const [world, country, coast, route, desc] = {
+  de: [
+    "Südamerika",
+    "Kolumbien",
+    "Pazifikküste",
+    "Seeweg · schematisch",
+    "Nuquí liegt im Westen Kolumbiens direkt am Pazifik.",
+  ],
+  en: [
+    "South America",
+    "Colombia",
+    "Pacific coast",
+    "Sea access · schematic",
+    "Nuquí is on the Pacific coast of western Colombia.",
+  ],
+  es: [
+    "Sudamérica",
+    "Colombia",
+    "Costa del Pacífico",
+    "Vía marítima · esquema",
+    "Nuquí se sitúa en la costa del Pacífico, al oeste de Colombia.",
+  ],
+}[lang];
+---
+
+<div class="atlas" data-world={world} data-country={country + " · " + coast}>
+  <svg viewBox="0 0 480 480" role="img" aria-label={desc}>
+    <defs>
+      <clipPath id="sea"><circle cx="240" cy="240" r="232"></circle></clipPath>
+      <pattern
+        id="oceanGrid"
+        width="46"
+        height="46"
+        patternUnits="userSpaceOnUse"
+        ><path d="M46 0H0V46" stroke="#fff" opacity=".14" fill="none"
+        ></path></pattern
+      >
+    </defs>
+    <g clip-path="url(#sea)">
+      <circle cx="240" cy="240" r="232" fill="#103634"></circle>
+      <path fill="url(#oceanGrid)" d="M0 0H480V480H0Z"></path>
+      <g id="camera" transform="translate(240 240) scale(24) translate(75 5)">
+        <path
+          d={atlas.land}
+          fill="#56817a"
+          stroke="#103634"
+          stroke-width="1"
+          vector-effect="non-scaling-stroke"></path>
+        <path
+          d={atlas.co}
+          fill="#d2dfbd"
+          stroke="#103634"
+          stroke-width="1.5"
+          vector-effect="non-scaling-stroke"></path>
+      </g>
+      <g id="passage" fill="none" stroke="#ffcb60" stroke-width="2.5">
+        <path
+          id="water"
+          d="M-5 360 Q65 360 93 286T185.5 223"
+          stroke-dasharray="4 7"></path>
+        <g
+          id="vessel"
+          transform="translate(93 286)"
+          fill="#ffcb60"
+          stroke="#103634"
+          stroke-width="2"
+          ><path d="M-17 0H19L11 9H-10ZM-10 0V-10H4L9 0Z"></path></g
+        >
+      </g>
+      <g id="nuqui" transform="translate(185.5 223)">
+        <circle r="15" fill="#e27036" opacity=".4"></circle><circle
+          r="7"
+          stroke="white"
+          stroke-width="3"
+          fill="#99451d"></circle>
+        <text
+          x="19"
+          y="7"
+          font-size="24"
+          font-weight="800"
+          fill="#103634"
+          stroke="#d2dfbd"
+          stroke-width="5"
+          paint-order="stroke">Nuquí</text
+        >
+      </g>
+    </g>
+    <circle
+      cx="240"
+      cy="240"
+      r="239"
+      stroke="#103634"
+      opacity=".32"
+      fill="none"
+      stroke-dasharray="1 9"></circle>
+  </svg>
+  <div class="atlasLegend">
+    <span id="region">{country} · {coast}</span><span id="seaNote"
+      >{route}</span>
+  </div>
+</div>
+<script>
+  const atlas = document.querySelector<HTMLElement>(".atlas")!;
+  const camera = document.getElementById("camera")!;
+  const marker = document.getElementById("nuqui")!;
+  const route = document.getElementById("passage")!;
+  const water = document.getElementById("water") as unknown as SVGPathElement;
+  const vessel = document.getElementById("vessel")!;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const clamp = (n: number) => Math.max(0, Math.min(1, n));
+  function move() {
+    const r = atlas.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const t = reduced.matches
+      ? 1
+      : clamp(
+          (innerHeight - r.top) / Math.min(innerHeight * 0.79, r.height * 1.07),
+        );
+    const k = t * t * (3 - 2 * t);
+    const z = 1.28 * Math.pow(24 / 1.28, k);
+    const x = 75 * (1 - Math.pow(1 - k, 3)),
+      y = 5 * k - 12 * Math.sin(Math.PI * k);
+    camera.setAttribute(
+      "transform",
+      `translate(240 240) scale(${z}) translate(${x} ${y})`,
+    );
+    marker.setAttribute(
+      "transform",
+      `translate(${240 + z * (x - 77.27)} ${240 + z * (y - 5.71)})`,
+    );
+    marker.style.opacity = String(clamp((t - 0.72) * 5));
+    route.style.opacity = document.getElementById("seaNote")!.style.opacity =
+      String(clamp((t - 0.975) * 40));
+    const point = water.getPointAtLength(
+      water.getTotalLength() *
+        (reduced.matches
+          ? 0.52
+          : 0.16 + 0.74 * clamp((innerHeight * 0.5 - r.top) / r.height)),
+    );
+    vessel.setAttribute("transform", `translate(${point.x} ${point.y})`);
+    const region = document.getElementById("region")!;
+    const label =
+      t < 0.22 ? "" : t < 0.63 ? atlas.dataset.world! : atlas.dataset.country!;
+    if (region.textContent !== label) region.textContent = label;
+  }
+  let queued = false;
+  function schedule() {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        move();
+      });
+    }
+  }
+  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("resize", schedule);
+  reduced.addEventListener("change", schedule);
+  move();
+</script>
+<style>
+  .atlas {
+    margin: auto;
+    width: min(100%, 560px);
+  }
+  .atlas svg {
+    display: block;
+    width: 100%;
+  }
+  .atlasLegend {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    font-size: 12px;
+    font-weight: 650;
+  }
+  .atlasLegend span:last-child {
+    text-align: right;
+    color: var(--rust);
+  }
+</style>

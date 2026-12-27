@@ -1,4 +1,6 @@
 ---
+milestone: true
+partner: EWS
 title: "20.000 € für BASOLA von den Elektrizitätswerken Schönau"
 date: "2026-12-11"
 lang: de
