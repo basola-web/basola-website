@@ -1,0 +1,311 @@
+#idee {
+  background: #f4efdf;
+  scroll-margin-top: -12px;
+}
+#idee .stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(24px, 6svh, 85px);
+  padding: 6svh 0;
+}
+.storyHead,
+.showcase,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block: 0;
+}
+.storyHead .label {
+  margin: 0;
+}
+.storyHead a {
+  font-size: 14px;
+  border-bottom: 1px solid currentColor;
+}
+.showcase {
+  gap: 3%;
+  margin-block: 0;
+}
+.processTitle {
+  width: 34%;
+}
+.showcase h2 {
+  font-size: clamp(42px, 4.6vw, 82px);
+  margin-bottom: 5vh;
+}
+.showcase em {
+  display: block;
+}
+.showcase figure {
+  width: 63%;
+  text-align: center;
+}
+.plant {
+  width: 100%;
+  display: block;
+  max-height: 47svh;
+}
+.showcase figcaption {
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  opacity: 0.8;
+  margin: 0;
+}
+.chapter {
+  margin-top: 24px;
+}
+.chapter p {
+  max-width: 37ch;
+  font-size: clamp(16px, 1.22vw, 21px);
+}
+.chapter h3 {
+  margin: 0 0 11px;
+  font-size: clamp(21px, 1.7vw, 32px);
+  letter-spacing: -0.03em;
+}
+.controls {
+  display: none;
+  gap: 12px;
+}
+.ready .controls {
+  display: flex;
+}
+.controls button {
+  flex: 1;
+  position: relative;
+  text-align: left;
+  padding: 16px 0;
+  transition: color 0.25s;
+  border-top: 2px solid #163b3429;
+}
+.controls button:before {
+  content: "";
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 2px;
+  background: var(--rust);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s;
+}
+.controls button[aria-pressed="true"]:before,
+.controls .past:before {
+  transform: none;
+}
+.controls button span {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  margin-right: 8px;
+}
+.controls button b {
+  font-weight: 650;
+  font-size: clamp(13px, 1.2vw, 20px);
+}
+.controls button:is(:hover, [aria-pressed="true"]) {
+  color: var(--rust);
+}
+.controls button[aria-pressed="true"] b {
+  font-weight: 800;
+}
+.ready .narration {
+  display: grid;
+}
+.ready .chapter {
+  grid-area: 1/1;
+  visibility: hidden;
+  opacity: 0;
+  margin: 0;
+}
+.ready .chapter.active {
+  visibility: visible;
+  opacity: 1;
+  animation: appear 0.38s;
+}
+.part,
+.locator {
+  transition: opacity 0.42s;
+}
+.ready .part:not(.active) {
+  opacity: 0.49;
+}
+.ready .locator:not(.active) {
+  opacity: 0;
+}
+.flow {
+  stroke: #d36923;
+  stroke-dasharray: 6 17;
+}
+#idee .active .flow {
+  animation: moveAlong 1.3s linear 2;
+}
+.mill {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.active .mill {
+  animation: turn 2s linear;
+}
+.active .reverse {
+  animation-direction: reverse;
+}
+.active .vapour {
+  animation: steam 1.3s ease-out 3;
+}
+.active .drop {
+  animation: drip 0.95s ease-in 3;
+}
+@keyframes moveAlong {
+  to {
+    stroke-dashoffset: -69;
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-13px);
+  }
+}
+@keyframes drip {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(20px);
+  }
+}
+#fach {
+  margin: 0 auto;
+  width: 87%;
+  padding-bottom: clamp(45px, 7vw, 100px);
+}
+#fach summary {
+  text-align: center;
+}
+#fach p {
+  padding: 10px 0 0;
+}
+@media (max-width: 900px) {
+  #idee .stage {
+    gap: 4svh;
+  }
+  .showcase {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 2.5svh;
+  }
+  .processTitle {
+    display: contents;
+  }
+  .showcase h2 {
+    grid-row: 1;
+    margin: 0;
+    text-align: center;
+    font-size: clamp(34px, 6.8vw, 60px);
+  }
+  .showcase em {
+    display: inline;
+  }
+  .showcase figure {
+    grid-row: 2;
+    width: 100%;
+  }
+  .plant {
+    max-height: 32svh;
+  }
+  .chapter {
+    text-align: center;
+  }
+  .chapter p {
+    margin: auto;
+    max-width: 44ch;
+  }
+  .controls button {
+    text-align: center;
+    padding: 11px 0;
+  }
+  .controls button span {
+    display: block;
+    margin: 0;
+  }
+  .controls button b {
+    font-size: 12px;
+  }
+}
+@media (max-width: 590px) {
+  .controls button b {
+    display: none;
+  }
+  .controls button span {
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .storyHead a {
+    font-size: 12px;
+  }
+  .showcase figcaption {
+    font-size: 9px;
+  }
+  .chapter p {
+    font-size: 16px;
+  }
+  .showcase h2 {
+    font-size: clamp(33px, 8.7vw, 46px);
+  }
+  .showcase figure {
+    width: 110%;
+    margin-left: -5%;
+  }
+  .controls {
+    gap: 7px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 630px) and (min-width: 345px) {
+  #idee .ready:not(.short) {
+    height: 325svh;
+  }
+  #idee .ready:not(.short) .stage {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #idee * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (min-width: 1120px) {
+  .showcase h2 {
+    font-size: min(3.96vw, 68px);
+    letter-spacing: -0.064em;
+    text-wrap: initial;
+  }
+  .showcase h2 em {
+    font-size: 1.42em;
+  }
+}
+@media (min-width: 901px) and (max-width: 1119px) {
+  .showcase h2 {
+    font-size: clamp(36px, 4.2vw, 45px);
+  }
+}

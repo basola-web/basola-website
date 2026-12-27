@@ -1,53 +1,7 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import ProcessFlow from '../components/ProcessFlow';
-import ContainerSolution from '../components/ContainerSolution.astro';
-import ImpactSection from '../components/ImpactSection.astro';
-import TeamSection from '../components/TeamSection.astro';
-import ContactSection from '../components/ContactSection.astro';
-import NewsCarousel from '../components/NewsCarousel.astro';
-import ProblemSection from '../components/ProblemSection.astro';
-import { getCollection } from 'astro:content';
-import de from '../i18n/de.json';
-const lang = 'de';
-const t = de;
-const latest = (await getCollection('news', ({ data }) => !data.draft && data.lang === lang))
-  .sort((a,b) => +new Date(b.data.date) - +new Date(a.data.date))
-  .slice(0,3);
+import t from "../i18n/de.json";
+import View from "../components/Home.astro";
+const lang = "de";
 ---
-<BaseLayout lang={lang} t={t} title="Solarkraftstoff aus Plastikmüll">
-  <Hero
-    title="Solar-Kraftstoff aus Plastikmüll – dort, wo ihn niemand abholt."
-    subtitle="Unsere kleinskalige Solar-Pyrolyseanlage verwandelt nicht recycelbare Kunststoffe in lokalen Treibstoff – eine autarke Lösung für abgelegene Regionen ohne funktionierende Entsorgung und Energieversorgung."
-    ctaPrimary={{ href: '#contact', label: 'Partner werden' }}
-    ctaSecondary={{ href: '#loesung', label: 'So geht\'s!' }}
-    badges={[
-      { icon: '🔋', label: t.hero.badges[0] },
-      { icon: '🌍', label: t.hero.badges[1] },
-      { icon: '⚓', label: t.hero.badges[2] },
-    ]}
-  />
-  <ProblemSection lang={lang} />
-  <ProcessFlow lang="de" client:load />
-  <ContainerSolution t={t.container} />
-  <ImpactSection lang="de" />
-  <TeamSection t={t.team} lang={lang} />
-  {latest.length > 0 && (
-    <section class="mx-auto max-w-6xl px-6 py-16">
-      <h2 class="mb-8 text-3xl font-extrabold text-basola-brown">{t.news.title}</h2>
-      <NewsCarousel
-        items={latest.map(({ slug, data }) => ({
-          url: `/news/${slug}`,
-          title: data.title,
-          date: data.date,
-          summary: data.summary,
-          heroImage: data.heroImage
-        }))}
-        t={t.news}
-        lang={lang}
-      />
-    </section>
-  )}
-  <ContactSection t={t.contact} partners={t.partners} />
-</BaseLayout>
+
+<View lang={lang} t={t} />

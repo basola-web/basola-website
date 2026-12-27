@@ -1,0 +1,290 @@
+---
+import Process from "./Process.astro";
+import { Picture } from "astro:assets";
+import village from "../assets/village.webp";
+import container from "../assets/Containersolution_basola.png";
+import Base from "../layouts/BaseLayout.astro";
+import Team from "./Team.astro";
+import News from "./News.astro";
+import Partners from "./Partners.astro";
+import Voice from "./Voice.astro";
+const { lang, t } = Astro.props;
+const c = t.contact;
+const categories = Object.keys(c.categories);
+const privacy =
+  lang === "en"
+    ? "/en/privacy-policy/"
+    : lang === "es"
+      ? "/es/politica-de-privacidad/"
+      : "/de/datenschutz/";
+---
+
+<Base lang={lang} t={t} home title={"BASOLA — " + t.hero.join(" ")}>
+  <section class="hero">
+    <video muted playsinline loop preload="none" poster="/assets/ocean.webp"
+      ><source src="/assets/ocean.webm" type="video/webm" /><source
+        src="/assets/boat.mp4"
+        type="video/mp4"
+      /></video
+    >
+    <div class="wrap heroInner">
+      <div class="label">
+        <svg
+          width="17"
+          height="21"
+          viewBox="0 0 20 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          ><path d="M10 22S2 13 2 9a8 8 0 1 1 16 0c0 4-8 13-8 13Z"
+          ></path><circle cx="10" cy="9" r="3"></circle></svg
+        >{t.start[3]}
+      </div>
+      <h1>{t.hero[0]}<em>{t.hero[1]}</em></h1>
+      <p>{t.intro}</p><a class="pill" href="#idee"
+        >{t.start[0]}
+        <span
+          ><svg
+            aria-hidden="true"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            ><path transform="rotate(90 12 12)" d="M2 12H21M13 4l8 8-8 8"
+            ></path></svg
+          ></span
+        ></a
+      >
+    </div>
+    <div class="wrap footline">
+      <a href="#warum"
+        ><span
+          ><svg
+            aria-hidden="true"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            ><path transform="rotate(90 12 12)" d="M2 12H21M13 4l8 8-8 8"
+            ></path></svg
+          ></span
+        >
+        {t.why[0]}</a
+      ><button
+        id="film"
+        aria-label={t.start[2]}
+        data-play={t.start[2]}
+        data-pause={t.start[1]}></button>
+    </div>
+  </section>
+  <section class="wrap block split" id="warum">
+    <div data-in>
+      <p class="label">01 &nbsp; / &nbsp; {t.why[0]}</p><h2>
+        {t.why[1]}
+        <em>{t.why[2]}</em>
+      </h2>
+      {
+        t.issues.map((line, i) => (
+          <div class="reason">
+            <>
+              <img
+                src={"/assets/icons/" + (i ? "fuel" : "waste") + ".svg"}
+                alt=""
+                width="34"
+              />
+              <p>{line}</p>
+            </>
+          </div>
+        ))
+      }
+    </div>
+    <figure class="scene" data-in>
+      <div>
+        <Picture
+          src={village}
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          widths={[400, 700, 1100, 1350]}
+          sizes="(max-width:760px) 87vw, 41vw"
+          loading="lazy"
+          alt="Ladrilleros"
+        />
+      </div><figcaption>{t.loc}</figcaption>
+    </figure>
+  </section>
+  <Voice lang={lang} />
+  <Process t={t} />
+  <section id="fortschritt">
+    <div class="wrap block">
+      <p class="label">03 &nbsp; / &nbsp; {t.progress[0]}</p>
+      <div class="split">
+        <div>
+          <h2>{t.progress[1]} <em>{t.progress[2]}</em></h2>
+          <ol data-in>
+            {
+              [0, 3, 6].map((i) => (
+                <li>
+                  <>
+                    <small>{t.phases[i]}</small>
+                    <h3>{t.phases[i + 1]}</h3>
+                    <p>{t.phases[i + 2]}</p>
+                  </>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+        <figure class="plan" data-in>
+          <div>
+            <Picture
+              alt={t.buttons[3]}
+              src={container}
+              formats={["webp"]}
+              fallbackFormat="png"
+              widths={[480, 800, 1260]}
+              sizes="(max-width:760px) 87vw, 41vw"
+              loading="lazy"
+            />
+          </div><figcaption>{t.buttons[3]} &nbsp; / &nbsp; BASOLA</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block" id="mitmachen">
+    <div class="split">
+      <div data-in>
+        <p class="label">04 &nbsp; / &nbsp; {t.nav[4]}</p><h2>
+          {t.join[0]}
+          <em>{t.join[1]}</em>
+        </h2><p class="label">{t.impact[0]}</p><p class="aim">{t.impact[1]}</p>
+      </div>
+      <div>
+        {
+          categories.map((key, i) => (
+            <a class="option" data-key={key} href="#contact">
+              <>
+                <span>
+                  <strong>{t.options[i * 2]}</strong>
+                  {t.options[i * 2 + 1]}
+                </span>
+                <b>
+                  <svg
+                    aria-hidden="true"
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path
+                      transform="rotate(45 12 12)"
+                      d="M2 12H21M13 4l8 8-8 8"
+                    />
+                  </svg>
+                </b>
+              </>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <Team t={t.team} lang={lang} />
+  <section class="wrap block news">
+    <p class="label">{t.news.eyebrow}</p><News lang={lang} />
+  </section>
+  <Partners lang={lang} />
+  <section id="contact">
+    <div class="wrap block split">
+      <div>
+        <p class="label">{c.eyebrow}</p><h2>{c.heading}</h2><a
+          href="mailto:basola@karlsruhe.enactus.team"
+          >basola@karlsruhe.enactus.team <svg
+            aria-hidden="true"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            ><path transform="rotate(-45 12 12)" d="M2 12H21M13 4l8 8-8 8"
+            ></path></svg
+          ></a
+        >
+      </div>
+      <form
+        method="post"
+        action="https://formsubmit.co/basola@karlsruhe.enactus.team"
+      >
+        <label
+          >{c.category}<select name="category" required
+            ><option value="">{c.categoryPlaceholder}</option>{
+              categories.map((k) => (
+                <option value={k}>{c.categories[k]}</option>
+              ))
+            }</select
+          ></label
+        >
+        <div>
+          <label
+            >{c.name}<input name="name" autocomplete="name" required /></label
+          ><label
+            >{c.email}<input
+              type="email"
+              name="email"
+              autocomplete="email"
+              required
+            /></label
+          >
+        </div>
+        <label
+          >{c.organisation}<input
+            name="organisation"
+            autocomplete="organization"
+          /></label
+        >
+        <label
+          >{c.message}<textarea name="message" rows="3" required
+          ></textarea></label
+        >
+        <input type="hidden" name="_subject" value="BASOLA – Website contact" />
+        <a class="notice" href={privacy}
+          >{t.notice}
+          <svg
+            aria-hidden="true"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            ><path transform="rotate(-45 12 12)" d="M2 12H21M13 4l8 8-8 8"
+            ></path></svg
+          ></a
+        >
+        <button class="pill"
+          >{c.submit}
+          <span
+            ><svg
+              aria-hidden="true"
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              ><path transform="rotate(-45 12 12)" d="M2 12H21M13 4l8 8-8 8"
+              ></path></svg
+            ></span
+          ></button
+        >
+      </form>
+    </div>
+  </section>
+  <script src="../main.ts"></script>
+</Base>

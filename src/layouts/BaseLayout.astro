@@ -1,35 +1,151 @@
 ---
-import "../styles/theme.css";
-import "../styles/globals.css";
-import "../styles/animations.css";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import { getRelativeLocaleUrl } from 'astro:i18n';
-const { lang = 'en', t = {}, title = 'BASOLA', description = '', mainClass = '' } = Astro.props;
+import "../styles/site.css";
+const {
+  lang = "de",
+  t,
+  title,
+  description = "",
+  home = false,
+  mainClass = "",
+} = Astro.props;
+const root = lang === "de" ? "/" : "/" + lang + "/";
+const [imprint, privacy, imprintURL, privacyURL] =
+  lang === "de"
+    ? ["Impressum", "Datenschutz", "/de/impressum/", "/de/datenschutz/"]
+    : lang === "es"
+      ? [
+          "Aviso legal",
+          "Privacidad",
+          "/es/aviso-legal/",
+          "/es/politica-de-privacidad/",
+        ]
+      : ["Imprint", "Privacy", "/en/imprint/", "/en/privacy-policy/"];
+const sections = ["warum", "idee", "fortschritt", "team"];
 ---
-<!DOCTYPE html>
-<html lang={lang} class="scroll-smooth">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title}</title>
-  {description && <meta name="description" content={description} />}
-  <link rel="icon" type="image/png" href="/assets/basola_favicon.png" />
-  <link rel="alternate" hreflang="en" href={getRelativeLocaleUrl('en')} />
-  <link rel="alternate" hreflang="de" href={getRelativeLocaleUrl('de')} />
-  <link rel="alternate" hreflang="es" href={getRelativeLocaleUrl('es')} />
-</head>
-<body class="font-sans text-secondary">
-  <Header t={t} />
-  <main class={mainClass}>
-    <slot />
-  </main>
-  <Footer lang={lang} />
-  <script>
-    const observer = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); }});
-    }, { threshold: 0.2 });
-    document.querySelectorAll('[data-anim]').forEach(el=>observer.observe(el));
-  </script>
-</body>
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" /><meta
+      name="viewport"
+      content="width=device-width,initial-scale=1"
+    />
+    <title>{title}</title><meta
+      name="description"
+      content={description || t.intro}
+    />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {
+      home &&
+        ["de", "en", "es"].map((l) => (
+          <link
+            rel="alternate"
+            hreflang={l}
+            href={new URL(l === "de" ? "/" : "/" + l + "/", Astro.site)}
+          />
+        ))
+    }
+    <link rel="icon" href="/assets/basola_favicon.png" />
+    <link
+      rel="preload"
+      href="/fonts/manrope.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+  <body class:list={{ home }}>
+    <header id="top">
+      <div class="wrap bar">
+        <a class="brand" href={root}
+          ><img
+            src="/assets/basola_logo.png"
+            alt="BASOLA"
+            width="147"
+            height="36"
+          /></a
+        >
+        <nav id="menu">
+          {sections.map((s, i) => <a href={root + "#" + s}>{t.nav[i]}</a>)}<a
+            class="smallonly"
+            href={root + "#mitmachen"}>{t.nav[4]}</a>
+        </nav>
+        <div class="languages">
+          {
+            ["de", "en", "es"].map((l) => (
+              <a
+                href={l === "de" ? "/" : "/" + l + "/"}
+                aria-current={lang === l ? "page" : undefined}
+                hreflang={l}
+              >
+                {l}
+              </a>
+            ))
+          }
+        </div>
+        <a class="pill navjoin" href={root + "#mitmachen"}
+          >{t.nav[4]}
+          <span
+            ><svg
+              aria-hidden="true"
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              ><path transform="rotate(-45 12 12)" d="M2 12H21M13 4l8 8-8 8"
+              ></path></svg
+            ></span
+          ></a
+        >
+        <button
+          id="toggle"
+          aria-expanded="false"
+          aria-label={t.start[4]}
+          aria-controls="menu"><i></i><i></i></button
+        >
+      </div>
+    </header>
+    <main class={mainClass}><slot /></main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href={root}
+          ><img src="/assets/basola_logo.png" alt="BASOLA" /></a
+        ><span>Enactus Karlsruhe e.V.</span><a href="https://www.linkedin.com/company/basola/">LinkedIn ↗</a><a href={imprintURL}>{imprint}</a><a
+          href={privacyURL}>{privacy}</a
+        ><a href="#top" aria-label="Top"
+          ><svg
+            aria-hidden="true"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            ><path transform="rotate(-90 12 12)" d="M2 12H21M13 4l8 8-8 8"
+            ></path></svg
+          ></a>
+      </div>
+    </footer>
+    <script>
+      const toggle = document.querySelector("#toggle")!;
+      const setMenu = (v: boolean) => {
+        document.body.classList.toggle("open", v);
+        toggle.setAttribute("aria-expanded", String(v));
+      };
+      toggle.addEventListener("click", () =>
+        setMenu(!document.body.classList.contains("open")),
+      );
+      document.addEventListener("click", (e) => {
+        if (!(e.target as Element).closest("#toggle")) setMenu(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          setMenu(false);
+          (toggle as HTMLElement).focus();
+        }
+      });
+    </script>
+  </body>
 </html>

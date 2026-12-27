@@ -1,70 +1,129 @@
 {
-  "nav": {
-    "problem": "Problema",
-    "solution": "Nuestra Solución",
-    "impact": "Impacto",
-    "team": "Sobre Nosotros",
-    "contact": "Contacto"
-  },
-  "hero": {
-    "title": "Combustible solar a partir de residuos plásticos, donde nadie los recoge.",
-    "lead": "Nuestro sistema de pirólisis solar a pequeña escala convierte plásticos no reciclables en combustible local – una solución autónoma para regiones remotas sin gestión de residuos ni suministro energético fiable.",
-    "ctaPrimary": "Hazte socio",
-    "ctaSecondary": "Así funciona",
-    "badges": [
-      "Fuera de la red",
-      "Descentralizado",
-      "Operado localmente"
-    ]
-  },
-  "solution": {
-    "heading": "Solución",
-    "text": "Triturado → Pirólisis (400–550 °C sin O₂) → Condensación fraccionada → Combustible; el gas de síntesis aporta el calor."
-  },
-  "container": {
-    "heading": "Solución modular en contenedor",
-    "bullets": [
-      "Solución a pequeña escala basada en contenedor",
-      "La energía solar sirve como fuente de energía sostenible y autónoma",
-      "Puesta en marcha y mantenimiento sencillos"
-    ],
-    "note": "La solución en contenedor es completamente autosuficiente y puede ponerse en marcha sin una gran infraestructura."
-  },
-  "impact": {
-    "heading": "Impacto",
-    "text": "Triple beneficio para el medio ambiente, la comunidad y el clima."
-  },
+  "nav": [
+    "Problema",
+    "Solución",
+    "Avances",
+    "Equipo",
+    "Participar"
+  ],
+  "hero": [
+    "Plástico en tierra.",
+    "Combustible por mar."
+  ],
+  "intro": "En la costa pacífica de Colombia queremos transformar residuos plásticos en combustible para lanchas con energía solar.",
+  "start": [
+    "Nuestra idea",
+    "Pausar",
+    "Reproducir",
+    "Pacífico colombiano",
+    "Menú"
+  ],
+  "why": [
+    "¿Por qué BASOLA?",
+    "Cuando se va la lancha,",
+    "¿qué pasa con el plástico?"
+  ],
+  "issues": [
+    "Las lanchas traen alimentos y combustible a la costa. Llevar residuos plásticos de vuelta suele costar más de lo que vale el material.",
+    "Los residuos se acumulan en la orilla o se queman. A la vez, el largo trayecto por mar encarece el combustible para la pesca."
+  ],
+  "loc": "Ladrilleros, Colombia · Aquí nació la idea.",
+  "solution": [
+    "La solución",
+    "De residuos plásticos",
+    "a aceite."
+  ],
+  "steps": [
+    "Separar",
+    "Triturar",
+    "Calentar",
+    "Enfriar",
+    "Analizar"
+  ],
+  "how": [
+    "Elegimos plásticos aptos que son difíciles de reciclar localmente en nuevos productos.",
+    "Una trituradora reduce el plástico a trozos pequeños para calentarlos de forma uniforme.",
+    "El calor descompone el plástico sin oxígeno y produce vapores. El proceso se llama pirólisis.",
+    "Al enfriarse, parte de los vapores se convierte en aceite de pirólisis.",
+    "En el laboratorio queremos estudiar cómo refinar el aceite para obtener combustible para lanchas."
+  ],
+  "buttons": [
+    "Anterior",
+    "Siguiente",
+    "Detalles técnicos",
+    "Diseño conceptual",
+    "Todas las noticias",
+    "Más información"
+  ],
+  "tech": [
+    "La pirólisis también genera gases y residuos sólidos. Queremos medir las tres fracciones de cada mezcla y analizar las impurezas del aceite.",
+    "El primer prototipo se probará sin paneles solares. El consumo medido nos permitirá dimensionar el sistema solar y las baterías."
+  ],
+  "progress": [
+    "Avances del proyecto",
+    "Del modelo",
+    "a la costa."
+  ],
+  "phases": [
+    "Logrado",
+    "Modelo digital",
+    "Nuestro diseño obtuvo el segundo puesto mundial en el concurso iTwin4Good de 2025.",
+    "Ahora",
+    "Preparación de ensayos",
+    "Buscamos laboratorios y talleres para analizar el aceite y construir nuestro primer prototipo.",
+    "Objetivo",
+    "Planta piloto en Nuquí",
+    "Queremos acordar con la comunidad cómo operar y mantener una planta solar de pirólisis en la zona."
+  ],
+  "impact": [
+    "Nuestras metas",
+    "Menos plástico en la costa. Trayectos más cortos. Empleo local."
+  ],
+  "join": [
+    "¿Cómo puedes",
+    "participar?"
+  ],
+  "options": [
+    "Financiar",
+    "Apoya la compra de materiales o los análisis.",
+    "Únete al equipo",
+    "Ayuda con ingeniería, traducción o diseño.",
+    "Colaborar",
+    "Comparte contactos locales o experiencia técnica.",
+    "Hacer pruebas",
+    "Participa en ensayos o aporta tu experiencia práctica."
+  ],
   "team": {
-    "heading": "Sobre Nosotros",
-    "text": "Somos BASOLA – unimos ingeniería y espíritu emprendedor para construir soluciones para regiones remotas."
+    "label": "Enactus Karlsruhe",
+    "title": "Nuestro equipo"
   },
-  "partners": {
-    "heading": "Socios",
-    "text": "Organizaciones que nos apoyan."
-  },
+  "notice": "Envío mediante FormSubmit. Privacidad",
   "contact": {
-    "heading": "Contacto",
+    "eyebrow": "Contacto",
+    "heading": "Hablemos.",
+    "lead": "Utiliza el formulario y elige la categoría que mejor describa tu consulta.",
     "name": "Nombre",
     "email": "Correo electrónico",
-    "org": "Organización",
-    "message": "Mensaje",
-    "role": "Soy",
-    "emailPlaceholder": "nombre@ejemplo.com",
-    "roles": {
-      "partner": "Socio",
-      "investor": "Inversor",
-      "ngo": "ONG",
-      "other": "Otro"
+    "organisation": "Organización",
+    "category": "Quiero",
+    "categoryPlaceholder": "Elegir categoría",
+    "categories": {
+      "funding": "Financiar",
+      "joining": "Unirme al equipo",
+      "collaboration": "Colaborar",
+      "testing": "Probar"
     },
-    "submit": "Enviar"
+    "message": "Mensaje",
+    "submit": "Enviar mensaje"
   },
   "news": {
-    "title": "Noticias y Actualizaciones",
-    "tagline": "Novedades – premios, hitos, prensa.",
+    "eyebrow": "Premios y novedades",
+    "title": "Actualidad",
     "prev": "Artículo anterior",
     "next": "Artículo siguiente",
-    "back": "← Volver al resumen",
+    "back": "Volver al resumen",
     "more": "Más novedades",
-    "read": "Ir al artículo"
-  }
+    "read": "Leer artículo"
+  },
+  "diagram": "Esquema de proceso · Concepto"
 }

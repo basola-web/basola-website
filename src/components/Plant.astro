@@ -1,0 +1,201 @@
+---
+const { t } = Astro.props;
+---
+
+<svg
+  class="plant"
+  viewBox="0 0 1060 420"
+  role="img"
+  aria-label={t.diagram}
+  xmlns="http://www.w3.org/2000/svg"
+  fill="none"
+  stroke="#154340"
+  stroke-width="2.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <defs>
+    <pattern id="grid" width="36" height="23" patternUnits="userSpaceOnUse"
+      ><rect
+        width="36"
+        height="23"
+        fill="#30625e"
+        stroke="#aac4af"
+        stroke-width="1.6"></rect><path
+        d="M0 11H36"
+        stroke="#90b4a0"
+        stroke-width=".7"></path></pattern
+    >
+    <pattern
+      id="hatch"
+      width="7"
+      height="7"
+      patternUnits="userSpaceOnUse"
+      patternTransform="rotate(32)"
+      ><path d="M0 0V7" stroke="#86a59a" stroke-width="2"></path></pattern
+    >
+    <g id="cog"
+      ><circle r="23" fill="#fdf9ea" stroke-dasharray="6 6" stroke-width="7"
+      ></circle><circle r="16"></circle><circle r="6" fill="#164741"
+      ></circle><path d="M-6 0H-16M6 0H16M0 6V16M0-6V-16"></path></g
+    >
+    <g id="bottle" fill="#d2e0cc"
+      ><path
+        d="M-6 0H6V10Q14 15 14 23V59Q14 64 10 64H-10Q-14 64-14 59V23Q-14 15-6 10Z"
+      ></path><rect x="-7" y="-3" width="14" height="7" rx="1" fill="#eda24d"
+      ></rect><path d="M-14 28H14V47H-14Z" fill="#fffbed"></path><path
+        d="M-9 54H9"></path></g
+    >
+  </defs>
+  <circle cx="777" cy="111" r="95" fill="#ffcf73" stroke="none"></circle>
+  <g stroke="#b8c5ac" stroke-width="1.7">
+    <path
+      d="M6 270q36-29 65-19 31 8 68-23t79 6l116 33M723 257q43-38 76-35t65-26 77-10 110 9M796 269q71-23 95-44t71-23 92 14"
+    ></path>
+    <path
+      d="M9 296H1050M24 313H166M886 315H1020M36 363H1026M80 379H380M820 379H968M623 390H798"
+    ></path>
+    <path
+      d="M73 122q14 0 21 9 2-12 17-17M113 144q10 0 15 6 1-9 12-13M929 77q11-1 17 7 3-10 15-13"
+    ></path>
+  </g>
+  <g fill="#fdf9ea">
+    <path d="M204 350V123H859V350" fill="#e5e9d8"></path>
+    <path
+      d="M207 343V136H853V343"
+      fill="url(#hatch)"
+      opacity=".34"
+      stroke="none"></path>
+    <path d="M192 344V119H209V344M850 344V119H866V344" fill="#8daea1"></path>
+    <path d="M167 111H890V126H167Z" fill="#fff7db"></path>
+    <path d="M167 111L231 45H826L890 111Z" fill="url(#grid)"></path>
+    <path
+      d="M272 111L322 45M385 111L412 45M512 111V45M642 111L615 45M760 111L710 45"
+      stroke="#fff9dd"
+      stroke-width="4"></path>
+    <rect x="52" y="344" width="954" height="13" rx="4" fill="#184541"></rect>
+  </g>
+  <g class="part" data-part="0">
+    <g transform="translate(88 198) rotate(-17)"><use href="#bottle"></use></g>
+    <g transform="translate(133 191) rotate(9)"><use href="#bottle"></use></g>
+    <path d="M166 263v-32h33l10 32" fill="#f5ae5b"></path>
+    <path d="M76 285V343H90V285M184 285V343H198V285" fill="#f7ecd5"></path>
+    <rect x="55" y="263" width="173" height="27" rx="13" fill="#fffcef"></rect>
+    {
+      Array.from({ length: 6 }, (_, i) => (
+        <circle cx={72 + i * 26} cy="276.5" r="6" fill="#b3ccc2" />
+      ))
+    }
+    <path d="M202 267L234 134H287V146H246L219 270" fill="#eee7cc"></path>
+    <path class="flow" d="M209 261L240 140H286" stroke-width="5"></path>
+    <path class="flow" d="M61 262H218" stroke-width="4"></path>
+  </g>
+  <g class="part" data-part="1">
+    <path d="M263 230V343H278V232M360 232V343H375V232" fill="#7fa49b"></path>
+    <path d="M246 155H391L358 217H280Z" fill="#cae0d1"></path>
+    <path d="M256 162L285 211H303L289 162" fill="#eff3db" stroke="none"></path>
+    <path d="M240 149H397V159H240Z" fill="#fffbed"></path>
+    <rect x="251" y="216" width="135" height="64" rx="7" fill="#eaa455"></rect>
+    <use href="#cog" x="290" y="248" class="mill"></use><use
+      href="#cog"
+      x="347"
+      y="248"
+      class="mill reverse"></use>
+    <path d="M387 251H458V281H387Z" fill="#f8f2d9"></path><path
+      class="flow"
+      d="M391 266H460"
+      stroke-width="7"></path>
+  </g>
+  <g class="part" data-part="2">
+    <path d="M494 193V146H720V210" stroke-width="20"></path><path
+      d="M494 193V146H720V210"
+      stroke="#fffbea"
+      stroke-width="14"></path>
+    <path class="flow" d="M494 189V146H720V210" stroke-width="8"></path>
+    <rect x="425" y="177" width="143" height="161" rx="37" fill="#bbd4c9"
+    ></rect>
+    <rect x="437" y="189" width="119" height="135" rx="27" fill="#fff8e6"
+    ></rect>
+    <path
+      d="M443 261q26-10 53 0t54 0v34q0 23-22 23h-63q-22 0-22-23Z"
+      fill="#f9b250"
+      stroke="none"></path>
+    {
+      [0, 1, 2].map((i) => (
+        <path
+          class="vapour"
+          style={"animation-delay:" + i * -0.42 + "s"}
+          d={"M" + (468 + 28 * i) + " 251q-9-10 0-20t0-20"}
+          stroke="#be5724"
+          stroke-width="5"
+        />
+      ))
+    }
+    <path d="M415 199H578V210H415ZM440 329H555V343H440Z" fill="#fffced"></path>
+    <path
+      d="M424 277H568M424 289H568M424 301H568"
+      stroke="#bd5728"
+      stroke-width="6"></path>
+    <circle cx="564" cy="194" r="21" fill="#fffbed"></circle><path
+      d="M564 194l9-10"></path>
+  </g>
+  <g class="part" data-part="3">
+    <rect x="637" y="177" width="162" height="149" rx="23" fill="#c6e1d7"
+    ></rect>
+    <path d="M651 193H785V311H651Z" fill="#98c9c1" stroke="none"></path>
+    <path
+      d="M649 324V343H670V326M765 326V343H785V324M637 203H609V215H637M799 289H821V301H799"
+      fill="#f5eedb"></path>
+    {
+      [0, 1, 2].map((i) => (
+        <path
+          d="M720 178V205H677a11 11 0 0 0 0 22H762a11 11 0 0 1 0 22H677a11 11 0 0 0 0 22H762a11 11 0 0 1 0 22H725V307H838V264H912V279"
+          stroke={["#154340", "#fff8e7", "#cf6426"][i]}
+          stroke-width={[16, 10, 6][i]}
+          class={i === 2 ? "flow" : ""}
+        />
+      ))
+    }
+  </g>
+  <g class="part" data-part="4">
+    <path
+      d="M890 239H934V252H890ZM896 253V278Q865 289 865 304V343H959V304Q959 289 928 278V253"
+      fill="#fffbed"></path>
+    <path d="M871 309q19-7 40 0t42 0v29H871Z" fill="#ef982d" stroke="none"
+    ></path>
+    <path d="M878 297h14m-14 12h8m-8 12h14"></path><path
+      class="drop"
+      d="M912 271q-16 20 0 20t0-20Z"
+      fill="#ee8a24"
+      stroke="none"></path>
+  </g>
+  {
+    [
+      [126, 162],
+      [318, 119],
+      [455, 155],
+      [673, 141],
+      [913, 207],
+    ].map(([x, y], i) => (
+      <g
+        class="locator"
+        data-part={i}
+        transform={"translate(" + x + " " + y + ")"}
+      >
+        <>
+          <circle r="22" fill="#113b37" />
+          <text
+            fill="#fff9ea"
+            stroke="none"
+            text-anchor="middle"
+            y="7"
+            font-size="21"
+            font-weight="700"
+          >
+            0{i + 1}
+          </text>
+        </>
+      </g>
+    ))
+  }
+</svg>

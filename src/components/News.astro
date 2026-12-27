@@ -1,0 +1,44 @@
+---
+import { getCollection } from "astro:content";
+const { lang } = Astro.props;
+const items = (
+  await getCollection("news", ({ data }) => !data.draft && data.lang === lang)
+).sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+
+{
+  items.map(({ id, data }) => (
+    <a data-astro-prefetch="hover" class="story" href={"/news/" + id + "/"}>
+      <>
+        <time>
+          {new Date(data.date).toLocaleDateString(lang, {
+            year: "numeric",
+            month: "short",
+            timeZone: "UTC",
+          })}
+        </time>
+        <strong>{data.title.replace(/^[🥇🥈]\s*/u, "")}</strong>
+        <b>
+          <svg
+            aria-hidden="true"
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path transform="rotate(-45 12 12)" d="M2 12H21M13 4l8 8-8 8" />
+          </svg>
+        </b>
+      </>
+    </a>
+  ))
+}
+<a class="follow" href="https://www.linkedin.com/company/basola/">
+  {lang === "de" ? "BASOLA auf LinkedIn" : lang === "es" ? "BASOLA en LinkedIn" : "BASOLA on LinkedIn"} <span aria-hidden="true">↗</span>
+</a>
+<style>
+  .follow { display:inline-block; padding-block:14px; color:var(--rust); font-size:16px; font-weight:700; }
+  .follow:hover { text-decoration:underline; text-underline-offset:4px; }
+</style>

@@ -1,70 +1,129 @@
 {
-  "nav": {
-    "problem": "Problem",
-    "solution": "Our Solution",
-    "impact": "Impact",
-    "team": "About Us",
-    "contact": "Contact"
-  },
-  "hero": {
-    "title": "Solar fuel from plastic waste — where no one collects it.",
-    "lead": "Our small-scale solar pyrolysis system converts non-recyclable plastics into local fuel – an autonomous solution for remote regions lacking waste management and reliable energy supply.",
-    "ctaPrimary": "Become a partner",
-    "ctaSecondary": "How it works!",
-    "badges": [
-      "Off-grid",
-      "Decentralized",
-      "Locally operated"
-    ]
-  },
-  "solution": {
-    "heading": "Solution",
-    "text": "Shredder → Pyrolysis (O₂-free 400–550 °C) → Fractional condensation → Fuel; syngas feeds the heat."
-  },
-  "container": {
-    "heading": "Modular container solution",
-    "bullets": [
-      "Container-based small-scale solution",
-      "Solar energy serves as a sustainable and autonomous power source",
-      "Easy commissioning and maintenance"
-    ],
-    "note": "The container solution is fully self-sufficient and can be deployed without major infrastructure."
-  },
-  "impact": {
-    "heading": "Impact",
-    "text": "Triple benefit for environment, community and climate."
-  },
+  "nav": [
+    "Problem",
+    "Solution",
+    "Progress",
+    "Team",
+    "Get involved"
+  ],
+  "hero": [
+    "Plastic on shore.",
+    "Fuel by boat."
+  ],
+  "intro": "On Colombia’s Pacific coast, we aim to turn plastic waste into fuel for boats using energy from the sun.",
+  "start": [
+    "Our idea",
+    "Pause",
+    "Play",
+    "Colombia’s Pacific coast",
+    "Menu"
+  ],
+  "why": [
+    "Why BASOLA?",
+    "When the boat leaves,",
+    "where does the plastic go?"
+  ],
+  "issues": [
+    "Boats bring food and fuel to the coast. Shipping plastic waste back out often costs more than the material is worth.",
+    "Waste piles up on the shore or gets burned. Meanwhile, long journeys by sea make fuel expensive for fishers."
+  ],
+  "loc": "Ladrilleros, Colombia · Where our idea began.",
+  "solution": [
+    "Our solution",
+    "From plastic waste",
+    "to oil."
+  ],
+  "steps": [
+    "Sort",
+    "Shred",
+    "Heat",
+    "Cool",
+    "Analyse"
+  ],
+  "how": [
+    "We select suitable plastics that are difficult to recycle into new products locally.",
+    "A shredder cuts the plastic into small pieces so it can heat more evenly.",
+    "Heat breaks down the plastic without oxygen, releasing vapours. This is called pyrolysis.",
+    "Some of the vapours turn into a liquid as they cool. This is pyrolysis oil.",
+    "We plan to test how the oil could be refined into fuel for boats."
+  ],
+  "buttons": [
+    "Previous",
+    "Next",
+    "Technical details",
+    "Concept drawing",
+    "All stories",
+    "Learn more"
+  ],
+  "tech": [
+    "Pyrolysis also produces gases and solid residues. We plan to measure all three fractions for each plastic mixture and test the oil for contaminants.",
+    "Our first prototype will run without solar panels. Measuring its energy demand will help us size the solar array and storage system."
+  ],
+  "progress": [
+    "Project progress",
+    "From model",
+    "to coast."
+  ],
+  "phases": [
+    "Completed",
+    "Digital model",
+    "Our design took second place worldwide in the 2025 iTwin4Good Challenge.",
+    "Now",
+    "Preparing trials",
+    "We are looking for labs and workshops to analyse the oil and build our first prototype.",
+    "Our goal",
+    "Pilot plant in Nuquí",
+    "We want to work with the community to plan local operation and maintenance of a solar-powered plant."
+  ],
+  "impact": [
+    "Our aims",
+    "Less plastic on the shore. Shorter supply routes. Local jobs."
+  ],
+  "join": [
+    "How can you",
+    "get involved?"
+  ],
+  "options": [
+    "Fund the project",
+    "Support materials, lab time or analysis.",
+    "Join the team",
+    "Help with engineering, translation or design.",
+    "Partner with us",
+    "Share local contacts or engineering expertise.",
+    "Test with us",
+    "Run trials or give practical feedback."
+  ],
   "team": {
-    "heading": "About Us",
-    "text": "We are BASOLA – we combine engineering and entrepreneurial spirit to build solutions for remote regions."
+    "label": "Enactus Karlsruhe",
+    "title": "Our team"
   },
-  "partners": {
-    "heading": "Partners",
-    "text": "Organisations supporting us."
-  },
+  "notice": "Sent via FormSubmit. Privacy information",
   "contact": {
-    "heading": "Contact",
+    "eyebrow": "Contact",
+    "heading": "Let's start a conversation.",
+    "lead": "Use the form and choose the category that best matches your request.",
     "name": "Name",
     "email": "Email",
-    "org": "Organisation",
-    "message": "Message",
-    "role": "I am",
-    "emailPlaceholder": "name@example.com",
-    "roles": {
-      "partner": "Partner",
-      "investor": "Investor",
-      "ngo": "NGO",
-      "other": "Other"
+    "organisation": "Organisation",
+    "category": "I want to",
+    "categoryPlaceholder": "Choose a category",
+    "categories": {
+      "funding": "Fund",
+      "joining": "Join the team",
+      "collaboration": "Collaborate",
+      "testing": "Test"
     },
-    "submit": "Send"
+    "message": "Message",
+    "submit": "Send message"
   },
   "news": {
-    "title": "News & Updates",
-    "tagline": "What's new – awards, milestones, press.",
+    "eyebrow": "Awards & news",
+    "title": "Latest updates",
     "prev": "Previous article",
     "next": "Next article",
-    "back": "← Back to overview",
+    "back": "Back to overview",
     "more": "More updates",
     "read": "Read article"
-  }
+  },
+  "diagram": "Process diagram · Concept"
 }

@@ -1,0 +1,291 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+const portraits = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/Team/*.webp",
+  { eager: true },
+);
+function portrait(src: string) {
+  const key = ".." + src.replace(/\.(png|jpeg)$/i, ".webp");
+  if (src.includes("basola_favicon")) return "/assets/basola_favicon.webp";
+  return portraits[key].default;
+}
+// These legacy portraits have a rounded brown frame baked into the image.
+const framed = new Set(["Friedrich_Heinen", "Lea_Bachmann", "Lilia", "Marike_Kardorff", "Paul", "Poloju", "Simon_Langner"].map(id => "/assets/Team/" + id + ".png"));
+const { t, lang = "de" } = Astro.props;
+
+const teamMembers: Record<
+  string,
+  { name: string; role: string; image: string }[]
+> = {
+  en: [
+    {
+      name: "Simon Langner",
+      role: "Founder",
+      image: "/assets/Team/Simon_Langner.png",
+    },
+    {
+      name: "Lea Bachmann",
+      role: "Project Lead",
+      image: "/assets/Team/Lea_Bachmann.png",
+    },
+    {
+      name: "Marike Kardorff",
+      role: "Business Lead",
+      image: "/assets/Team/Marike_Kardorff.png",
+    },
+    {
+      name: "Friedrich Heinen",
+      role: "Systems & Integration",
+      image: "/assets/Team/Friedrich_Heinen.png",
+    },
+    {
+      name: "Lilia Ogor",
+      role: "Product Manager",
+      image: "/assets/Team/Lilia.png",
+    },
+    {
+      name: "Lohithaksha Poloju",
+      role: "Venture Development\n& Simulation Engineering",
+      image: "/assets/Team/Poloju.png",
+    },
+    {
+      name: "Paul Münch",
+      role: "Technical Team",
+      image: "/assets/Team/Paul.png",
+    },
+    {
+      name: "Stefan Eichler",
+      role: "Technical Team Lead",
+      image: "/assets/Team/Stefan_Eichler.png",
+    },
+    {
+      name: "Moritz Günther",
+      role: "Technical Team",
+      image: "/assets/Team/Mo.png",
+    },
+    {
+      name: "Fabian Köhler",
+      role: "Technical Team",
+      image: "/assets/Team/Fabian.png",
+    },
+    {
+      name: "Emeric Hahner",
+      role: "Web Development & Marketing",
+      image: "/assets/Team/Emeric_Hahner.png",
+    },
+    { name: "Elias", role: "External", image: "/assets/Team/elias.png" },
+    {
+      name: "Nicolas",
+      role: "Technical Team",
+      image: "/assets/basola_favicon.png",
+    },
+    {
+      name: "Max",
+      role: "Technical Team",
+      image: "/assets/Team/Maximilian_Zweinert.png",
+    },
+  ],
+  de: [
+    {
+      name: "Simon Langner",
+      role: "Gründer",
+      image: "/assets/Team/Simon_Langner.png",
+    },
+    {
+      name: "Lea Bachmann",
+      role: "Projektleitung",
+      image: "/assets/Team/Lea_Bachmann.png",
+    },
+    {
+      name: "Marike Kardorff",
+      role: "Business Lead",
+      image: "/assets/Team/Marike_Kardorff.png",
+    },
+    {
+      name: "Friedrich Heinen",
+      role: "Systems & Integration",
+      image: "/assets/Team/Friedrich_Heinen.png",
+    },
+    {
+      name: "Lilia Ogor",
+      role: "Product Managerin",
+      image: "/assets/Team/Lilia.png",
+    },
+    {
+      name: "Lohithaksha Poloju",
+      role: "Venture Development\n& Simulation Engineering",
+      image: "/assets/Team/Poloju.png",
+    },
+    { name: "Paul Münch", role: "Technikteam", image: "/assets/Team/Paul.png" },
+    {
+      name: "Stefan Eichler",
+      role: "Technikteam Lead",
+      image: "/assets/Team/Stefan_Eichler.png",
+    },
+    {
+      name: "Moritz Günther",
+      role: "Technikteam",
+      image: "/assets/Team/Mo.png",
+    },
+    {
+      name: "Fabian Köhler",
+      role: "Technikteam",
+      image: "/assets/Team/Fabian.png",
+    },
+    {
+      name: "Emeric Hahner",
+      role: "Web Entwicklung & Marketing",
+      image: "/assets/Team/Emeric_Hahner.png",
+    },
+    { name: "Elias", role: "Externes", image: "/assets/Team/elias.png" },
+    {
+      name: "Nicolas",
+      role: "Technikteam",
+      image: "/assets/basola_favicon.png",
+    },
+    {
+      name: "Max",
+      role: "Technikteam",
+      image: "/assets/Team/Maximilian_Zweinert.png",
+    },
+  ],
+
+  es: [
+    {
+      name: "Simon Langner",
+      role: "Fundador",
+      image: "/assets/Team/Simon_Langner.png",
+    },
+    {
+      name: "Lea Bachmann",
+      role: "Dirección del proyecto",
+      image: "/assets/Team/Lea_Bachmann.png",
+    },
+    {
+      name: "Marike Kardorff",
+      role: "Líder de Negocio",
+      image: "/assets/Team/Marike_Kardorff.png",
+    },
+    {
+      name: "Friedrich Heinen",
+      role: "Sistemas e Integración",
+      image: "/assets/Team/Friedrich_Heinen.png",
+    },
+    {
+      name: "Lilia Ogor",
+      role: "Product Manager",
+      image: "/assets/Team/Lilia.png",
+    },
+    {
+      name: "Lohithaksha Poloju",
+      role: "Desarrollo de emprendimientos\ny simulación de ingeniería",
+      image: "/assets/Team/Poloju.png",
+    },
+    {
+      name: "Paul Münch",
+      role: "Equipo técnico",
+      image: "/assets/Team/Paul.png",
+    },
+    {
+      name: "Stefan Eichler",
+      role: "Líder del equipo técnico",
+      image: "/assets/Team/Stefan_Eichler.png",
+    },
+    {
+      name: "Moritz Günther",
+      role: "Equipo técnico",
+      image: "/assets/Team/Mo.png",
+    },
+    {
+      name: "Fabian Köhler",
+      role: "Equipo técnico",
+      image: "/assets/Team/Fabian.png",
+    },
+    {
+      name: "Emeric Hahner",
+      role: "Desarrollo web y marketing",
+      image: "/assets/Team/Emeric_Hahner.png",
+    },
+    { name: "Elias", role: "Externo", image: "/assets/Team/elias.png" },
+    {
+      name: "Nicolas",
+      role: "Equipo técnico",
+      image: "/assets/basola_favicon.png",
+    },
+    {
+      name: "Max",
+      role: "Equipo técnico",
+      image: "/assets/Team/Maximilian_Zweinert.png",
+    },
+  ],
+};
+
+const team = teamMembers[lang] ?? teamMembers.de;
+
+const advisorRole =
+  lang === "en" ? "Advisor" : lang === "es" ? "Asesor" : "Berater";
+const advisorDescriptions: Record<string, string[]> = {
+  en: [
+    "Former COO, Freudenberg Filtration Technologies",
+    "9 yrs Business Advisor, Enactus Germany e.V.",
+  ],
+  de: [
+    "Ehem. COO, Freudenberg Filtration Technologies",
+    "seit 9 J. Business Advisor, Enactus Germany e.V.",
+  ],
+  es: [
+    "Ex COO, Freudenberg Filtration Technologies",
+    "9 años asesor empresarial, Enactus Germany e.V.",
+  ],
+};
+const advisor = {
+  name: "Jörg Sievert",
+  role: advisorRole,
+  image: "/assets/Team/joerg_sievert.jpeg",
+  description: advisorDescriptions[lang] ?? advisorDescriptions.de,
+};
+---
+
+<section id="team" class="wrap block">
+  <p class="label">{t.label}</p><h2>{t.title}</h2>
+  <div class="people">
+    {
+      [...team, advisor].map(({ name, role, image }) => (
+        <figure>
+          <>
+            <div class:list={["portrait", { framed: framed.has(image) }]}>
+            <Image
+              src={portrait(image)}
+              width={280}
+              height={280}
+              widths={[160, 280, 380]}
+              sizes="(max-width:540px) 42vw, (max-width:900px) 25vw, 17vw"
+              alt=""
+              loading="lazy"
+            />
+            </div>
+            <figcaption>
+              {name}
+              <span>{role}</span>
+            </figcaption>
+          </>
+        </figure>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .portrait.framed {
+    overflow: hidden;
+    border-radius: 3px;
+    transition: border-radius 0.45s;
+  }
+  .portrait.framed :global(img) {
+    transform: scale(1.1);
+  }
+  figure:hover .portrait.framed {
+    border-radius: 50%;
+  }
+</style>

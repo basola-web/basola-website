@@ -1,70 +1,129 @@
 {
-  "nav": {
-    "problem": "Problem",
-    "solution": "Unsere Lösung",
-    "impact": "Impact",
-    "team": "Über Uns",
-    "contact": "Kontakt"
-  },
-  "hero": {
-    "title": "Solar-Kraftstoff aus Plastikmüll – dort, wo ihn niemand abholt.",
-    "lead": "Unsere kleinskalige Solar-Pyrolyseanlage verwandelt nicht recycelbare Kunststoffe in lokalen Treibstoff – eine autarke Lösung für abgelegene Regionen ohne funktionierende Entsorgung und Energieversorgung.",
-    "ctaPrimary": "Partner werden",
-    "ctaSecondary": "So geht's!",
-    "badges": [
-      "Off-Grid",
-      "Dezentral",
-      "Lokal betrieben"
-    ]
-  },
-  "solution": {
-    "heading": "Lösung",
-    "text": "Shredder → Pyrolyse (O₂-frei 400–550 °C) → Fraktionierte Kondensation → Fuel; Syngas heizt mit."
-  },
-  "container": {
-    "heading": "Modulare Containerlösung",
-    "bullets": [
-      "Containerbasierte small-scale Lösung",
-      "Solarenergie dient als nachhaltige und autarke Energiequelle",
-      "Einfache Inbetriebnahme und Wartung"
-    ],
-    "note": "Die Containerlösung ist vollständig energieautark und kann ohne große Infrastruktur in Betrieb genommen werden."
-  },
-  "impact": {
-    "heading": "Impact",
-    "text": "Dreifacher Nutzen für Umwelt, Gemeinschaft und Klima."
-  },
+  "nav": [
+    "Problem",
+    "Lösung",
+    "Fortschritt",
+    "Team",
+    "Mitmachen"
+  ],
+  "hero": [
+    "Plastik an Land.",
+    "Treibstoff per Boot."
+  ],
+  "intro": "An Kolumbiens Pazifikküste wollen wir aus Plastikresten Kraftstoff für Boote gewinnen. Die Energie dafür soll die Sonne liefern.",
+  "start": [
+    "Unsere Idee",
+    "Pausieren",
+    "Abspielen",
+    "Kolumbiens Pazifikküste",
+    "Menü"
+  ],
+  "why": [
+    "Warum BASOLA?",
+    "Wohin mit dem Plastik,",
+    "wenn das Boot ablegt?"
+  ],
+  "issues": [
+    "Boote bringen Lebensmittel und Treibstoff an die Küste. Plastikmüll auf dem Rückweg mitzunehmen lohnt sich oft kaum.",
+    "So bleibt Abfall am Ufer oder wird verbrannt. Gleichzeitig macht der lange Seeweg den Treibstoff für die Fischer teuer."
+  ],
+  "loc": "Ladrilleros, Kolumbien · Hier entstand die Idee.",
+  "solution": [
+    "Die Lösung",
+    "Vom Plastikrest",
+    "zum Öl."
+  ],
+  "steps": [
+    "Sortieren",
+    "Zerkleinern",
+    "Erhitzen",
+    "Abkühlen",
+    "Öl prüfen"
+  ],
+  "how": [
+    "Wir wählen geeignete Kunststoffe aus, die sich vor Ort kaum zu neuen Produkten recyceln lassen.",
+    "Ein Schredder zerkleinert das Plastik. Die kleinen Stücke lassen sich gleichmäßiger erwärmen.",
+    "Hitze zerlegt die Kunststoffe ohne Sauerstoff. Dabei entstehen Dämpfe. Dieses Verfahren heißt Pyrolyse.",
+    "Beim Abkühlen wird ein Teil der Dämpfe flüssig. Dieses Öl heißt Pyrolyseöl.",
+    "Im Labor wollen wir prüfen, wie sich das Öl zu Kraftstoff für Boote aufbereiten lässt."
+  ],
+  "buttons": [
+    "Zurück",
+    "Weiter",
+    "Technik im Detail",
+    "Konzeptzeichnung",
+    "Alle Beiträge",
+    "Mehr erfahren"
+  ],
+  "tech": [
+    "Bei der Pyrolyse entstehen auch Gase und feste Rückstände. Für jede Kunststoffmischung wollen wir die drei Anteile messen und das Öl auf Verunreinigungen untersuchen.",
+    "Den ersten Prototyp planen wir ohne Solarmodule. Der gemessene Energiebedarf soll zeigen, wie groß die Solaranlage und der Speicher sein müssen."
+  ],
+  "progress": [
+    "Projektfortschritt",
+    "Vom Modell",
+    "an die Küste."
+  ],
+  "phases": [
+    "Erreicht",
+    "Digitales Anlagenmodell",
+    "Mit unserem Entwurf haben wir 2025 bei der iTwin4Good Challenge weltweit den zweiten Platz belegt.",
+    "Jetzt",
+    "Versuche vorbereiten",
+    "Wir suchen Labore und Werkstätten, um das Öl zu analysieren und unseren ersten Prototyp zu bauen.",
+    "Unser Ziel",
+    "Pilotanlage in Nuquí",
+    "Mit der Gemeinde wollen wir klären, wie eine solarbetriebene Anlage vor Ort betrieben und gewartet werden kann."
+  ],
+  "impact": [
+    "Was wir erreichen wollen",
+    "Weniger Plastik am Ufer. Kürzere Transportwege. Arbeit vor Ort."
+  ],
+  "join": [
+    "Was kannst du",
+    "beitragen?"
+  ],
+  "options": [
+    "Fördern",
+    "Material, Laborzeit oder Analysen finanzieren.",
+    "Mitmachen",
+    "Im Team konstruieren, übersetzen oder gestalten.",
+    "Zusammenarbeiten",
+    "Lokale Kontakte oder Erfahrung im Anlagenbau einbringen.",
+    "Testen",
+    "Versuche begleiten oder Rückmeldung aus der Praxis geben."
+  ],
   "team": {
-    "heading": "Über Uns",
-    "text": "Wir sind BASOLA – wir verbinden Ingenieurwesen und Unternehmergeist, um Lösungen für abgelegene Regionen zu bauen."
+    "label": "Enactus Karlsruhe",
+    "title": "Unser Team"
   },
-  "partners": {
-    "heading": "Partner",
-    "text": "Organisationen, die uns unterstützen."
-  },
+  "notice": "Versand über FormSubmit. Hinweise zum Datenschutz",
   "contact": {
-    "heading": "Kontakt",
+    "eyebrow": "Kontakt",
+    "heading": "Lass uns ins Gespräch kommen.",
+    "lead": "Nutze das Formular und wähle den Bereich, der zu deinem Anliegen passt.",
     "name": "Name",
     "email": "E-Mail",
-    "org": "Organisation",
-    "message": "Nachricht",
-    "role": "Ich bin",
-    "emailPlaceholder": "name@beispiel.de",
-    "roles": {
-      "partner": "Partner",
-      "investor": "Investor",
-      "ngo": "NGO",
-      "other": "Andere"
+    "organisation": "Organisation",
+    "category": "Ich möchte",
+    "categoryPlaceholder": "Kategorie auswählen",
+    "categories": {
+      "funding": "Fördern",
+      "joining": "Mitmachen",
+      "collaboration": "Zusammenarbeiten",
+      "testing": "Testen"
     },
-    "submit": "Senden"
+    "message": "Nachricht",
+    "submit": "Nachricht senden"
   },
   "news": {
+    "eyebrow": "Auszeichnungen & Neuigkeiten",
     "title": "Aktuelles",
-    "tagline": "Was es Neues gibt – Auszeichnungen, Meilensteine, Presse.",
     "prev": "Vorheriger Artikel",
     "next": "Nächster Artikel",
-    "back": "← Zur Übersicht",
+    "back": "Zur Übersicht",
     "more": "Weitere Updates",
     "read": "Zum Artikel"
-  }
+  },
+  "diagram": "Funktionsschema · Konzept"
 }

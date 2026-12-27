@@ -1,0 +1,46 @@
+---
+import Plant from "./Plant.astro";
+import "../styles/process.css";
+const { t } = Astro.props;
+---
+
+<section id="idee" aria-labelledby="processTitle">
+  <div class="journey">
+    <div class="stage">
+      <div class="wrap storyHead">
+        <p class="label">02 &nbsp; / &nbsp; {t.solution[0]}</p><a
+          href="#fortschritt">{t.nav[2]} ↓</a>
+      </div>
+      <div class="wrap showcase">
+        <div class="processTitle">
+          <h2 id="processTitle">{t.solution[1]} <em>{t.solution[2]}</em></h2>
+          <div class="narration" aria-live="polite" aria-atomic="true">
+            {
+              t.how.map((line, i) => (
+                <div class="chapter">
+                  <>
+                    <h3>{t.steps[i]}</h3>
+                    <p>{line}</p>
+                  </>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <figure><Plant t={t} /><figcaption>{t.diagram}</figcaption></figure>
+      </div>
+      <div class="wrap controls" role="group" aria-label={t.solution[0]}>
+        {
+          t.steps.map((name, i) => (
+            <button type="button" aria-label={name} aria-pressed={i === 0}>
+              <span>0{i + 1}</span> <b>{name}</b>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+  <details id="fach">
+    <summary>{t.buttons[2]}</summary>{t.tech.map((line) => <p>{line}</p>)}
+  </details>
+</section>

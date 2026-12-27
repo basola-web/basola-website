@@ -1,0 +1,4 @@
+# In bestehende .gitignore übernehmen, nicht überschreiben
+/context/
+/AGENTS.md
+/STARTPROMPT.md
