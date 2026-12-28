@@ -196,12 +196,6 @@
   width: 87%;
   padding-bottom: clamp(45px, 7vw, 100px);
 }
-#fach summary {
-  text-align: center;
-}
-#fach p {
-  padding: 10px 0 0;
-}
 @media (max-width: 900px) {
   #idee .stage {
     gap: 4svh;
@@ -407,5 +401,77 @@
 @media (max-width: 590px) {
   .hint {
     font-size: 12px;
+  }
+}
+#fach {
+  text-align: center;
+  scroll-margin-top: 90px;
+}
+.labEntry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 48px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--ink);
+  font-size: clamp(15px, 1.3vw, 20px);
+}
+.labEntry span {
+  transition: transform 0.28s;
+}
+.labEntry:hover span {
+  transform: translateX(6px);
+}
+.returnHeat {
+  opacity: 0.42;
+  transition: opacity 0.35s;
+}
+.returnHeat.active {
+  opacity: 1;
+}
+.showcase figcaption b {
+  display: none;
+}
+.showcase:has(.returnHeat.active) figcaption b {
+  display: inline;
+  color: var(--rust);
+}
+.showcase:has(.returnHeat.active) figcaption b:before {
+  content: "";
+  display: inline-block;
+  width: 25px;
+  border-top: 2px dashed;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.showcase:has(.returnHeat.active) figcaption span {
+  display: none;
+}
+.ready:has(.returnHeat.active) .part[data-part="4"] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .returnHeat.active .gasLine {
+    animation: gasReturn 1.5s linear 3;
+  }
+  .returnHeat.active .burner {
+    animation: glow 0.9s alternate 5;
+  }
+  .plant:has(.returnHeat.active) .level {
+    animation: fillTank 2s both;
+  }
+  .part.active .level {
+    animation: none;
+  }
+}
+@keyframes gasReturn {
+  to {
+    stroke-dashoffset: -104;
+  }
+}
+@keyframes glow {
+  to {
+    filter: drop-shadow(0 0 9px #f77a11);
   }
 }

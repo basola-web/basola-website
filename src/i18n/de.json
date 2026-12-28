@@ -10,7 +10,7 @@
     "Plastik an Land.",
     "Treibstoff per Boot."
   ],
-  "intro": "An Kolumbiens Pazifikküste wollen wir aus Plastikresten Kraftstoff für Boote gewinnen. Die Energie dafür soll die Sonne liefern.",
+  "intro": "An Kolumbiens Pazifikküste wollen wir aus Plastikresten Kraftstoff für Boote gewinnen. Die Sonne soll den Strom dafür liefern.",
   "start": [
     "Unsere Idee",
     "Pausieren",
@@ -43,8 +43,8 @@
   "how": [
     "Wir wählen geeignete Kunststoffe aus, die sich vor Ort kaum zu neuen Produkten recyceln lassen.",
     "Ein Schredder zerkleinert das Plastik. Die kleinen Stücke lassen sich gleichmäßiger erwärmen.",
-    "Hitze zerlegt die Kunststoffe ohne Sauerstoff. Dabei entstehen Dämpfe. Dieses Verfahren heißt Pyrolyse.",
-    "Beim Abkühlen wird ein Teil der Dämpfe flüssig. Dieses Öl heißt Pyrolyseöl.",
+    "Wir heizen den Reaktor zunächst elektrisch auf. Ohne Sauerstoff zerfallen die Kunststoffe durch Hitze in kleinere Moleküle.",
+    "Beim Abkühlen entsteht Pyrolyseöl. Ein Teil des verbleibenden Gases soll über einen Brenner Wärme für den Reaktor liefern.",
     "Im Labor wollen wir prüfen, wie sich das Öl zu Kraftstoff für Boote aufbereiten lässt."
   ],
   "buttons": [
@@ -54,10 +54,6 @@
     "Konzeptzeichnung",
     "Alle Beiträge",
     "Mehr erfahren"
-  ],
-  "tech": [
-    "Bei der Pyrolyse entstehen auch Gase und feste Rückstände. Für jede Kunststoffmischung wollen wir die drei Anteile messen und das Öl auf Verunreinigungen untersuchen.",
-    "Den ersten Prototyp planen wir ohne Solarmodule. Der gemessene Energiebedarf soll zeigen, wie groß die Solaranlage und der Speicher sein müssen."
   ],
   "progress": [
     "Projektfortschritt",
@@ -125,5 +121,7 @@
     "more": "Weitere Updates",
     "read": "Zum Artikel"
   },
-  "diagram": "Funktionsschema · Konzept"
+  "diagram": "Funktionsschema · Konzept",
+  "gasLabel": "Wärme aus Prozessgas",
+  "labNav": "Technik"
 }

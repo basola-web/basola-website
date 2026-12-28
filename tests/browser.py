@@ -53,8 +53,30 @@ with sync_playwright() as pw:
    for i in range(5):
     p.locator('.controls button').nth(i).click()
     assert p.locator('.chapter').nth(i).is_visible()
-   p.click('#fach summary')
-   assert p.locator('#fach p').first.is_visible()
+   p.locator('.controls button').nth(3).click()
+   assert p.locator('.returnHeat.active').count()==1
+   assert p.locator('.showcase figcaption b').is_visible()
+   p.click('.labEntry')
+   p.wait_for_url(root+loc+'lab/')
+   assert p.locator('.row').count()==3
+   expected='BASOLA-'+(loc.strip('/') or 'de').upper()+'.pdf'
+   with p.expect_download() as save:
+    p.locator('.pdfDownload').click()
+   downloaded=save.value
+   assert downloaded.suggested_filename==expected
+   assert downloaded.path().read_bytes()==(Path('dist/downloads')/expected).read_bytes()
+   assert p.url==root+loc+'lab/'
+   assert all(x.endswith('/lab/') for x in p.locator('.languages a').evaluate_all('els=>els.map(e=>e.href)'))
+   for el in p.locator('.methods details').all():
+    el.locator('summary').click()
+    assert el.locator('p').is_visible()
+   p.locator('.return').last.click()
+   p.wait_for_url(root+loc+'?step=4#idee')
+   p.wait_for_selector('.returnHeat.active',state='attached')
+   p.click('.labEntry')
+   p.locator('.labContact').first.click()
+   p.wait_for_url(root+loc+'?topic=lab#contact')
+   p.wait_for_function('document.querySelector("select").value==="collaboration"')
    p.click('.milestones summary')
    assert p.locator('.milestones a:visible').count()>=4
    for a in p.locator('.option').all():

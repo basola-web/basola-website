@@ -1,4 +1,4 @@
-# BASOLA 4.0
+# BASOLA 4.1.1
 
 Vollständiges Astro-Projekt mit deutschem, englischem und spanischem Auftritt. Die Auslieferung bleibt statisch. Die ZIP enthält das Sammelupdate und die Korrektur des News-Rücklinks.
 
@@ -8,7 +8,7 @@ Für die lokale Vorschau im entpackten Ordner unter Windows START.cmd doppelklic
 
 1. In VS Code den Server mit Strg+C beenden. Im Terminal mit git branch --show-current und git status --short den Branch redesign_1.0 und eigene Änderungen prüfen.
 2. Insbesondere ungespeicherte oder noch nicht versionierte eigene Dateien sichern. Den bisherigen Projektstand außerhalb des Repositories kopieren. Für die Sicherung reichen die Quellen, Konfiguration und eigenen Dateien. node_modules, .astro und dist werden neu erstellt.
-3. Im bestehenden Projekt die bisherigen Ordner src und public nach der Sicherung durch die gleichnamigen Ordner aus der ZIP ersetzen. Nur zusammenführen kann alte Dateien hinterlassen, insbesondere public/sitemap.xml. Version 4 erzeugt diese Datei aus src/pages/sitemap.xml.ts.
+3. Im bestehenden Projekt die bisherigen Ordner src und public nach der Sicherung durch die gleichnamigen Ordner aus der ZIP ersetzen. Nur zusammenführen kann alte Dateien hinterlassen, insbesondere public/sitemap.xml. Version 4.1 erzeugt diese Datei aus src/pages/sitemap.xml.ts.
 4. Den Ordner tests hinzufügen. Falls bereits eigene Tests existieren, diese behalten und nur die beiden mitgelieferten Dateien hinzufügen.
 5. package.json, package-lock.json, astro.config.mjs, wrangler.jsonc, README.md, START.cmd und Vorschau.mjs aus dem Paket übernehmen. Eigene Anpassungen an Hosting, Domain und Konfiguration vorher abgleichen. .git, .gitignore, context, .vscode, .env-Dateien und alle sonstigen lokalen Dateien behalten. Die .gitignore im Paket ist nur für ein neues Projekt.
 6. Den Ordner dist aus der ZIP für die direkte Vorschau benutzen, im bestehenden Projekt nicht übernehmen. Alte .astro und dist können bei gestopptem Server entfernt werden. npm ci ersetzt node_modules selbst.
@@ -44,3 +44,22 @@ npm.cmd run test:browser
 ```
 
 Der Browsertest startet nur einen temporären lokalen Server und blockiert externe HTTPS-Aufrufe. Er sendet keine Formulardaten.
+
+## 4.1 – Technik für Laborpartner
+
+Die Startseite behält fünf Schritte. In Schritt 4 zeigt die gestrichelte Leitung den Weg eines Teils des nicht kondensierten Gases zur externen Heizung. Das Schema ist eine Illustration, kein CAD-Modell oder Rohrleitungsplan. Der Brenner ergänzt die elektrische Heizung. Überschussgas und Bilanzgrenzen sind im Laborbereich erläutert.
+
+- /lab/, /en/lab/ und /es/lab/ können direkt verlinkt werden. Der Link zur Prozessgrafik führt zu Schritt 4. Die Anfrage führt zum Formular mit der Kategorie Zusammenarbeit.
+- Die Labortexte stehen in src/lab.ts. Die Messgrößen sind Vorschläge zur Abstimmung, keine freigegebene Prüfvorschrift. Projektwerte sind nicht als gemessene Leistung veröffentlicht.
+- Unter Technik im Detail lädt der PDF-Link das jeweilige Datenblatt direkt herunter. Das gilt auch bei geschlossenen Fachabschnitten.
+
+## Datenblätter automatisch aktualisieren
+
+Astro erzeugt bei jedem Build drei statische Dateien unter dist/downloads/ mit den Namen BASOLA-DE.pdf, BASOLA-EN.pdf und BASOLA-ES.pdf. Dafür ist weder ein Browser noch eine manuelle PDF-Erstellung nötig. npm run dev erzeugt die PDFs beim Aufruf. START.cmd zeigt den zuletzt gebauten Stand.
+
+1. Texte in src/lab.ts je Sprache pflegen. Die Überschriften stehen in src/i18n. Die Übersetzungen werden redaktionell gepflegt.
+2. npm.cmd run build und npm.cmd test ausführen. Die Versionsnummer stammt aus package.json, der Stand vom Buildtag in der Zeitzone Europe/Berlin. Die Grafik wird direkt aus Plant.astro gerendert.
+3. Das gesamte Verzeichnis dist einschließlich downloads bereitstellen. Dateien darin werden beim nächsten Build neu erzeugt. Keine PDF-Kopien nach public legen.
+
+Layout in src/sheet.ts, Erzeugung in src/pages/downloads/[name].pdf.ts. Aktuell zwei A4-Seiten pro Sprache. Nach längeren Textänderungen die Seitenumbrüche kontrollieren.
+- Mitgeliefert sind weder interne Kalkulationen noch Original-CAD-Dateien. Die Website erfordert keinen neuen externen Dienst.

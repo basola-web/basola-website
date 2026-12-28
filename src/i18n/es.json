@@ -10,7 +10,7 @@
     "Plástico en tierra.",
     "Combustible por mar."
   ],
-  "intro": "En la costa pacífica de Colombia queremos transformar residuos plásticos en combustible para lanchas con energía solar.",
+  "intro": "En la costa pacífica de Colombia queremos transformar residuos plásticos en combustible para lanchas con electricidad de origen solar.",
   "start": [
     "Nuestra idea",
     "Pausar",
@@ -43,21 +43,17 @@
   "how": [
     "Elegimos plásticos aptos que son difíciles de reciclar localmente en nuevos productos.",
     "Una trituradora reduce el plástico a trozos pequeños para calentarlos de forma uniforme.",
-    "El calor descompone el plástico sin oxígeno y produce vapores. El proceso se llama pirólisis.",
-    "Al enfriarse, parte de los vapores se convierte en aceite de pirólisis.",
+    "Primero calentamos el reactor con electricidad. Sin oxígeno, el calor descompone los plásticos en moléculas más pequeñas.",
+    "Al enfriar los vapores obtenemos aceite de pirólisis. Prevemos usar parte del gas restante en un quemador para calentar el reactor.",
     "En el laboratorio queremos estudiar cómo refinar el aceite para obtener combustible para lanchas."
   ],
   "buttons": [
     "Anterior",
     "Siguiente",
-    "Detalles técnicos",
+    "Tecnología en detalle",
     "Diseño conceptual",
     "Todas las noticias",
     "Más información"
-  ],
-  "tech": [
-    "La pirólisis también genera gases y residuos sólidos. Queremos medir las tres fracciones de cada mezcla y analizar las impurezas del aceite.",
-    "El primer prototipo se probará sin paneles solares. El consumo medido nos permitirá dimensionar el sistema solar y las baterías."
   ],
   "progress": [
     "Avances del proyecto",
@@ -125,5 +121,7 @@
     "more": "Más novedades",
     "read": "Leer artículo"
   },
-  "diagram": "Esquema de proceso · Concepto"
+  "diagram": "Esquema de proceso · Concepto",
+  "gasLabel": "Calor del gas de proceso",
+  "labNav": "Tecnología"
 }

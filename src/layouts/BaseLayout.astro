@@ -29,6 +29,7 @@ const article = page.match(/^\/news\/(.+)\/$/)?.[1]?.replace(/-(en|es)$/, "");
 function translation(l: string) {
   const base = l === "de" ? "/" : "/" + l + "/";
   if (home) return base;
+  if (page.endsWith("/lab/")) return base + "lab/";
   if (article) return "/news/" + article + (l === "de" ? "" : "-" + l) + "/";
   if (page === privacyURL)
     return l === "de"
@@ -96,6 +97,7 @@ function translation(l: string) {
             href={root + "#mitmachen"}>{t.nav[4]}</a
           >
           <a href={root + "#news"}>{t.news.title}</a>
+          <a class="labMenu" href={root + "lab/"}>{t.labNav}</a>
           <a class="smallonly" href={root + "#partner"}>{u.partners}</a>
           <a class="smallonly" href={root + "#contact"}>{t.contact.eyebrow}</a>
         </nav>

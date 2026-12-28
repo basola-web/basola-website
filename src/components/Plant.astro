@@ -4,7 +4,7 @@ const { t } = Astro.props;
 
 <svg
   class="plant"
-  viewBox="0 0 1060 510"
+  viewBox="0 0 1060 532"
   role="img"
   aria-label={t.diagram}
   xmlns="http://www.w3.org/2000/svg"
@@ -115,11 +115,17 @@ const { t } = Astro.props;
       <path d="M240 149H397V159H240Z" fill="#fffbed"></path>
       <rect x="251" y="216" width="135" height="64" rx="7" fill="#eaa455"
       ></rect>
-      <use href="#cog" x="290" y="248" class="mill"></use><use
-        href="#cog"
-        x="347"
-        y="248"
-        class="mill reverse"></use>
+      <!-- Keep the axle position separate from the animated local rotation. -->
+      <g transform="translate(290 248)">
+        <g class="mill" style="transform-origin: 0 0; transform-box: view-box">
+          <use href="#cog"></use>
+        </g>
+      </g>
+      <g transform="translate(347 248)">
+        <g class="mill reverse" style="transform-origin: 0 0; transform-box: view-box">
+          <use href="#cog"></use>
+        </g>
+      </g>
       <path d="M387 251H458V281H387Z" fill="#f8f2d9"></path><path
         class="flow"
         d="M391 266H460"
@@ -198,6 +204,34 @@ const { t } = Astro.props;
         d="M912 271q-16 20 0 20t0-20Z"
         fill="#ee8a24"
         stroke="none"></path>
+    </g>
+    <g class="returnHeat" data-part="3">
+      <path
+        d="M838 285V384Q838 396 826 396H512Q496 396 496 380V354"
+        stroke="#fff9e6"
+        stroke-width="15"></path>
+      <path
+        class="gasLine"
+        d="M838 285V384Q838 396 826 396H512Q496 396 496 380V354"
+        stroke="#ad4818"
+        stroke-dasharray="14 12"
+        stroke-width="7"></path>
+      <path d="M712 383L690 396L712 409Z" fill="#ad4818" stroke="none"></path>
+      <circle cx="838" cy="285" r="9" fill="#ffcb60"></circle>
+      <g class="burner">
+        <rect x="451" y="338" width="90" height="17" rx="7" fill="#99451d"
+        ></rect>
+        {
+          [469, 496, 523].map((x) => (
+            <path
+              transform={"translate(" + x + " 338)"}
+              d="M0 0Q-16 -5 -1 -26Q-1 -16 6 -14Q16 -3 0 0Z"
+              fill="#ffbc45"
+              stroke="#99451d"
+            />
+          ))
+        }
+      </g>
     </g>
     <g class="shutter">
       <path d="M209 126H850V340H209Z" fill="#e1e9d8"></path>

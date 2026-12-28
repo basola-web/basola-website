@@ -29,7 +29,11 @@ const { t, lang } = Astro.props;
             }
           </div>
         </div>
-        <figure><Plant t={t} /><figcaption>{t.diagram}</figcaption></figure>
+        <figure>
+          <Plant t={t} /><figcaption>
+            <span>{t.diagram}</span><b>{t.gasLabel}</b>
+          </figcaption>
+        </figure>
       </div>
       <div class="wrap stepNav">
         <div class="hint">
@@ -50,7 +54,8 @@ const { t, lang } = Astro.props;
       </div>
     </div>
   </div>
-  <details id="fach">
-    <summary>{t.buttons[2]}</summary>{t.tech.map((line) => <p>{line}</p>)}
-  </details>
+  <div id="fach">
+    <a class="labEntry" href={(lang === "de" ? "/" : "/" + lang + "/") + "lab/"}
+      >{t.buttons[2]} <span aria-hidden="true">→</span></a>
+  </div>
 </section>

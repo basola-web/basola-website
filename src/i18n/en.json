@@ -10,7 +10,7 @@
     "Plastic on shore.",
     "Fuel by boat."
   ],
-  "intro": "On Colombia’s Pacific coast, we aim to turn plastic waste into fuel for boats using energy from the sun.",
+  "intro": "On Colombia’s Pacific coast, we aim to turn plastic waste into fuel for boats using solar electricity.",
   "start": [
     "Our idea",
     "Pause",
@@ -43,21 +43,17 @@
   "how": [
     "We select suitable plastics that are difficult to recycle into new products locally.",
     "A shredder cuts the plastic into small pieces so it can heat more evenly.",
-    "Heat breaks down the plastic without oxygen, releasing vapours. This is called pyrolysis.",
-    "Some of the vapours turn into a liquid as they cool. This is pyrolysis oil.",
+    "Electric heaters warm up the reactor. Heat breaks the plastics down into smaller molecules without oxygen.",
+    "Cooling the vapours produces pyrolysis oil. We plan to burn some of the remaining gas to supply heat to the reactor.",
     "We plan to test how the oil could be refined into fuel for boats."
   ],
   "buttons": [
     "Previous",
     "Next",
-    "Technical details",
+    "Technology in detail",
     "Concept drawing",
     "All stories",
     "Learn more"
-  ],
-  "tech": [
-    "Pyrolysis also produces gases and solid residues. We plan to measure all three fractions for each plastic mixture and test the oil for contaminants.",
-    "Our first prototype will run without solar panels. Measuring its energy demand will help us size the solar array and storage system."
   ],
   "progress": [
     "Project progress",
@@ -125,5 +121,7 @@
     "more": "More updates",
     "read": "Read article"
   },
-  "diagram": "Process diagram · Concept"
+  "diagram": "Process diagram · Concept",
+  "gasLabel": "Heat from process gas",
+  "labNav": "Technology"
 }

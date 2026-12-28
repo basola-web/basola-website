@@ -1,0 +1,419 @@
+---
+import Base from "../layouts/BaseLayout.astro";
+import Plant from "./Plant.astro";
+import { lab } from "../lab";
+const { t, lang } = Astro.props as { t: any; lang: keyof typeof lab };
+const l = lab[lang];
+const root = lang === "de" ? "/" : "/" + lang + "/";
+const link = root + "?topic=lab#contact";
+---
+
+<Base t={t} lang={lang} title={t.buttons[2] + " – BASOLA"} description={l.lead}>
+  <article class="wrap dossier">
+    <div class="paper imprint">BASOLA / {l.status}</div><div class="tools">
+      <a class="return" href={root + "?step=4#idee"}>← {l.back}</a><a
+        class="pdfDownload"
+        href={"/downloads/BASOLA-" + lang.toUpperCase() + ".pdf"}
+        download
+      >
+        {l.download} <span>PDF ↓</span></a
+      >
+    </div>
+    <div class="opening">
+      <div>
+        <p class="label">{l.tag}</p><h1>{l.title} <em>{l.accent}</em></h1>
+        <p class="lead">{l.lead}</p><a class="pill labContact" href={link}
+          >{l.action} ↗</a
+        >
+      </div>
+      <figure><Plant t={t} /><figcaption>{l.status}</figcaption></figure>
+    </div>
+    <section class="specs">
+      <h2>{l.profile}</h2><dl>
+        {
+          l.specs.map(([k, v]) => (
+            <div>
+              <>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+    <section class="questions">
+      <h2>{l.goal}</h2>
+      <div class="head">{l.cols.map((c) => <strong>{c}</strong>)}</div>
+      {
+        l.rows.map(([title, m, a], i) => (
+          <div class="row">
+            <>
+              <h3>
+                <span>0{i + 1}</span> {title}
+              </h3>
+              <p>
+                <strong>{l.cols[1]}</strong>
+                {m}
+              </p>
+              <p>
+                <strong>{l.cols[2]}</strong>
+                {a}
+              </p>
+            </>
+          </div>
+        ))
+      }
+    </section>
+    <section class="methods">
+      <h2>{l.method}</h2>
+      {
+        l.sections.map(([title, copy]) => (
+          <details>
+            <>
+              <summary>{title}</summary>
+              <p>{copy}</p>
+            </>
+          </details>
+        ))
+      }
+      <div class="paper">
+        {
+          l.sections.map(([title, copy]) => (
+            <div class="paragraph">
+              <>
+                <b>{title}</b>
+                <p>{copy}</p>
+              </>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+    <section class="invite">
+      <h2>{l.invite}</h2><p>{l.ask}</p><a class="pill labContact" href={link}
+        >{l.action} ↗</a
+      >
+      <p class="paper">BASOLA · basola.de · basola@karlsruhe.enactus.team</p>
+    </section>
+    <a class="return" href={root + "?step=4#idee"}>← {l.back}</a>
+  </article>
+  <style>
+    .pdfDownload {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      line-height: 1.35;
+    }
+    .pdfDownload span {
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 24px;
+      padding: 8px 13px;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+    .pdfDownload:hover span {
+      background: var(--rust);
+    }
+    @media (max-width: 680px) {
+      .tools {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+      .tools .pdfDownload {
+        justify-content: space-between;
+        border-block: 1px solid var(--line);
+      }
+    }
+    .dossier {
+      padding-block: 26px 65px;
+      overflow-wrap: anywhere;
+    }
+    .tools,
+    .opening,
+    .specs,
+    .methods,
+    .invite {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4vw;
+    }
+    .tools,
+    .return {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--rust);
+    }
+    .tools > * {
+      min-height: 44px;
+      padding-block: 10px;
+    }
+    .tools > *:hover,
+    .return:hover {
+      text-decoration: underline;
+    }
+    .opening,
+    section {
+      padding-block: clamp(44px, 6vw, 96px);
+    }
+    .opening > div {
+      flex: 1;
+    }
+    figure {
+      width: 49%;
+      text-align: center;
+    }
+    figure :global(svg) {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    figure :global(.shutter),
+    figure :global(.locator),
+    .row strong,
+    .paper {
+      display: none;
+    }
+    figure :global(.gasLine) {
+      stroke: #ad4818;
+    }
+    h1 {
+      font-size: clamp(52px, 5.6vw, 98px);
+      line-height: 1.04;
+      letter-spacing: -0.06em;
+    }
+    h1 em {
+      color: var(--rust);
+    }
+    .lead,
+    .invite p {
+      margin: 24px 0;
+      max-width: 56ch;
+    }
+    h2 {
+      font-size: clamp(32px, 3vw, 54px);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      margin: 0;
+    }
+    .specs,
+    .methods {
+      align-items: flex-start;
+      display: grid;
+      grid-template-columns: 30% 1fr;
+      border-top: 1px solid var(--ink);
+      row-gap: 0;
+    }
+    .methods h2 {
+      grid-row: span 5;
+    }
+    dl,
+    dd,
+    details,
+    summary {
+      margin: 0;
+    }
+    dl div {
+      display: grid;
+      grid-template-columns: 32% auto;
+      gap: 12px;
+    }
+    dl div,
+    details {
+      width: 100%;
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+      max-width: none;
+    }
+    dt,
+    .row span,
+    .head {
+      color: var(--rust);
+      font-weight: 750;
+    }
+    dl div:first-child,
+    .methods details:first-of-type {
+      padding-top: 0;
+    }
+    .questions {
+      border-top: 1px solid var(--ink);
+    }
+    .row,
+    .head {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 1.4fr;
+      gap: 4vw;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .head {
+      font-size: 14px;
+      margin-top: 24px;
+    }
+    .row h3 {
+      font-size: 1.1em;
+    }
+    .row span {
+      font-size: 14px;
+      margin-right: 5px;
+    }
+    summary {
+      display: flex;
+      justify-content: space-between;
+    }
+    details p {
+      text-align: left;
+      margin-bottom: 12px;
+      max-width: 65ch;
+    }
+    .invite {
+      display: block;
+      background: var(--ink);
+      color: var(--paper);
+      padding: clamp(24px, 5vw, 68px);
+      margin-bottom: 42px;
+    }
+    @media (max-width: 850px) {
+      .opening,
+      .specs,
+      .methods {
+        display: block;
+      }
+      figure {
+        width: 100%;
+        margin-top: 42px;
+      }
+      .head {
+        display: none;
+      }
+      .row {
+        display: block;
+      }
+      .row strong {
+        display: block;
+        font-size: 14px;
+        margin: 14px 0 2px;
+        color: var(--rust);
+      }
+      .specs h2,
+      .methods h2 {
+        margin-bottom: 25px;
+      }
+      dl div {
+        display: block;
+      }
+      .tools,
+      .return {
+        font-size: 13px;
+      }
+      .pill {
+        padding: 16px 18px;
+        font-size: 15px;
+      }
+    }
+    @media print {
+      :global(body) {
+        padding: 0 !important;
+        background: white !important;
+      }
+      :global(header),
+      :global(footer),
+      :global(.skip),
+      .tools,
+      .return,
+      .pill,
+      figure,
+      .row strong,
+      .methods details {
+        display: none !important;
+      }
+      .dossier {
+        width: 100%;
+        font-size: 10pt;
+        padding: 0;
+      }
+      h1,
+      h1 em,
+      h2 {
+        display: inline;
+        font-size: 18pt;
+      }
+      .opening,
+      section,
+      .invite,
+      .specs,
+      .methods {
+        display: block;
+        padding: 10px 0;
+        margin: 0;
+        color: black;
+        background: white;
+      }
+      .lead,
+      .invite p,
+      details p {
+        max-width: none;
+        margin: 6px 0;
+      }
+      details,
+      .row,
+      dl div {
+        padding: 5px 0;
+        break-inside: avoid;
+      }
+      dl div {
+        display: grid;
+      }
+      .row {
+        display: grid;
+        gap: 12px;
+      }
+      .methods {
+        break-before: page;
+      }
+      .imprint {
+        color: #99451d;
+        font-weight: 700;
+        border-bottom: 1pt solid;
+        padding-bottom: 8pt;
+      }
+      .paragraph {
+        margin: 12pt 0;
+        break-inside: avoid;
+      }
+      .paragraph b {
+        font-size: 11pt;
+        color: #99451d;
+      }
+      .head {
+        display: grid;
+        font-size: 10pt;
+        padding: 8pt 0;
+        margin-top: 8pt;
+        gap: 12px;
+      }
+      h1 em {
+        display: inline;
+      }
+      .invite {
+        border-top: 1pt solid;
+      }
+      .invite .paper {
+        color: #99451d;
+        font-weight: 700;
+      }
+      .methods h2,
+      .specs h2,
+      .paper {
+        display: block;
+        margin: 0 0 12px;
+      }
+      summary:after {
+        display: none;
+      }
+    }
+  </style>
+</Base>

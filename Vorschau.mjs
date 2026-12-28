@@ -6,6 +6,7 @@ import { execFile } from "node:child_process";
 const root = fileURLToPath(new URL("./dist/", import.meta.url));
 const types = {
   html: "text/html; charset=utf-8",
+  pdf: "application/pdf",
   css: "text/css",
   js: "text/javascript",
   woff2: "font/woff2",

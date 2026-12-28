@@ -145,8 +145,11 @@ const privacy =
                       </details>
                     )}
                     {i === 3 && (
-                      <a class="labLink" href="#mitmachen">
-                        {t.nav[4]} ↓
+                      <a
+                        class="labLink"
+                        href={(lang === "de" ? "/" : "/" + lang + "/") + "lab/"}
+                      >
+                        {t.buttons[2]} →
                       </a>
                     )}
                   </>

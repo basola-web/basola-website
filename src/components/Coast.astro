@@ -1,26 +1,23 @@
 ---
 import atlas from "../assets/atlas.json";
 const { lang } = Astro.props as { lang: "de" | "en" | "es" };
-const [world, country, coast, route, desc] = {
+const [world, country, coast, desc] = {
   de: [
     "Südamerika",
     "Kolumbien",
     "Pazifikküste",
-    "Seeweg · schematisch",
     "Nuquí liegt im Westen Kolumbiens direkt am Pazifik.",
   ],
   en: [
     "South America",
     "Colombia",
     "Pacific coast",
-    "Sea access · schematic",
     "Nuquí is on the Pacific coast of western Colombia.",
   ],
   es: [
     "Sudamérica",
     "Colombia",
     "Costa del Pacífico",
-    "Vía marítima · esquema",
     "Nuquí se sitúa en la costa del Pacífico, al oeste de Colombia.",
   ],
 }[lang];
@@ -98,8 +95,7 @@ const [world, country, coast, route, desc] = {
       stroke-dasharray="1 9"></circle>
   </svg>
   <div class="atlasLegend">
-    <span id="region">{country} · {coast}</span><span id="seaNote"
-      >{route}</span>
+    <span id="region">{country} · {coast}</span>
   </div>
 </div>
 <script>
@@ -132,8 +128,7 @@ const [world, country, coast, route, desc] = {
       `translate(${240 + z * (x - 77.27)} ${240 + z * (y - 5.71)})`,
     );
     marker.style.opacity = String(clamp((t - 0.72) * 5));
-    route.style.opacity = document.getElementById("seaNote")!.style.opacity =
-      String(clamp((t - 0.975) * 40));
+    route.style.opacity = String(clamp((t - 0.975) * 40));
     const point = water.getPointAtLength(
       water.getTotalLength() *
         (reduced.matches
@@ -172,14 +167,10 @@ const [world, country, coast, route, desc] = {
   }
   .atlasLegend {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     gap: 12px;
     margin-top: 18px;
     font-size: 12px;
     font-weight: 650;
-  }
-  .atlasLegend span:last-child {
-    text-align: right;
-    color: var(--rust);
   }
 </style>

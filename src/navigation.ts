@@ -85,11 +85,14 @@ if (document.body.classList.contains("home")) {
 if (location.hash === "#idee" && location.search.includes("step=")) {
   const n = Number(new URLSearchParams(location.search).get("step"));
   if (Number.isInteger(n) && n >= 1 && n <= 5)
-    window.addEventListener("pageshow", () =>
-      requestAnimationFrame(() => {
-        document
-          .querySelectorAll<HTMLButtonElement>(".controls button")
-          [n - 1]?.click();
-      }),
+    window.addEventListener(
+      "pageshow",
+      (event) =>
+        !event.persisted &&
+        requestAnimationFrame(() => {
+          document
+            .querySelectorAll<HTMLButtonElement>(".controls button")
+            [n - 1]?.click();
+        }),
     );
 }

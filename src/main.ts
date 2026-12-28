@@ -50,6 +50,10 @@ more.onclick = () => {
   if (!expanded) more.scrollIntoView({ block: "center", behavior: "instant" });
 };
 const form = document.querySelector("form")!;
+if (new URLSearchParams(location.search).get("topic") === "lab") {
+  const category = form.querySelector("select")!;
+  if (!category.value) category.value = "collaboration";
+}
 const submit = form.querySelector("button")!;
 const normal = submit.innerHTML;
 form.addEventListener("submit", () => {
