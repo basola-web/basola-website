@@ -239,7 +239,8 @@ footer a:last-child {
   gap: 12px;
   color: white;
 }
-.hero svg {
+.hero .label svg,
+.footline svg {
   color: var(--gold);
 }
 h1 em {
@@ -822,8 +823,47 @@ footer a:last-child {
   background: #eee9dc;
   font-size: 15px;
 }
-.heroInner .pill span {
-  color: var(--ink);
+.heroInner .pill:is(:hover, :focus-visible) span {
+  transform: translateY(3px);
+}
+.pill span,
+.footline span,
+.option b,
+.story b,
+.hero .label svg,
+.linkArrow {
+  flex: none;
+}
+.linkArrow {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.12em;
+  margin-inline-start: 0.3em;
+}
+.pill.labContact {
+  max-width: 100%;
+  gap: 8px;
+  justify-content: center;
+  text-align: center;
+}
+.labContact .linkArrow {
+  margin: 0;
+}
+@media (max-width: 420px) {
+  .pill.labContact {
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 360px) {
+  .bar .brand, .bar .languages, #toggle {
+    flex-shrink: 0;
+  }
+  .bar .brand {
+    width: 90px;
+  }
+  header .bar {
+    gap: 8px;
+  }
 }
 
 picture {

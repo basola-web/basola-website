@@ -1,4 +1,5 @@
 ---
+import LinkArrow from "./LinkArrow.astro";
 import Process from "./Process.astro";
 import { Picture } from "astro:assets";
 import Coast from "./Coast.astro";
@@ -49,7 +50,7 @@ const privacy =
           ></path><circle cx="10" cy="9" r="3"></circle></svg
         >{t.start[3]}
       </div>
-      <h1>{t.hero[0]}<em>{t.hero[1]}</em></h1>
+      <h1>{t.hero[0]}{' '}<em>{t.hero[1]}</em></h1>
       <p>{t.intro}</p><a class="pill" href="#idee"
         >{t.start[0]}
         <span
@@ -93,7 +94,7 @@ const privacy =
   <section class="wrap block split" id="warum">
     <div data-in>
       <p class="label">01 &nbsp; / &nbsp; {t.why[0]}</p><h2>
-        {t.why[1]}
+        {t.why[1]}{' '}
         <em>{t.why[2]}</em>
       </h2>
       {
@@ -138,7 +139,7 @@ const privacy =
                           <a href={"/news/" + id + "/"}>
                             <time>{data.date.slice(0, 7)}</time>
                             <span>
-                              {data.title.replace(/^[🥇🥈]\s*/u, "")} ↗
+                              {data.title.replace(/^[🥇🥈]\s*/u, "")}<LinkArrow />
                             </span>
                           </a>
                         ))}
@@ -179,7 +180,7 @@ const privacy =
     <div class="split">
       <div data-in>
         <p class="label">04 &nbsp; / &nbsp; {t.nav[4]}</p><h2>
-          {t.join[0]}
+          {t.join[0]}{' '}
           <em>{t.join[1]}</em>
         </h2><p class="label">{t.impact[0]}</p><p class="aim">{t.impact[1]}</p>
       </div>

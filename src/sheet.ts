@@ -6,7 +6,6 @@ import {
   type PDFFont,
 } from "pdf-lib";
 import { lab } from "./lab";
-import { version } from "../package.json";
 import de from "./i18n/de.json";
 import en from "./i18n/en.json";
 import es from "./i18n/es.json";
@@ -96,8 +95,6 @@ export async function renderSheet(
     });
     const meta =
       lang.toUpperCase() +
-      "   /   V" +
-      version +
       "   /   " +
       l.updated +
       " " +

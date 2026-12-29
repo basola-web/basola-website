@@ -1,4 +1,5 @@
 ---
+import LinkArrow from "./LinkArrow.astro";
 import Base from "../layouts/BaseLayout.astro";
 import Plant from "./Plant.astro";
 import { lab } from "../lab";
@@ -23,7 +24,7 @@ const link = root + "?topic=lab#contact";
       <div>
         <p class="label">{l.tag}</p><h1>{l.title} <em>{l.accent}</em></h1>
         <p class="lead">{l.lead}</p><a class="pill labContact" href={link}
-          >{l.action} ↗</a
+          >{l.action}<LinkArrow /></a
         >
       </div>
       <figure><Plant t={t} /><figcaption>{l.status}</figcaption></figure>
@@ -92,7 +93,7 @@ const link = root + "?topic=lab#contact";
     </section>
     <section class="invite">
       <h2>{l.invite}</h2><p>{l.ask}</p><a class="pill labContact" href={link}
-        >{l.action} ↗</a
+        >{l.action}<LinkArrow /></a
       >
       <p class="paper">BASOLA · basola.de · basola@karlsruhe.enactus.team</p>
     </section>

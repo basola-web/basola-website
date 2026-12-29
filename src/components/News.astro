@@ -1,4 +1,5 @@
 ---
+import LinkArrow from "./LinkArrow.astro";
 import { getCollection } from "astro:content";
 const { lang } = Astro.props;
 const items = (
@@ -45,7 +46,7 @@ const items = (
         ? "BASOLA en LinkedIn"
         : "BASOLA on LinkedIn"
   }
-  <span aria-hidden="true">↗</span>
+  <LinkArrow />
 </a>
 <style>
   .follow {
