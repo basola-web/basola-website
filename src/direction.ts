@@ -1,5 +1,5 @@
 // One reversible score for the photo layers, the globe, the material and the bay.
-export const cuts=[0,.535,1];
+export const cuts=[0,1];
 export const bay={enter:.446,clear:.575,leave:.765,end:.903};
 export const clip=(v:number)=>Math.max(0,Math.min(1,v));
 export function ramp(x:number,a:number,b:number){

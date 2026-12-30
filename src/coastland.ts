@@ -289,7 +289,7 @@ export function coastland(scene:T.Scene,compact:boolean,refresh:()=>void){
   launch.rotateZ(.029*Math.sin(time*1.36));
   launch.scale.setScalar(beam);
   // Drift in the foreground on the same water plane as the launch.
-  const drift=half*aspect*(-.47+1.10*flight);
+  const drift=half*aspect*(-.40+.44*flight);
   const channel=route+1.84;
   drifter.set(aim.x+(drift+channel*Math.sin(yaw))/Math.cos(yaw),.043+.025*Math.sin(time*1.72),channel+aim.z);
   camera.updateMatrixWorld();

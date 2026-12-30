@@ -118,9 +118,9 @@ function currents(){
 
 function technology(){
  const end=sequence('handover','.plan','top bottom','top top');
- end.fromTo('.plan > div',{scale:.72,rotationY:-24,transformPerspective:1250,yPercent:14},
+ end.fromTo('.plan > div',{scale:.94,rotationY:0,yPercent:4},
      {scale:1,rotationY:0,yPercent:0,ease:'power2.out',duration:.8},.2);
- const plan=sequence('blueprint',innerWidth>900?'#fortschritt .split':'.plan','top 82%','bottom 30%');
+ const plan=sequence('blueprint','.plan','top 96%','top 32%');
  plan.fromTo('.plan picture',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.38},.15)
    .fromTo('.draft16',{opacity:1,clipPath:'inset(0 0 0 0%)'},{opacity:.4,clipPath:'inset(0 0 0 100%)',duration:.38},.15)
    .fromTo('.planCoast',{opacity:0,scale:1.18},{opacity:.65,scale:1,duration:.4},.53);
@@ -154,7 +154,7 @@ function typography(){
  if(coast.classList.contains('cinematic')){
  
   frames.forEach((frame,i)=>{
-   const node=frame.querySelector<HTMLElement>('blockquote,.statement p:last-child')!;
+   const node=frame.querySelector<HTMLElement>('.statement p:last-child')!;
    const words=SplitText.create(node,{type:'words',wordsClass:'spoken',aria:'auto'});
    splitters.push(words);
    const length=()=>travelOf(coast,landscape);

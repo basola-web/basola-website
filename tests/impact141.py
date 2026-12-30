@@ -41,7 +41,7 @@ with sync_playwright() as pw:
    assert boat and abs(boat['x']-f*(w-boat['width']))<2,boat
   p.evaluate("""()=>{let a=document.querySelector('.coastScene').getBoundingClientRect(); scrollTo({top:scrollY+a.top+.35*(a.height-document.querySelector('.voice').offsetHeight),behavior:'instant'})}""")
   p.wait_for_timeout(1100)
-  print('portrait',p.evaluate("()=>{let v=document.querySelector('.olberPortrait video');return [v.currentTime,v.error?.message,v.className]}"))
+  print('portrait',p.evaluate("()=>{let v=document.querySelector('#interview21 video');return [v.currentTime,v.error?.message,v.className]}"))
   p.close()
  assert not errors,errors
  b.close()

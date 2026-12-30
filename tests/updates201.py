@@ -10,7 +10,7 @@ with sync_playwright() as pw:
   p.wait_for_selector('.history201',state='attached')
   p.evaluate('scrollTo({top:document.documentElement.scrollHeight,behavior:"instant"})')
   p.wait_for_function("document.querySelectorAll('.entry17.reached').length===4")
-  p.locator('.entry17 summary').first.click()
+  p.locator('.entry17 summary').last.click()
   p.wait_for_function("location.hash.includes('sonnencent')")
   before=p.url
   p.locator('.update191 a').click()

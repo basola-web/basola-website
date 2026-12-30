@@ -3,23 +3,7 @@ import { Image } from "astro:assets";
 import background from "../assets/coast/village.webp";
 import beach from "../assets/coast/beach.webp";
 import dusk from "../assets/coast/dusk.webp";
-import olber from "../assets/Olber.png";
-const { lang, caption, scene, controls } = Astro.props as { controls:string[]; scene:string[][]; caption:string; lang: "de" | "en" | "es" | "fr" };
-const [quote, role] = {
-  de: [
-    "„Mit einer Anlage zur Umwandlung von Plastikmüll in Kraftstoff könnte unsere Gemeinschaft das Müllproblem in den Küstenregionen und den Gemeinden lösen.“",
-    "Bewohner und Unternehmer in Ladrilleros",
-  ],
-  fr: ["« Avec une installation qui transforme les déchets plastiques en carburant, notre communauté pourrait résoudre le problème des déchets dans les zones côtières et les villages. »","Habitant et entrepreneur à Ladrilleros"],
-  en: [
-    "“With a facility to convert plastic waste into fuel, our community could solve the waste problem in the coastal regions and villages.”",
-    "Resident and entrepreneur in Ladrilleros",
-  ],
-  es: [
-    "«Con una planta que convierta los residuos plásticos en combustible, nuestra comunidad podría resolver el problema de la basura en las regiones costeras y los pueblos.»",
-    "Vecino y empresario de Ladrilleros",
-  ],
-}[lang];
+const { scene } = Astro.props as { scene:string[][] };
 ---
 
 <div class="coastScene">
@@ -30,24 +14,13 @@ const [quote, role] = {
    )}
   </div>
   <div class="coastFrames">
-    {scene.map(([place,lead,accent], i) => <Fragment>
-      {i===0 && <figure class="frame testimony">
-       <p class="label">{caption}</p>
-       <blockquote>{quote}</blockquote>
-       <figcaption>
-        <button type="button" class="olberPortrait" aria-label={controls[2]+" · Olber Grueso"} data-play={controls[2]} data-pause={controls[1]}><Image src={olber} width={176} height={176} alt="" loading="lazy" /><video muted playsinline loop preload="none" aria-hidden="true">
-         <source src="/assets/olber-portrait.webm" type="video/webm"/>
-         <source src="/assets/olber-portrait.mp4" type="video/mp4"/>
-        </video><span class="clipControl" aria-hidden="true"></span></button>
-        <div>Olber Grueso<span>{role}</span></div>
-       </figcaption>
-      </figure>}
+    {scene.map(([place,lead,accent]) =>
       <div class="frame statement">
        {place && <p class="label">{place}</p>}
        <p>{lead} <em>{accent}</em></p>
       </div>
-    </Fragment>)}
+    )}
   </div>
-  <div class="sceneTicks" aria-hidden="true">{[0,1].map(()=><i></i>)}</div>
+  <div class="sceneTicks" aria-hidden="true"><i></i></div>
  </div>
 </div>

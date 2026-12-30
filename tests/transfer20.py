@@ -22,7 +22,7 @@ with sync_playwright() as pw:
   p.evaluate('document.fonts.ready')
   p.evaluate("window.scrollTo({top:scrollY+document.querySelector('.journey').getBoundingClientRect().bottom-innerHeight,behavior:'instant'})")
   if gl:p.wait_for_selector('.model[data-view="3"] .spatial[data-tap-x]',timeout=60000)
-  for tag,k in [('source',.12),('hit',.78),('reverse',.12)]:
+  for tag,k in [('source',.12),('mid',.48),('rim',.73),('hit',.78),('back',.57),('reverse',.12)]:
    p.evaluate("""k=>{let r=document.querySelector('.flatGlass ellipse').getBoundingClientRect(),b=document.querySelector('.journey').getBoundingClientRect().bottom;
     scrollTo({top:scrollY+b-innerHeight*1.02+k*(r.top+r.height/2-b+innerHeight*.27)/.78,behavior:'instant'})}""",k)
    p.evaluate("()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true)))))")
@@ -33,8 +33,9 @@ with sync_playwright() as pw:
    print(w,tag,result,flush=True)
    if os.getenv('SNAPS'):p.screenshot(path='/tmp/pass'+str(w)+tag+'.jpg')
    assert op>.7 and 0<x<w and 0<y<h
+   assert abs(x-tx)<.5 and abs(x-sx)<.5,(tag,x,tx,sx)
    if tag=='hit':assert abs(x-tx)<2 and abs(y-ty)<6
-   else:assert abs(x-sx)<2 and abs(t-sy)<4
+   elif tag in ('source','reverse'):assert abs(x-sx)<2 and abs(t-sy)<4
   p.close()
  assert not errors,errors
  b.close()

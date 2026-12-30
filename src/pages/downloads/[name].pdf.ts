@@ -2,15 +2,16 @@ import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import sharp from "sharp";
 import Plant from "../../components/Plant.astro";
 import { lab } from "../../lab";
+import {brief} from "../../brief21";
 import { renderSheet } from "../../sheet";
 import type { APIRoute } from "astro";
 
 export const prerender = true;
 export function getStaticPaths() {
-  return Object.keys(lab).map((lang) => ({
-    params: { name: "BASOLA-" + lang.toUpperCase() },
-    props: { lang },
-  }));
+  return Object.keys(lab).flatMap(lang=>[false,true].map(info=>({
+    params: { name: "BASOLA-" + (info?"Info-":"") + lang.toUpperCase() },
+    props: { lang, info },
+  })));
 }
 async function graphics() {
   const container = await AstroContainer.create();
@@ -34,7 +35,7 @@ async function graphics() {
   return { plant, logo };
 }
 export const GET: APIRoute = async ({ props, params }) => {
-  const bytes = await renderSheet(props.lang, await graphics());
+  const bytes = await (props.info?brief:renderSheet)(props.lang, await graphics());
   return new Response(new Uint8Array(bytes), {
     headers: {
       "Content-Type": "application/pdf",

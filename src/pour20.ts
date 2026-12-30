@@ -3,6 +3,11 @@ import {ramp,clip} from './direction';
 
 // Shared by the two renderers. The skiff origin is its moving waterline.
 export const samplePose={angle:0,level:5};
+// Begin the hand-off by the team, independent of how many portraits are expanded.
+const team=document.getElementById('team');
+export function boarding(){
+ return team?ramp(1-team.getBoundingClientRect().top/innerHeight,.48,1.02):0;
+}
 const boat={x:0,y:0,beam:0,roll:0};
 let follow:(()=>void)|undefined;
 export function hull(x:number,y:number,beam=0,roll=0){Object.assign(boat,{x,y,beam,roll});follow?.()}
@@ -12,11 +17,14 @@ export function pour(){
  const art=get('.dropArt'),vial=get('.vial'),liquid=get('#oilPlane20'),top=get('#oilTop20');
  const stream=get('#stream20'),trace=get('#trace20'),glint=get('#glint20');
  const fallback=get('.seaFallback svg');
- const crew=get('#crew201'),cup=get('#cup201'),arm=get('#arm201'),decant=get('#decant201');
+ const goal=document.querySelector<HTMLElement>(".goal21")!;
+ const crew=get('#crew201'),nozzle=get('#nozzle202'),arm=get('#arm201'),hose=get('#hose202');
+ const rim=get('#hoseLight202'),signal=get('#tankSignal202');
+ const join=document.getElementById('mitmachen')!;
  let progress=0,finish=0,started=-1,frame=0;
  function animate(time:number){
   frame=0;if(started<0)return;
-  finish=clip((time-started)/1700);paint();
+  finish=clip((time-started)/2050);paint();
   if(finish<1)frame=requestAnimationFrame(animate);
  }
  function onScroll(){
@@ -43,37 +51,50 @@ export function pour(){
   const f=fallback.getBoundingClientRect();
   const w=document.documentElement.clientWidth,h=innerHeight;
   const total=Math.max(1,document.documentElement.scrollHeight-h);
-  const fraction=clip(scrollY/total),arrival=ramp(fraction,.89,.971);
+  goal.style.opacity=String(1-ramp(total-scrollY,4,Math.min(96,h*.14)));
+  const arrival=boarding();
   const bx=gpu?boat.x:f.left+f.width*.5,by=gpu?boat.y:f.top+f.height*.83;
   const scale=(gpu?boat.beam:f.width*.44)/43,roll=gpu?boat.roll:0;
   crew.setAttribute('transform',`translate(${bx} ${by}) rotate(${roll*180/Math.PI}) scale(${scale})`);
   crew.style.opacity=String(arrival);
-  const raise=ramp(fraction,.92,.986),tip=ramp(finish,.29,.62)-ramp(finish,.76,.98);
-  const lower=ramp(finish,.75,1);
-  const cx=28+4*raise-5*tip-4*lower,cy=-15-10*raise+4*tip+10*lower;
-  cup.setAttribute('transform',`translate(${cx} ${cy}) rotate(${-114*tip})`);
-  arm.setAttribute('d',`M22 -20 L27 ${cy+4} L${cx-3} ${cy+1}`);
-  decant.setAttribute('d',`M${cx-6} ${cy+5} Q${cx-8} ${cy+7} ${cx-5} -8`);
-  decant.style.opacity=String(ramp(finish,.52,.62)*(1-ramp(finish,.7,.8)));
+  // The operator lifts the nozzle at the invitation, then seats its tip
+  // in the filler neck before the fuel pulse can arrive.
+  const raise=ramp(1-join.getBoundingClientRect().top/h,.15,.93);
+  const dock=ramp(finish,0,.32)-ramp(finish,.81,1);
+  const lift=5*raise*(1-ramp(finish,.8,1));
+  const cx=27+dock,cy=(-21-lift)*(1-dock)-23*dock;
+  const angle=-28*raise*(1-dock)*(1-ramp(finish,.8,1));
+  const a2=angle*Math.PI/180;
+  const hx=cx-4*Math.cos(a2)-4*Math.sin(a2),hy=cy-4*Math.sin(a2)+4*Math.cos(a2);
+  nozzle.setAttribute('transform',`translate(${cx} ${cy}) rotate(${angle})`);
+  arm.setAttribute('d',`M22 -20 L23 ${cy+5} L${cx-2} ${cy}`);
+  const hosePath=`M45 -26 C49 -10 38 -7 33 -10 S${hx-3} ${hy+8} ${hx} ${hy}`;
+  hose.setAttribute('d',hosePath);rim.setAttribute('d',hosePath);
+  const flow=ramp(finish,.46,.74);
+  signal.style.opacity=String(ramp(finish,.66,.72)*(1-ramp(finish,.74,.83)));
+  rim.style.strokeDasharray=finish>0&&finish<.8?'6 80':'none';
+  rim.setAttribute('pathLength','60');
+  rim.style.strokeDashoffset=String(-54*flow);
+  rim.style.stroke=finish>.45&&finish<.8?'#fff09e':'#d99d57';
   const edge=w-Math.min(22,w*.03);
-  const tx=bx+scale*(cx*Math.cos(roll)-(cy-5)*Math.sin(roll));
-  const ty=by+scale*(cx*Math.sin(roll)+(cy-5)*Math.cos(roll));
+  const tx=bx+scale*(45*Math.cos(roll)+26*Math.sin(roll));
+  const ty=by+scale*(45*Math.sin(roll)-26*Math.cos(roll));
   // Once the glass leaves the viewport, a short travelling bead stays in the margin.
   const exit=total-scrollY;
   const distance=clip(1-exit/Math.max(1,total-scrollY-r.top+.1*h));
   const lead=ramp(p,.35,.76);
-  const dropY=h*(.51+.34*distance);
-  const catchUp=ramp(finish,0,.24);
+  const dropY=h*(.51+.32*distance);
+  const catchUp=ramp(finish,.04,.47);
   const headY=p<1?y+(Math.max(y+4,h*.51)-y)*lead:dropY+(ty-dropY)*catchUp;
   const detach=ramp(p,.58,.94);
-  const tailY=y+(headY-h*.115*(1-ramp(finish,.14,.29))-y)*detach;
+  const tailY=y+(headY-h*.115*(1-ramp(finish,.35,.48))-y)*detach;
   const startX=x+(edge-x)*detach;
   const endX=x+(edge-x)*ramp(p,.35,.51)+(tx-edge)*catchUp;
   trace.setAttribute('d',`M${startX} ${tailY} Q${endX} ${tailY+3} ${endX} ${tailY+Math.max(0,(headY-tailY)*.63)} Q${endX} ${headY-4} ${endX} ${headY}`);
   trace.setAttribute('stroke-width',String(2.4-1.1*detach));
-  trace.style.opacity=String(1-ramp(finish,.21,.29));
-  glint.setAttribute('transform',`translate(${endX} ${headY}) scale(${.29+.22*ramp(finish,.18,.27)})`);
-  glint.style.opacity=String(1-ramp(finish,.25,.35));
+  trace.style.opacity=String(1-ramp(finish,.45,.5));
+  glint.setAttribute('transform',`translate(${endX} ${headY}) scale(${.29+.22*ramp(finish,.38,.48)})`);
+  glint.style.opacity=String(1-ramp(finish,.46,.53));
   stream.style.opacity=String(clip((p-.35)*30));
  }
  follow=()=>{if(progress>.35)paint()};

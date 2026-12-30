@@ -1,12 +1,24 @@
-# BASOLA 20.1
+# BASOLA 21.2
 
-Die Kamera folgt dem Kunststoffstück durch die Stirntür zum Förderband. Für die Nahansichten wird die Containerhülle ausgeblendet. Die letzte Szene startet automatisch am unteren Seitenrand. Die Figur fängt dort den Tropfen auf. Der Vorgang illustriert ein Entwicklungsziel. Die Laborseite führt mit dem Pfeil zur vorherigen internen Seite zurück. Bei Direkteinstieg öffnet der Pfeil die Startseite der gewählten Sprache.
+Olbers Aussage ist ausschließlich im freiwilligen Video mit Untertiteln zu hören und zu lesen. Die Vorschau „Eine Stimme aus Ladrilleros“ zeigt ein Standbild aus dem Video. Beim Übergang zum Öl richtet sich das Glas am Auslass der Anlage aus. Der anschließende Küstenabschnitt verbindet Ladrilleros und Nuquí in einer Szene.
+
+Unter `/#foerdern` stehen die Förderansicht und das Projektblatt. Alle vier Sprachfassungen verwenden die in der Projektmeldung bestätigte Förderzusage. Es gibt keinen öffentlichen Finanzierungsstand und keine direkte Zahlung. Die Detailbilder in public/support/part*.webp sind Ansichten der Baugruppen 03_Reactor, 04_Condenser und 05_Receiver aus public/models/BASOLA-Anlage.glb. Bei Modelländerungen die drei Ansichten aktualisieren. src/brief21.ts erstellt die Projektblätter beim Build.
+
+Olbers Interview aus Ladrilleros öffnet sich über eine Schaltfläche beim Abschnitt „Warum BASOLA?“. Quelle ist IMG_5051.MP4, Ausschnitt ab 0,85 Sekunden, mit Originalton und vier Untertitelspuren. Beim Hosting .vtt als text/vtt ausliefern. Vor dem Veröffentlichen die Freigabe für Bild, Stimme und Übersetzungen bestätigen. Die folgenden älteren Versionsnotizen sind historisch.
+
+Die Kamera folgt dem Kunststoffstück durch die Stirntür zum Förderband. Für die Nahansichten wird die Containerhülle ausgeblendet. Das Kunststoffstück bewegt sich auf einer abgestimmten Bahn vom Wasser zum Strand. Die Figur erscheint beim Team und führt am Seitenende eine Zapfpistole zum Tank. Das ist eine Zukunftsvision. Die Kraftstoffeignung ist noch offen. Bei „Technik einbringen“ zeichnet sich die Anlage in der Desktopvorschau von links nach rechts ab. Die Laborseite führt mit dem Pfeil zur vorherigen internen Seite zurück. Bei Direkteinstieg öffnet der Pfeil die Startseite der gewählten Sprache.
+
+## Kontakt und Förderung
+
+Für einen Aufruf an Förderer die eigene Website-Adresse mit `/?topic=funding#contact` ergänzen. Für Labore gibt es `/?topic=lab#contact`. Beide Links wählen das Thema vor. Das Formular schickt eine Anfrage und löst keine Zahlung aus. Bei Social-Media-Beiträgen kann auch direkt auf `/#fortschritt` verlinkt werden. Der Abschnitt zeigt den Entwicklungsstand und die Verwendung möglicher Spenden. Die Meilensteine unter `/news/#meilensteine` laufen vom ältesten zum neuesten Eintrag.
+
+Vor der Veröffentlichung den externen Formularversand mit einer eigenen Testnachricht bestätigen. Eine echte Zustellung lässt sich nur über das Zielpostfach nachweisen.
 
 ## Start
 
 Unter Windows die ZIP vollständig in einen neuen Ordner entpacken. Mit Node.js 24 LTS öffnet START.cmd die fertige Vorschau aus dist im Browser. Dafür ist keine Paketinstallation nötig. Alternativ im Projektordner `node Vorschau.mjs` ausführen und die angezeigte Adresse öffnen.
 
-Für die Entwicklung `npm ci`, dann `npm run dev` verwenden. Unter Windows erledigt ENTWICKLUNG.cmd die Einrichtung beim ersten Start. Nach Änderungen aktualisiert `npm run build` den Ordner dist einschließlich der vier PDF-Dateien.
+Für die Entwicklung `npm ci`, dann `npm run dev` verwenden. Unter Windows erledigt ENTWICKLUNG.cmd die Einrichtung beim ersten Start. Nach Änderungen aktualisiert `npm run build` den Ordner dist einschließlich der vier technischen Datenblätter und vier Projektblätter.
 
 ## Inhalt und Animation
 

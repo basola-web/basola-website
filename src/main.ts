@@ -1,4 +1,4 @@
-import {hull} from './pour20';
+import {hull,boarding} from './pour20';
 import './map181';
 import './surf17';
 import "./process";
@@ -47,7 +47,8 @@ document.querySelectorAll<HTMLAnchorElement>(".option").forEach(
       const selector = document.querySelector<HTMLSelectElement>("form select")!;
       selector.value = a.dataset.key!;
       showPrompt();
-      requestAnimationFrame(() => document.querySelector<HTMLInputElement>("input[name=name]")!.focus({ preventScroll: true }));
+      if(matchMedia('(pointer:fine)').matches)
+       requestAnimationFrame(() => document.querySelector<HTMLInputElement>("input[name=name]")!.focus({ preventScroll: true }));
     }),
 );
 if ("IntersectionObserver" in window) {
@@ -75,9 +76,10 @@ more.onclick = () => {
   if (!expanded) more.scrollIntoView({ block: "center", behavior: "instant" });
 };
 const form = document.querySelector<HTMLFormElement>("#contact form")!;
-if (new URLSearchParams(location.search).get("topic") === "lab") {
+const topic202 = new URLSearchParams(location.search).get("topic");
+if (topic202 === "lab" || topic202 === "funding") {
   const category = form.querySelector("select")!;
-  if (!category.value) category.value = "testing";
+  category.value = topic202 === "funding" ? "funding" : "testing";
 }
 const submit = form.querySelector("button")!;
 const normal = submit.innerHTML;
@@ -101,11 +103,22 @@ const promptLine = document.querySelector<HTMLElement>('#prompt')!;
 function showPrompt() {
   const match=Array.from(document.querySelectorAll<HTMLElement>('.option')).find(a=>a.dataset.key===category.value);
   const guide=form.querySelector<HTMLElement>('.guide')!;
+  const mail=document.querySelector<HTMLAnchorElement>('.direct202')!;
+  mail.href='mailto:basola@karlsruhe.enactus.team'+(match?'?subject='+encodeURIComponent('BASOLA – '+category.selectedOptions[0].textContent!.trim()):'');
   guide.hidden=!match;
   guide.querySelector('a')!.hidden=category.value!=='testing';
   guide.querySelector('#helpText')!.textContent=match?.dataset.info || '';
   promptLine.textContent=match?.dataset.prompt || '';
 }
+document.querySelector('[data-funding]')?.addEventListener('click',()=>{
+ if(!form.querySelector<HTMLTextAreaElement>('textarea')!.value.trim()){category.value='funding';showPrompt();
+   const panel=document.querySelector<HTMLElement>('#foerdern')!;
+   if(panel.dataset.choice!=='0'){
+    const part=panel.querySelector('[aria-pressed=true]')!.textContent!.trim();
+    form.querySelector('#helpText')!.textContent=panel.querySelector('.uses21 [aria-hidden=false]')!.textContent;
+    document.querySelector<HTMLAnchorElement>('.direct202')!.href+=encodeURIComponent(' – '+part);
+   }}
+});
 category.addEventListener('change',showPrompt);
 window.addEventListener('pageshow',showPrompt);
 showPrompt();
@@ -119,7 +132,7 @@ afterOpening.then(()=>{if(!motion.matches) import('./world').then(m=>m.world()).
 
 // Keep existing single-tap links. Only the decorative preview changes.
 const offers=Array.from(document.querySelectorAll<HTMLAnchorElement>('#mitmachen .option'));
-const previews=Array.from(document.querySelectorAll<HTMLElement>('.opportunity img,.opportunity svg'));
+const previews=Array.from(document.querySelectorAll<HTMLElement>('.opportunity > img,.opportunity > .drawing202,.opportunity > svg'));
 if(offers.length===4&&previews.length===4){
  let current=0;
  function select(i:number){
@@ -144,7 +157,7 @@ function backup(){
   boatFrame=0;
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const fraction=Math.min(1,Math.max(0,scrollY/max));
-  const growth=Math.max(0,Math.min(1,(fraction-.883)/.092));
+  const growth=.68*boarding()+.32*Math.max(0,Math.min(1,(fraction-.91)/.072));
   const size=Math.max(34,Math.min(62,innerWidth*.047));
   rescue.style.width=(size+growth*(Math.max(96,Math.min(122,innerWidth*.249))-size))+'px';
   const run=document.documentElement.clientWidth-rescue.getBoundingClientRect().width;
@@ -175,33 +188,5 @@ if(location.hash==='#idee'&&location.search.includes('step=')){
  else addEventListener('pageshow',restore,{once:true});
 }
 
-// The portrait is also visible without a pinned scroll scene (landscape phones).
-const portraitButton=document.querySelector<HTMLButtonElement>('.olberPortrait')!;
-const portrait=portraitButton.querySelector('video')!;
-const dataSaver=(navigator as Navigator & {connection?:{saveData?:boolean}}).connection?.saveData;
-let onScreen=false, userPaused=false, requested=false;
-portrait.muted=true;
-function portraitState(){
- const playing=!portrait.paused;
- portraitButton.toggleAttribute('data-active',playing);
- portraitButton.setAttribute('aria-label',(playing?portraitButton.dataset.pause:portraitButton.dataset.play)+' · Olber Grueso');
-}
-function syncPortrait(){
- if(document.hidden||!onScreen||userPaused||(!requested&&(motion.matches||dataSaver))){
-  portrait.pause();
- }else portrait.play().catch(portraitState);
-}
-portrait.addEventListener('playing',()=>{portrait.classList.add('playing');portraitState()});
-portrait.addEventListener('pause',portraitState);
-portraitButton.onclick=()=>{
- requested=true;
- onScreen=true;
- userPaused=!portrait.paused;
- syncPortrait();
-};
-new IntersectionObserver(([entry])=>{
- onScreen=entry.isIntersecting&&entry.intersectionRatio>=.4;
- syncPortrait();
-},{threshold:[0,.4]}).observe(portraitButton);
-document.addEventListener('visibilitychange',syncPortrait);
-motion.addEventListener('change',()=>{requested=false;syncPortrait()});
+
+import './support21';

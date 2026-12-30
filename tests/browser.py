@@ -43,12 +43,12 @@ with sync_playwright() as pw:
    for faq in p.locator('.questions details').all():
     faq.locator('summary').click()
     assert faq.locator('p').first.is_visible()
-   p.locator('.entry17 summary').first.click()
+   p.locator('.entry17 summary').last.click()
    p.wait_for_selector('.entry17[open] .endLinks')
    p.wait_for_function("location.hash.includes('sonnencent')")
    assert 'sonnencent' in p.url
    assert all('sonnencent' in e for e in p.locator('.languages a').evaluate_all('els=>els.map(e=>e.href)'))
-   p.locator('.endLinks a').first.click()
+   p.locator('.entry17[open] .endLinks a').first.click()
    p.wait_for_url(root+loc+'#fortschritt')
    p.wait_for_function("Math.abs(document.getElementById('fortschritt').getBoundingClientRect().top)<80")
    if w<=760:
@@ -88,7 +88,7 @@ with sync_playwright() as pw:
     el.locator('summary').click()
     assert el.locator('p').is_visible()
    p.locator('.return').last.click()
-   p.wait_for_url(root+loc)
+   p.wait_for_function("path=>location.pathname===path",arg=loc)
    p.wait_for_selector('.journey.ready',state='attached')
    p.click('.labEntry')
    p.locator('.labContact').first.click()
@@ -99,7 +99,7 @@ with sync_playwright() as pw:
     a.click()
     assert p.input_value('form select')==a.get_attribute('data-key')
     assert p.locator('#prompt').inner_text()==a.get_attribute('data-prompt')
-    p.wait_for_function("document.activeElement.name==='name'")
+    p.wait_for_function("matchMedia('(pointer:fine)').matches ? document.activeElement.name==='name' : !document.activeElement.matches('input,textarea')")
    assert p.get_attribute('.notice','target')=='_blank'
    assert not p.evaluate('document.querySelector("form").checkValidity()')
    p.fill('[name=name]','Test');p.fill('textarea','Test');p.fill('[type=email]','test@example.org')

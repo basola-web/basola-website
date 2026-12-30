@@ -137,10 +137,22 @@ for (const base of ['/', '/en/', '/es/', '/fr/']) {
  assert(page.includes('id="bead20"') && page.includes('id="tap20"'));
  assert(!page.includes('class="horizons"') && !page.includes('class="crossing16"'));
  assert(page.includes('class="pledge20"') && page.includes('class="planet"'));
- assert.equal((page.match(/class="frame /g)||[]).length,2);
+ assert.equal((page.match(/class="frame /g)||[]).length,1);
+ assert(!page.includes("<blockquote") && page.includes("class=\"frame statement\""));
  assert(!page.includes('name="nextsteps"')&&!page.includes('class="story"'));
  assert.equal((pages.get(base+'news/').match(/name="nextsteps"/g)||[]).length,3);
  assert.equal((pages.get(base+'news/').match(/class="entry17"/g)||[]).length,4);
  assert(!page.includes('class="resultLink"'));
 }
 console.log("Reading order, coast, milestones and complete archives OK");
+for(const code of ['DE','EN','ES','FR']){
+ const locale=code.toLowerCase(),html=pages.get(code==='DE'?'/':'/'+locale+'/');
+ const info='/downloads/BASOLA-Info-'+code+'.pdf';
+ assert(html.includes('href="'+info+'" download'));
+ const bytes=read('dist'+info);
+ assert(bytes.subarray(0,5).toString()==='%PDF-'&&bytes.subarray(-32).includes('%%EOF'));
+ assert(html.includes('id="watch21"')&&html.includes('id="foerdern"'));
+ assert.equal((html.match(/data-part21=/g)||[]).length,4);
+ assert.equal((read('dist/support/'+locale+'.vtt','utf8').match(/-->/g)||[]).length,6);
+}
+console.log("4 project briefs, 4 caption tracks and funding panels OK");

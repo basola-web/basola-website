@@ -21,7 +21,7 @@ with sync_playwright() as pw:
    if k in (.21,.08):assert a[1]>.8 and w*.89<a[2]<w and h*.4<a[3]<h*.62
   p.evaluate("scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})")
   p.wait_for_function("getComputedStyle(document.querySelector('#crew201')).opacity==='1'")
-  p.wait_for_function("document.querySelector('#cup201').getAttribute('transform').endsWith('rotate(0)') && document.querySelector('#trace20').style.opacity==='0'")
+  p.wait_for_function("document.querySelector('#nozzle202').getAttribute('transform').endsWith('rotate(0)') && document.querySelector('#trace20').style.opacity==='0'")
   assert p.evaluate("document.querySelector('#crew201').getBoundingClientRect().right<=innerWidth")
   p.close()
  assert not errors,errors

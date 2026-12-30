@@ -10,7 +10,7 @@
     "Du plastique à terre.",
     "Du carburant par bateau."
   ],
-  "intro": "Avec nos partenaires en Colombie, nous concevons une installation solaire pour transformer les déchets plastiques en huile sur place.",
+  "intro": "À Nuquí, le transport des déchets plastiques par bateau coûte souvent trop cher. Nous concevons une installation solaire pour les transformer en huile sur place.",
   "start": [
     "Découvrir le projet",
     "Pause",
@@ -24,10 +24,10 @@
     "Que devient le plastique ?"
   ],
   "issues": [
-    "Les bateaux livrent des vivres et du carburant à Nuquí. Au retour, le transport des déchets plastiques coûte souvent trop cher.",
-    "Ce qui ne peut être vendu ou recyclé reste souvent sur la rive ou finit brûlé."
+    "Les bateaux apportent vivres et carburant à Nuquí. Au retour, chaque sac de déchets occupe de la place à bord.",
+    "Les déchets inutilisables sur place restent souvent sur le rivage ou sont brûlés."
   ],
-  "loc": "À Nuquí, nous travaillons avec Plástico Precioso. C’est ici que nous souhaitons tester notre installation pilote.",
+  "loc": "Nous souhaitons tester notre installation pilote ici.",
   "solution": [
     "Notre idée",
     "Du plastique",
@@ -69,7 +69,7 @@
     "Nous préparons un prototype à chauffage électrique. Avant d’ajouter des panneaux solaires, nous voulons mesurer la consommation électrique par lot.",
     "Objectif",
     "Une unité pilote à Nuquí",
-    "Avec Plástico Precioso et la communauté, nous souhaitons tester une installation solaire à Nuquí."
+    "À Nuquí, nous souhaitons tester avec la population locale comment valoriser les déchets plastiques adaptés."
   ],
   "impact": [
     "Notre ambition",
@@ -92,18 +92,19 @@
   "team": {
     "label": "Enactus Karlsruhe",
     "title": "Notre équipe",
-    "intro": "Nous étudions au KIT et travaillons bénévolement sur BASOLA au sein d’Enactus Karlsruhe.",
-    "photo": "L’équipe BASOLA dans l’atelier"
+    "intro": "Étudiants à l’Institut de technologie de Karlsruhe (KIT), nous concevons bénévolement l’installation et préparons les essais au sein d’Enactus Karlsruhe.",
+    "photo": "L’équipe BASOLA dans l’atelier",
+    "email": "Écrire à l’équipe"
   },
   "notice": "Envoi via FormSubmit. Politique de confidentialité",
   "contact": {
     "eyebrow": "Contact",
     "heading": "Parlons de vos idées.",
-    "lead": "Choisissez le sujet de votre message.",
+    "lead": "Une question ou une idée ? Quelques lignes suffisent.",
     "name": "Nom",
     "email": "E-mail",
     "organisation": "Organisation",
-    "category": "Je souhaite",
+    "category": "Sujet",
     "categoryPlaceholder": "Choisir un sujet",
     "categories": {
       "funding": "Financer le projet",
@@ -112,7 +113,8 @@
       "testing": "Participer aux essais"
     },
     "message": "Message",
-    "submit": "Envoyer le message"
+    "submit": "Envoyer le message",
+    "general": "Poser une question"
   },
   "news": {
     "eyebrow": "Prix et actualités",
@@ -149,17 +151,17 @@
       ],
       [
         "Comment organiser l’entretien à Nuquí ?",
-        "Avec Plástico Precioso et les habitants, nous voulons identifier les compétences disponibles, les formations utiles et les moyens d’acheminer les pièces."
+        "Avec les partenaires locaux, nous voulons préciser les besoins en personnel, en formation et en pièces de rechange."
       ]
     ],
     "prompts": [
-      "Quelle partie du projet souhaitez-vous financer ?",
+      "Souhaitez-vous financer des matériaux, la fabrication ou une analyse ? Quelques mots suffisent.",
       "Quelle mission vous intéresse et de combien de temps disposez-vous ?",
       "Quels composants ou procédés de fabrication connaissez-vous ?",
       "Quelle mesure ou question intéresse votre laboratoire ?"
     ],
     "status": "Décembre 2026",
-    "roles": "Nous préparons les essais à Nuquí avec Plástico Precioso.",
+    "roles": "À Nuquí, nous souhaitons tester avec la population locale comment valoriser les déchets plastiques adaptés.",
     "archive": "Notre histoire",
     "explore": "Explorer l’installation",
     "diary": [
@@ -171,7 +173,7 @@
     "caption": "Voix de la côte · Ladrilleros",
     "ask": "Comment nous aider",
     "subs": [
-      "Votre soutien nous permettra d’acheter le matériel et de faire analyser les premiers échantillons.",
+      "Nous pouvons vous présenter les pièces et les essais à financer en priorité.",
       "Conception, traduction ou création graphique, parlez-nous de vos envies.",
       "Nous recherchons des compétences en fabrication et en soudage pour le premier prototype.",
       "Nous nous intéressons à la composition de l’huile, au bilan de masse et aux besoins thermiques."
@@ -204,13 +206,53 @@
     "Deuxième prix au concours d’idées du KIT"
   ],
   "sample": [
-    "Peut-on en faire du carburant pour bateaux ?",
-    "Les analyses en laboratoire nous aideront à déterminer si l’huile peut être raffinée pour cet usage et comment.",
+    "Pour les bateaux de Nuquí",
+    "Notre objectif est de produire du carburant pour les bateaux de pêche locaux. Les premières analyses nous aideront à identifier les composants utilisables et les traitements nécessaires.",
     "Analyse de l’huile"
   ],
-  "brief": "Nous préparons la construction d’un prototype à chauffage électrique. La consommation mesurée à chaque essai nous aidera à dimensionner l’installation solaire pour Nuquí.",
+  "brief": "Notre modèle est prêt. À Karlsruhe, nous préparons un prototype à chauffage électrique pour mesurer la quantité d’huile obtenue et la consommation électrique. Ces données nous aideront à dimensionner les panneaux solaires à Nuquí.",
   "moreStatus": "Suivre le projet",
   "gating": "BASOLA devient un projet Enactus",
   "pledge": "20 000 € promis pour le développement",
-  "scrollHint": "Faire défiler"
+  "scrollHint": "Faire défiler",
+  "request": "Nous recherchons des financements, des pièces et des ateliers pour construire le prototype.",
+  "requestLink": "Parler de votre soutien",
+  "fund21": {
+    "heading": "Comment nous aider",
+    "tabs": [
+      "Projet",
+      "Réacteur",
+      "Refroidisseur",
+      "Cuve"
+    ],
+    "texts": [
+      "EWS soutient le développement. Nous cherchons des partenaires pour la fabrication et les essais.",
+      "Un atelier peut fabriquer la cuve du réacteur. Les dons nous aident à acheter l’acier inoxydable et les éléments chauffants.",
+      "Pour refroidir les vapeurs, il faut des tubes et des sondes de température. Vous pouvez fournir du matériel ou des instruments de mesure.",
+      "La cuve recueille l’huile. Vos dons peuvent financer l’analyse des premiers échantillons en laboratoire."
+    ],
+    "pdf": "Fiche du projet",
+    "why": "Pourquoi transformer le plastique en huile ?",
+    "answer": "Nous écartons les plastiques directement recyclables sur place. Pour les autres déchets adaptés, nous comparerons la consommation d’énergie, les émissions et les résidus aux pratiques actuelles à Nuquí, jusqu’à l’utilisation de l’huile.",
+    "awards": [
+      "2e place",
+      "2e au monde",
+      "20 000 €"
+    ],
+    "labels": [
+      "Concours d’idées du KIT",
+      "iTwin4Good",
+      "Soutien promis par EWS"
+    ],
+    "play": "Une voix de Ladrilleros",
+    "close": "Fermer",
+    "goal": "Notre objectif à Nuquí",
+    "title": "Du modèle au prototype",
+    "backing": "Elektrizitätswerke Schönau a confirmé son soutien au développement. Nous cherchons d’autres partenaires pour la fabrication et les premiers essais.",
+    "needs": "Nous cherchons des ateliers, des laboratoires pour analyser l’huile et des soutiens pour financer le matériel ou les essais.",
+    "who": "Qui peut aider ?",
+    "progress": "Avancement",
+    "caption": "Olber de Ladrilleros · Espagnol sous-titré",
+    "watch": "Voir la vidéo"
+  }
 }

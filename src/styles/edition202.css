@@ -1,0 +1,27 @@
+/* The sheet stays level as the drafting line travels over it. */
+.opportunity .drawing202{position:absolute;inset:0;overflow:hidden;background-color:#103634;background-image:linear-gradient(#c0e8d810 1px,transparent 1px),linear-gradient(90deg,#c0e8d810 1px,transparent 1px);background-size:22px 22px;opacity:0}
+.opportunity .drawing202[data-active]{opacity:1}
+.home .opportunity .drawing202 img{inset:0;object-fit:contain;opacity:1;transform:none;padding:4% 5%;width:100%;height:100%}
+@media(prefers-reduced-motion:no-preference){
+ .drawing202{transition:opacity .2s}
+ .drawing202[data-active] img{animation:draft202 .78s cubic-bezier(.36,.09,.24,1) both}
+ .drawing202[data-active]:after{content:'';position:absolute;inset:5% auto 5% 0;width:1px;background:#ffcb6e;box-shadow:0 0 10px 1px #ffbe5973;animation:pen202 .78s cubic-bezier(.36,.09,.24,1) both}
+ @keyframes draft202{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes pen202{0%{left:0;opacity:0}12%,84%{opacity:1}100%{left:100%;opacity:0}}
+}
+.request202{max-width:42ch;margin:1.1em 0 0;border-top:1px solid #fff3;padding-top:1.05em;line-height:1.55;font-size:clamp(16px,1.15vw,19px)}
+.request202 a{color:#ffda8b;font-weight:650;text-underline-offset:4px}
+.teamLinks202{display:flex;align-items:center;gap:4px 24px;flex-wrap:wrap;margin-top:12px}
+.teamLinks202 a{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-weight:650;color:var(--rust)}
+.teamLinks202 a:hover,.request202 a:hover{text-decoration:underline;text-underline-offset:4px}
+#contact h2{margin-bottom:16px}
+#contact .contactLead202{max-width:34ch;line-height:1.48;margin-bottom:12px;font-size:clamp(17px,1.3vw,21px)}
+#contact :is(.direct202,.network202){display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;min-height:44px}
+#contact :is(.direct202,.network202) svg{flex:none}
+#contact :is(.direct202,.network202):hover{color:#ffda8b}
+#contact select{min-width:0;max-width:100%;text-overflow:ellipsis}
+#contact :is(.formArea,form,label,form>div){min-width:0}
+@media(max-width:540px){
+ #contact .split{gap:26px}
+ .teamLinks202{column-gap:18px}
+}

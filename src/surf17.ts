@@ -13,6 +13,7 @@ function sync(){
  volume.gain.setTargetAtTime(.016+.079*coast,t,.4);
  filter.frequency.setTargetAtTime(240+coast*785,t,.5);
 }
+document.addEventListener('interview21',()=>{if(document.querySelector('#interview21[open]'))ctx?.suspend();else if(!document.hidden)ctx?.resume()});
 function tick(){if(ctx&&!scheduled)scheduled=requestAnimationFrame(sync)}
 async function toggle(){
  if(ctx){
@@ -41,7 +42,7 @@ if(window.AudioContext){
  button.onclick=stop.onclick=toggle;
  new IntersectionObserver(([entry])=>{away=!entry.isIntersecting;stop.hidden=!ctx||!away}).observe(hero);
  window.addEventListener('scroll',tick,{passive:true});
- document.addEventListener('visibilitychange',()=>document.hidden?ctx?.suspend():ctx?.resume());
+ document.addEventListener('visibilitychange',()=>document.hidden||document.querySelector('#interview21[open]')?ctx?.suspend():ctx?.resume());
  window.addEventListener('pagehide',()=>ctx?.suspend());
  window.addEventListener('pageshow',()=>ctx?.resume());
 }

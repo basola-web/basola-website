@@ -45,10 +45,10 @@ export function followMaterial(){
   const alpha=ramp(story,-.075,.035)*(1-dissolve);
   if(alpha<.001){hide();return}
   if(!shown){carrier.hidden=false;shown=true}
-  const bay=ramp(story,.39,.87);
+  const bay=ramp(story,.464,.889);
   const drift=ramp(story,.01,.405);
-  const sail=ramp(story,.84,1);
-  const midX=.78-.48*drift+.45*bay;
+  const sail=ramp(1-relative,-.125,.61);
+  const midX=.78-.48*drift+.22*bay;
   const midY=.83+.045*Math.sin(drift*Math.PI)+.035*bay;
   let x=midX*w,y=midY*h;
   if(coastPoint){

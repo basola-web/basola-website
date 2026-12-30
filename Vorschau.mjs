@@ -14,6 +14,7 @@ const types = {
   woff2: "font/woff2",
   svg: "image/svg+xml",
   webm: "video/webm",
+  vtt: "text/vtt; charset=utf-8",
   mp4: "video/mp4",
   png: "image/png",
   avif: "image/avif",

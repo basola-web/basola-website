@@ -1,0 +1,75 @@
+#watch21{display:flex;width:100%;max-width:520px;align-items:center;text-align:left;gap:clamp(25px,2.4vw,36px);color:var(--ink);margin-top:clamp(20px,2vw,32px);border-block:1px solid #13413b35;padding-block:16px}
+#watch21 .still212{position:relative;width:35%;flex:none}
+#watch21 img{display:block;width:100%;height:auto;aspect-ratio:1.55;border-radius:4px;object-fit:cover}
+#watch21 i{position:absolute;right:0;top:50%;transform:translate(40%,-50%);display:grid;place-items:center;width:clamp(38px,3.8vw,52px);aspect-ratio:1;border-radius:50%;background:#ffcf79;color:var(--ink);box-shadow:0 2px 9px #0e393830}
+#watch21 strong{display:block;max-width:19ch;font-size:clamp(17px,1.55vw,25px);line-height:1.15;letter-spacing:-.03em}
+#watch21 small{display:block;margin-top:8px;font-size:clamp(13px,1vw,16px);font-weight:650;color:var(--rust)}
+#watch21:is(:hover,:focus-visible) i{background:var(--ink);color:#ffda8b}
+@media(prefers-reduced-motion:no-preference){#watch21 i{transition:background .22s,color .22s,scale .24s}#watch21:is(:hover,:focus-visible) i{scale:1.08}}
+@media(max-width:900px) and (prefers-reduced-motion:no-preference){
+ .home #idee .journey:not(.short) .chapter:last-child p{width:72%;margin-inline:auto;text-wrap:balance}
+}
+.home #idee .journey:not(.short) .stepNav{transform-origin:left center;scale:var(--steps212,1)}
+.home #idee .journey:not(.short) .turntable:not(:focus-within){opacity:var(--dial212,1);visibility:var(--showDial212,visible)}
+#interview21{padding:0;margin:auto;background:#0b302e;color:#fff8e6;border:none;border-radius:8px;width:min(92vw,960px,calc((100dvh - 106px)*1.77));max-height:96dvh}
+#interview21::backdrop{background:#031c1cea}
+#interview21 div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 10px 7px 18px}
+#interview21 p{margin:0;font:600 clamp(13px,1.4vw,18px)/1.4 Manrope,sans-serif}
+#interview21 button{width:44px;height:44px;flex:none;font-size:32px;color:inherit;line-height:1}
+#interview21 video{display:block;width:100%;height:auto;background:black}
+html:has(#interview21[open]){overflow:hidden}
+body.home #fortschritt .split>*{min-width:0}
+#foerdern{scroll-margin-top:70px}
+#foerdern h3{font-size:clamp(23px,2.1vw,36px);line-height:1.16;color:#fff9eb;margin:0 0 .45em;letter-spacing:-.04em}
+#foerdern .piece21{position:absolute;inset:0;height:100%;object-fit:contain;opacity:0;transform:translateY(4px) scale(.93);pointer-events:none}
+#foerdern .piece21[aria-hidden=false]{opacity:1;transform:none}
+#foerdern:not([data-choice="0"]) :is(picture,.draft16){visibility:hidden}
+#foerdern figcaption{opacity:1;text-transform:none;font:500 clamp(15px,1.18vw,19px)/1.48 Manrope,sans-serif;letter-spacing:0;margin:12px auto 0}
+.picks21,.links21{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+.picks21{border-block:1px solid #fff3}
+.picks21 button,.links21 a{display:inline-flex;min-height:46px;align-items:center;font-weight:650;color:inherit;font-size:inherit;line-height:1.25}
+.picks21 button{padding:8px clamp(6px,1.1vw,18px);position:relative}
+.picks21 button[aria-pressed=true]{color:#ffda8b;box-shadow:inset 0 -2px currentColor}
+.links21{gap:0 22px}
+.links21 a:first-child{color:#ffda8b}
+.links21 a:last-child{font-size:.92em;text-decoration:underline;text-underline-offset:4px}
+.uses21{display:grid;align-items:center;max-width:48ch;margin:12px auto 0}
+.uses21>span{grid-area:1/1}
+.uses21 [aria-hidden=true]{visibility:hidden;opacity:0}
+.eco21{border-block:1px solid #fff3;max-width:45ch;margin:0 0 8px;font-size:clamp(16px,1.35vw,21px)}
+.eco21 summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:14px 0;font-weight:650}
+.eco21 summary::-webkit-details-marker{display:none}
+.eco21 summary:after{content:'+';color:#ffda8b;font-size:1.4em}
+.eco21[open] summary:after{content:'−'}
+.eco21 p{font-size:1em;line-height:1.58;margin:0 0 1em}
+.proof21{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(28px,4vw,68px);border-top:1px solid #fff4}
+.home #fortschritt .proof21 a{display:grid;gap:7px;margin:0;padding:24px 12px 0 0;font-size:clamp(14px,1.2vw,19px);font-weight:500;line-height:1.35;align-content:start;color:inherit}
+.proof21 strong{color:#ffda8b;letter-spacing:-.04em;font:italic 400 clamp(30px,3.8vw,63px)/1.2 Instrument,Georgia,serif}
+.proof21 svg{display:inline-block;vertical-align:middle;width:18px;height:18px}
+.proof21 a:hover span,.links21 a:hover{text-decoration:underline;text-underline-offset:4px}
+.goal21{pointer-events:none;position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));right:clamp(100px,10vw,190px);opacity:0;font:600 clamp(12px,1vw,16px)/1.25 Manrope,sans-serif;color:#ffe1a3;text-shadow:0 1px 5px #042424;z-index:44;max-width:57vw;text-align:right}
+@media(min-width:761px) and (max-width:1060px){.picks21 button{width:50%;justify-content:center}}
+@media(max-width:760px){
+ .home #fortschritt .split{gap:32px}
+ .proof21{grid-template-columns:1fr}
+ .home #fortschritt .proof21 a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #fff3}
+ .proof21 strong{font-size:clamp(24px,6.8vw,36px);flex:none}
+ .proof21 a span{text-align:right}
+ .picks21 button{font-size:14px}
+ .goal21{bottom:calc(8px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){.picks21 button{width:50%;justify-content:center}}
+@media(prefers-reduced-motion:no-preference){
+ #foerdern .piece21{transition:opacity .22s,transform .36s ease-out}
+ .uses21 [aria-hidden=false]{animation:use21 .25s ease-out}
+ @keyframes use21{from{opacity:0;transform:translateY(4px)}}
+}
+#interview21 #captions21[hidden]{display:none}
+#interview21 #captions21{display:grid;place-items:center;min-height:86px;padding:8px 14px;text-align:center;font-size:16px;line-height:1.35;color:#fff4db}
+#foerdern .planCoast{inset:2% 0 42%;overflow:hidden;mask-image:radial-gradient(ellipse,#0008,transparent 71%)}
+#foerdern .planCoast img{transition:opacity .32s ease;filter:none}
+#foerdern:not([data-choice="0"]) .planCoast img{opacity:0}
+#foerdern>div:before{display:block;position:absolute;inset:0;content:"";z-index:-1;background:linear-gradient(90deg,#ffdb8d26 1px,transparent 1px),linear-gradient(#ffdb8d26 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(ellipse,#000 28%,transparent 73%);transition:opacity .26s;opacity:0}
+#foerdern:not([data-choice="0"])>div:before{opacity:1}
+#foerdern .piece21{filter:drop-shadow(0 10px 12px #001c1c66)}
+@media(max-width:660px) and (min-height:440px){#interview21{width:min(92vw,calc((100dvh - 185px)*1.77))}}

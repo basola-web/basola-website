@@ -11,7 +11,7 @@ const labels:Record<string,string>={
  '2025-02-19-enactus-gating':t.gating,
  '2024-11-04-kit-ideenwettbewerb':t.milestones[3]
 };
-const entries=(await getCollection('news',({data})=>!data.draft&&data.lang===lang)).sort((a,b)=>b.data.date.localeCompare(a.data.date));
+const entries=(await getCollection('news',({data})=>!data.draft&&data.lang===lang)).sort((a,b)=>a.data.date.localeCompare(b.data.date));
 const articles=await Promise.all(entries.map(async e=>({...e.data,key:e.id.replace(/-(en|fr|es)$/,''),id:e.id,...await render(e)})));
 ---
 <a href={home+'#fortschritt'}>← {t.news.back}</a>
@@ -38,19 +38,6 @@ const articles=await Promise.all(entries.map(async e=>({...e.data,key:e.id.repla
   <summary><time datetime={date}>{new Date(date).toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</time>
    <span style={'view-transition-name:story-'+id}>{labels[key] ?? title}</span></summary>
   <div class="paper17">
-  {    date < "2026-01-01" && (
-      <aside>
-        {lang === "de"
-          ? "Archivbeitrag · Die beschriebenen Anwendungen waren zum Zeitpunkt des Beitrags Entwicklungsziele."
-          : lang === "fr" ? "Archives · Les applications décrites étaient des objectifs à la date de publication." : lang === "es"
-            ? "Archivo · Las aplicaciones descritas eran objetivos del proyecto en esa fecha."
-            : "Archive · The applications described were development goals at the time of writing."}
-        <a href={(lang === "de" ? "" : "/" + lang) + "/#fortschritt"}>
-          {t.progress[0]} →
-        </a>
-      </aside>
-    )
-  }
   <Content/>
   {partner==='EWS' && <a href={home+'#partner'}>{ui[lang].fund} · EWS →</a>}
   <div class="endLinks"><a href={home+'#fortschritt'}>← {t.news.back}</a></div>
@@ -66,7 +53,9 @@ function measure(){
  pending=0;
  const first=dates[0].getBoundingClientRect(),last=dates[dates.length-1].getBoundingClientRect();
  const a=first.top+first.height/2,b=last.top+last.height/2,range=Math.max(1,b-a);
- const focus=Math.max(innerHeight*.72,innerHeight-Math.max(0,document.documentElement.scrollHeight-innerHeight-scrollY));
+ // Move the marker down the dates in chronological order, also on short pages.
+ const left=Math.max(0,document.documentElement.scrollHeight-innerHeight-scrollY);
+ const focus=innerHeight*.63+Math.max(0,b+left-innerHeight*.63)*Math.max(0,1-left/(innerHeight*.6));
  const positions=dates.map(el=>{const r=el.getBoundingClientRect();return r.top+r.height/2});
  timeline.style.setProperty('--first',first.height/2+'px');
  timeline.style.setProperty('--range',range+'px');
@@ -105,7 +94,7 @@ locate();sync(location.hash);window.addEventListener('hashchange',locate);
 @media(prefers-reduced-motion:no-preference){
  .history201 summary:before,.history201 summary span{transition:transform .42s ease,box-shadow .3s ease}
  .history201 .reached summary:before{transform:scale(1.18)}
- .history201 .entry17:not(.reached) summary span{transform:translateX(6px)}
+ .history201 .entry17:not(.reached) summary span{transform:translateY(5px)}
 }
 @media(prefers-reduced-motion:reduce){.history201:after{transform:none}}
 h1{margin-top:14px}

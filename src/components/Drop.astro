@@ -62,12 +62,19 @@ const {lang,sample}=Astro.props;
    <path d="M17 -26Q15 -34 22 -33Q26 -33 26 -29L29 -28L22 -28L20 -25Z" fill="#ffce72" stroke="#082c32" stroke-width="1.4"/>
    <path id="arm201" fill="none" stroke="#ffdf92" stroke-width="3.1"/>
   </g>
-  <g id="cup201" stroke="#103634" stroke-width="1.2">
-   <path d="M-5 -5L-4 5H4L5 -5Z" fill="#ffe9ad"/>
-   <path d="M-3.5 0H3.5V4H-3.5Z" fill="#d47816"/>
-   <ellipse cy="-5" rx="5.6" ry="1.7" fill="#ffb537"/>
+  <!-- Filler neck on the foredeck and the hose of the fuelling nozzle. -->
+  <path d="M32 -8v-6h10v6Z" fill="#d06225" stroke="#092d32" stroke-width="1.3"/>
+  <path d="M36 -15v-3h4v3" fill="#ffdb81" stroke="#092d32" stroke-width="1.3"/>
+  <path d="M35 -18h6" stroke="#fff4d3" stroke-width="2"/>
+  <path id="hose202" fill="none" stroke="#092328" stroke-width="3.7"/>
+  <path id="hoseLight202" fill="none" stroke="#e0b05a" stroke-width=".95"/>
+  <g id="nozzle202">
+   <path d="M2 -2H7Q10 -2 10 1V5" stroke="#06272e" stroke-width="4" fill="none"/>
+   <path d="M2 -2H7Q10 -2 10 1V5" stroke="#e5eee0" stroke-width="2" fill="none"/>
+   <path d="M-5 4L-3 -4H4V0H0L-1 4Z" fill="#f2a32c" stroke="#092e32" stroke-width="1.1"/>
+   <path d="M-1 3H3L4 0" fill="none" stroke="#ffedc7" stroke-width="1.3"/>
   </g>
-  <path id="decant201" stroke="#ffc344" stroke-width="2.2" fill="none"/>
+  <circle id="tankSignal202" cx="38" cy="-18" r="6" fill="url(#light20)" opacity="0"/>
  </g>
  <g id="glint20"><path d="M0 -21 Q-14 -1 0 6 Q14 -1 0 -21Z" fill="#f1a62a" stroke="#ad5917" stroke-width="2"/><ellipse rx="25" ry="8" fill="url(#light20)"/><ellipse rx="15" ry="4" stroke="#ffce6b"/></g>
 </svg>

@@ -1,6 +1,6 @@
 import {followMaterial} from './voyage';
 import {lightAt,shot,travelOf} from './direction';
-import {hull} from './pour20';
+import {hull,boarding} from './pour20';
 import {sample} from './sample';
 import {fragments} from './fragments';
 import {coastland} from './coastland';
@@ -195,7 +195,7 @@ function createWorld(){
   }
   // Sample the same wave terms as the grid for heave and pitch.
   const fraction=clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-h),0,1);
-  const beam=mix(clamp(w*.024,10,31),clamp(w*.119,46,59),ease(fraction,.883,.975));
+  const beam=mix(clamp(w*.024,10,31),clamp(w*.139,52,65),.68*boarding()+.32*ease(fraction,.91,.982));
   // Keep the entire hull in view even as the boat pitches.
   const inset=(beam*1.07+1)/w;
   const bow=u.bow.value=mix(inset,1-inset,fraction>.93?.93+.07*(1-Math.pow((1-fraction)/.07,1.25)):fraction);
