@@ -156,3 +156,11 @@ for(const code of ['DE','EN','ES','FR']){
  assert.equal((read('dist/support/'+locale+'.vtt','utf8').match(/-->/g)||[]).length,6);
 }
 console.log("4 project briefs, 4 caption tracks and funding panels OK");
+for(const code of ['de','en','es','fr']){
+ const t=JSON.parse(read('src/i18n/'+code+'.json','utf8'));
+ const page=pages.get(code==='de'?'/':'/'+code+'/');
+ assert.deepEqual(t.budget[0].replace(/\D/g,''),'34000');
+ assert.deepEqual(t.budget[2].replace(/\D/g,''),'100000200000');
+ for(const line of t.budget)assert(page.includes(line));
+}
+console.log('Budget and EWS notes in four languages OK');

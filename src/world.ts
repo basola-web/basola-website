@@ -213,9 +213,11 @@ function createWorld(){
   sea.translateY(-offshore*h*depth*1.65*scale);
   launch.position.set((bow*w-x)*scale,(y-h+lift)*scale,-8).applyQuaternion(camera.quaternion).add(camera.position);
   launch.quaternion.copy(camera.quaternion);
-  launch.rotateZ(clamp(Math.atan2(.24*h*depth*(level(bow+beam/w)-level(bow-beam/w)),2*beam),-.19,.19));
+  const pitch=clamp(Math.atan2(.24*h*depth*(level(bow+beam/w)-level(bow-beam/w)),2*beam),-.19,.19);
+  launch.rotateZ(pitch);
   launch.scale.setScalar(beam*scale);
-  hull(bow*w,h-lift,beam,-launch.rotation.z);
+  // The SVG uses screen axes. Camera rotation is already cancelled by projection.
+  hull(bow*w,h-lift,beam,-pitch);
   launch.visible=false;
   sea.visible=!reduce.matches;
   renderer.clear();

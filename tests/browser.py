@@ -95,11 +95,12 @@ with sync_playwright() as pw:
    p.wait_for_url(root+loc+'?topic=lab#contact')
    p.wait_for_function('document.querySelector("form select").value==="testing"')
    assert p.locator('.status191').count()==1
-   for a in p.locator('.option').all():
+   for a in p.locator('.topics22 button').all():
     a.click()
     assert p.input_value('form select')==a.get_attribute('data-key')
-    assert p.locator('#prompt').inner_text()==a.get_attribute('data-prompt')
-    p.wait_for_function("matchMedia('(pointer:fine)').matches ? document.activeElement.name==='name' : !document.activeElement.matches('input,textarea')")
+    assert a.get_attribute('aria-pressed')=='true'
+    if a.get_attribute('data-info'):
+     assert p.locator('#helpText').inner_text()==a.get_attribute('data-info')
    assert p.get_attribute('.notice','target')=='_blank'
    assert not p.evaluate('document.querySelector("form").checkValidity()')
    p.fill('[name=name]','Test');p.fill('textarea','Test');p.fill('[type=email]','test@example.org')

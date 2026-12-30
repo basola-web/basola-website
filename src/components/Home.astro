@@ -1,5 +1,6 @@
 ---
 import "../styles/compact182.css";
+import { donationUrl } from "../donation";
 import BoatFallback from "./BoatFallback.astro";
 
 import Drop from "./Drop.astro";
@@ -33,6 +34,7 @@ const lab=(lang==="de"?"/":"/"+lang+"/")+"lab/";
 const journal=(lang==='de'?'/':'/'+lang+'/')+'news/';
 const sound={de:['Meeresrauschen','Ton aus'],en:['Ocean sounds','Mute'],es:['Sonido del mar','Silenciar'],fr:['Bruit des vagues','Couper le son']}[lang as 'de'|'en'|'es'|'fr'];
 import '../styles/edition21.css';
+import '../styles/contact22.css';
 const f=t.fund21;
 const awards=['2024-11-04-kit-ideenwettbewerb','2025-08-19-itwin4good-challenge','2026-12-11-sonnencent'];
 const c = t.contact;
@@ -89,7 +91,7 @@ const privacy =
           ></span
         ></a
       >
-      <a class="support" href="#foerdern">{v.support} <LinkArrow /></a></div>
+      <a class="support" href={donationUrl}>{v.support} <LinkArrow /></a></div>
       <div class="identity">{v.identity}</div>
 
     </div>
@@ -158,6 +160,16 @@ const privacy =
           <details class="eco21"><summary>{f.why}</summary><p>{f.answer}</p></details>
           <a class="status191" href={journal}>{t.moreStatus} <LinkArrow /></a>
 
+          <div class="support22">
+            <dl class="budget23">
+              <div><dt>{t.budget[1]}</dt><dd>{t.budget[0]}</dd></div>
+              <div><dt>{t.budget[3]}</dt><dd>{t.budget[2]}</dd></div>
+            </dl>
+            <p class="budgetNote23">{t.budget[4]}</p>
+            <p>{t.budget[5]}</p>
+            <a href={donationUrl}>{t.donate} <LinkArrow /></a>
+            <a href="#contact" data-funding>{t.requestLink} ↓</a>
+          </div>
         </div>
         <figure class="plan" data-in id="foerdern" data-choice="0">
           <h3>{f.heading}</h3>
@@ -178,7 +190,7 @@ const privacy =
           <figcaption>
             <span class="picks21" role="group" aria-label={f.heading}>{f.tabs.map((text:string,i:number)=><button type="button" data-part21={i} aria-pressed={i===0?'true':'false'}>{text}</button>)}</span>
             <span class="uses21" aria-live="polite">{f.texts.map((text:string,i:number)=><span aria-hidden={i!==0?'true':'false'}>{text}</span>)}</span>
-            <span class="links21"><a href="#contact" data-funding>{t.requestLink} ↓</a><a href={'/downloads/BASOLA-Info-'+lang.toUpperCase()+'.pdf'} download>{f.pdf} · PDF</a></span>
+            <span class="links21"><a href={'/downloads/BASOLA-Info-'+lang.toUpperCase()+'.pdf'} download>{f.pdf} · PDF</a></span>
           </figcaption>
         </figure>
       </div>
@@ -187,69 +199,16 @@ const privacy =
       </div>
     </div>
   </section>
-  <div class="partners17 wrap">  <Partners roles={v.roles} lang={lang} /></div>
+  <div class="partners17 wrap">  <Partners lang={lang} /></div>
   <Team t={t.team} lang={lang} />
-  <section class="wrap block" id="mitmachen">
-    <div class="split">
-      <div data-in>
-        <p class="label">05 &nbsp; / &nbsp; {t.nav[4]}</p><h2>
-          {t.join[0]}{' '}
-          <em>{t.join[1]}</em>
-        </h2>
-        <p class="need19">{t.need}</p>
-        <div class="opportunity" aria-hidden="true">
-         <img src="/assets/bank-25.webp" alt="" loading="lazy" decoding="async" data-active="yes"/>
-         <img src="/assets/basola-team.webp" alt="" loading="lazy" decoding="async"/>
-         <div class="drawing202">
-          <img src="/assets/drawing16.webp" alt="" width="1100" height="629" loading="lazy" decoding="async" />
-         </div>
-         <svg viewBox="0 0 400 180" fill="none" stroke="#ffce71">
-          <g stroke-width="1.5">{[0,1,2,3].map(i=><ellipse cx="200" cy="133" rx={55+i*26} ry={9+i*5} opacity={1-i*.2}/>)}</g>
-          <path fill="#d77b23" stroke-width="2" d="M200 25 Q193 41 182 65 A20 20 0 1 0 218 65 Q206 41 200 25Z"/>
-          <path d="M191 62q-7 12 0 18" stroke="#fffbe0" stroke-width="4" stroke-linecap="round"/>
-         </svg>
-        </div>
-      </div>
-      <div>
-        {
-          categories.map((key, i) => (
-            <a class="option" data-info={v.subs[i]} data-prompt={v.prompts[i]} data-key={key} href="#contact">
-              <>
-                <span>
-                  <strong>{t.options[i * 2]}</strong>
-                  {t.options[i * 2 + 1]}
-                </span>
-                <b>
-                  <svg
-                    aria-hidden="true"
-                    width="21"
-                    height="21"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                  >
-                    <path
-                      transform="rotate(45 12 12)"
-                      d="M2 12H21M13 4l8 8-8 8"
-                    />
-                  </svg>
-                </b>
-              </>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
+  <div id="mitmachen"></div>
+  <section id="contact" tabindex="-1" aria-labelledby="contactHeading">
     <svg class="returnTide" aria-hidden="true" viewBox="0 0 1440 210" preserveAspectRatio="none">
       {Array.from({length:12},(_,i)=><path pathLength="1" d={`M-8 ${32+i*14} C470 ${325-i*24} 910 ${-174+i*29} 1450 ${126-i*6}`}/>)}
     </svg>
     <div class="wrap block split">
       <div>
-        <p class="label">{c.eyebrow}</p><h2>{c.heading}</h2><p class="contactLead202">{c.lead}</p><a class="direct202"
+        <p class="label">05 &nbsp; / &nbsp; {c.eyebrow}</p><h2 id="contactHeading">{c.heading}</h2><p class="contactLead202">{c.lead}</p><a class="direct202"
           href="mailto:basola@karlsruhe.enactus.team"
           >basola@karlsruhe.enactus.team <svg
             aria-hidden="true"
@@ -264,6 +223,18 @@ const privacy =
           ></a
         >
         <a class="network202" href="https://www.linkedin.com/company/basola/">LinkedIn <LinkArrow /></a>
+        <div class="opportunity" aria-hidden="true">
+         <img src="/assets/bank-25.webp" alt="" loading="lazy" decoding="async" data-active="yes"/>
+         <img src="/assets/basola-team.webp" alt="" loading="lazy" decoding="async"/>
+         <div class="drawing202">
+          <img src="/assets/drawing16.webp" alt="" width="1100" height="629" loading="lazy" decoding="async" />
+         </div>
+         <svg viewBox="0 0 400 180" fill="none" stroke="#ffce71">
+          <g stroke-width="1.5">{[0,1,2,3].map(i=><ellipse cx="200" cy="133" rx={55+i*26} ry={9+i*5} opacity={1-i*.2}/>)}</g>
+          <path fill="#d77b23" stroke-width="2" d="M200 25 Q193 41 182 65 A20 20 0 1 0 218 65 Q206 41 200 25Z"/>
+          <path d="M191 62q-7 12 0 18" stroke="#fffbe0" stroke-width="4" stroke-linecap="round"/>
+         </svg>
+        </div>
       </div>
       <div class="formArea">
         <div class="thanks" hidden role="status" tabindex="-1">
@@ -273,18 +244,27 @@ const privacy =
           method="post"
           action="https://formsubmit.co/basola@karlsruhe.enactus.team"
         >
-          <label
-            >{c.category}<select name="category"
-              ><option value="question">{c.general}</option>{
-                categories.map((k) => (
-                  <option value={k}>{c.categories[k]}</option>
-                ))
-              }</select
-            ></label
-          >
+          <label class="native22">{c.category} ({u.optional})
+            <select name="category"><option value="question">{c.general}</option>
+              {categories.map(k=><option value={k}>{c.categories[k]}</option>)}
+            </select>
+          </label>
+          <fieldset hidden class="topics22">
+            <legend>{c.category} ({u.optional})</legend>
+            <div>
+              <button type="button" data-key="question" aria-pressed="true">{c.general}</button>
+              {[1,0,2,3].map(i=><button type="button" data-key={categories[i]} data-info={v.subs[i]} data-preview={i} aria-pressed="false">{c.categories[categories[i]]}</button>)}
+            </div>
+          </fieldset>
+
+          <aside class="guide" hidden aria-live="polite">
+            <p id="helpText"></p>
+            <a class="donate22" href={donationUrl} hidden>{t.donate} <LinkArrow /></a>
+            <a class="lab22" href={lab} hidden>{v.diary[3]} →</a>
+          </aside>
           <div>
             <label
-              >{c.name}<input name="name" autocomplete="name" required /></label
+              >{c.name} ({u.optional})<input name="name" autocomplete="name" /></label
             ><label
               >{c.email}<input
                 type="email"
@@ -294,20 +274,10 @@ const privacy =
               /></label
             >
           </div>
-          <label
-            >{c.organisation} ({u.optional})<input
-              name="organisation"
-              autocomplete="organization"
-            /></label
-          >
-          <aside class="guide" hidden aria-live="polite">
-            <strong>{v.ask}</strong>
-            <p id="helpText"></p><p id="prompt"></p>
-            <a href={lab} hidden>{v.diary[3]} →</a>
-          </aside><label
-            >{c.message}<textarea name="message" rows="3" required
-            ></textarea></label
-          >
+          <label>{c.message}<textarea name="message" rows="3" placeholder={c.placeholder} required></textarea></label>
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="text" name="_honey" autocomplete="off" tabindex="-1"
+            aria-hidden="true" style="display:none !important" />
           <input
             type="hidden"
             name="_subject"

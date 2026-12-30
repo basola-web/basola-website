@@ -43,7 +43,7 @@
   "how": [
     "Was sich direkt recyceln lässt, sortieren wir aus. Für unsere Versuche wählen wir vor allem Reste aus Polyethylen und Polypropylen.",
     "Ein Schredder schneidet die Reste in kleine Stücke. So lassen sie sich gleichmäßiger erwärmen.",
-    "Im Reaktor zerfallen die langen Molekülketten des Kunststoffs unter Hitze und ohne Sauerstoff in kürzere Ketten. Das nennt man Pyrolyse.",
+    "Hitze spaltet die langen Molekülketten des Kunststoffs in kürzere. Das geschieht ohne Sauerstoff und heißt Pyrolyse.",
     "Im Kondensator kühlen die Dämpfe ab. Ein Teil davon wird flüssig und bildet das Pyrolyseöl.",
     "Aus dem Auffangtank können wir nach jedem Durchlauf eine Probe entnehmen."
   ],
@@ -75,20 +75,6 @@
     "Was wir erreichen wollen",
     "Weniger Plastik am Ufer. Kürzere Transportwege. Arbeit vor Ort."
   ],
-  "join": [
-    "Was kannst du",
-    "beitragen?"
-  ],
-  "options": [
-    "Fördern",
-    "Material, Fertigung oder eine Ölanalyse finanzieren.",
-    "Im Team mitarbeiten",
-    "Bauteile entwerfen, übersetzen oder die Website mitgestalten.",
-    "Technik einbringen",
-    "Den Entwurf prüfen oder Bauteile fertigen.",
-    "Laborpartner werden",
-    "Ölproben analysieren oder den Energiebedarf messen."
-  ],
   "team": {
     "label": "Enactus Karlsruhe",
     "title": "Unser Team",
@@ -100,21 +86,22 @@
   "contact": {
     "eyebrow": "Kontakt",
     "heading": "Schreib uns.",
-    "lead": "Eine Frage oder eine Idee? Ein paar Sätze reichen.",
+    "lead": "Du möchtest mitmachen, weißt aber noch nicht, wie? Schreib uns einfach. Vorerfahrung brauchst du keine.",
     "name": "Name",
     "email": "E-Mail",
     "organisation": "Organisation",
-    "category": "Anliegen",
+    "category": "Thema",
     "categoryPlaceholder": "Kategorie auswählen",
     "categories": {
       "funding": "Fördern",
-      "joining": "Im Team mitarbeiten",
-      "collaboration": "Technik einbringen",
-      "testing": "Laborpartner werden"
+      "joining": "Mitmachen",
+      "collaboration": "Technik",
+      "testing": "Labor"
     },
     "message": "Nachricht",
     "submit": "Nachricht senden",
-    "general": "Ich habe eine Frage"
+    "general": "Allgemein",
+    "placeholder": "Zum Beispiel eine Frage, eine Idee oder ein kurzes Hallo."
   },
   "news": {
     "eyebrow": "Auszeichnungen & Neuigkeiten",
@@ -129,10 +116,10 @@
   "labNav": "Technik",
   "v5": {
     "identity": "Enactus Karlsruhe · Prototyp in Planung",
-    "support": "BASOLA fördern",
+    "support": "Für BASOLA spenden",
     "places": [
       "Nuquí ist der geplante Standort der Pilotanlage.",
-      "Hier entwickelt unser studentisches Team das Anlagenmodell und bereitet die ersten Versuche vor.",
+      "Hier planen wir den Prototyp und bereiten die ersten Versuche vor.",
       "Aus Sicherheitsgründen haben wir die weitere Planung von Ladrilleros nach Nuquí verlegt."
     ],
     "topic": "Was als Nächstes ansteht",
@@ -143,22 +130,16 @@
       ],
       [
         "Was verrät uns die erste Ölprobe?",
-        "Wir vergleichen, wie viel Öl die einzelnen Kunststoffmischungen liefern und welche Stoffe das Öl enthält."
+        "Wir wollen für jede Kunststoffmischung die Ölmenge und die Zusammensetzung der Probe bestimmen."
       ],
       [
         "Wie messen wir den Nutzen für die Küste?",
-        "Für dieselbe Menge Plastik vergleichen wir Energiebedarf, Emissionen und Rückstände mit den heutigen Entsorgungswegen in Nuquí. Dabei beziehen wir auch die spätere Nutzung des Öls ein."
+        "Wir wollen prüfen, wie sich Transport, Energieverbrauch und Emissionen gegenüber der heutigen Entsorgung verändern."
       ],
       [
         "Wie kann der Betrieb in Nuquí gelingen?",
         "Mit Partnern in Nuquí wollen wir klären, wer die Anlage betreut, welche Schulungen nötig sind und wie Ersatzteile an die Küste kommen."
       ]
-    ],
-    "prompts": [
-      "Möchtest du Material, Fertigung oder eine Laboranalyse finanzieren? Auch eine kurze Anfrage reicht.",
-      "Welche Aufgabe interessiert dich und wie viel Zeit möchtest du einbringen?",
-      "Mit welchen Bauteilen oder Fertigungsverfahren kennst du dich aus?",
-      "Welche Messung oder Forschungsfrage interessiert dein Labor?"
     ],
     "status": "Stand Dezember 2026",
     "roles": "In Nuquí wollen wir gemeinsam mit Menschen vor Ort erproben, wie sich geeignete Kunststoffreste verwerten lassen.",
@@ -167,16 +148,16 @@
     "diary": [
       "Aus der Entwicklung",
       "Wie viel Strom braucht eine Charge?",
-      "Beim Aufheizen und während der Umwandlung wollen wir den Stromverbrauch getrennt messen und mit unseren Berechnungen vergleichen.",
+      "Wie viel Strom das Aufheizen und die Umwandlung jeweils brauchen, messen wir getrennt.",
       "Versuche im Detail"
     ],
     "caption": "Ladrilleros · Kolumbien",
     "ask": "So kannst du helfen",
     "subs": [
-      "Wir besprechen gern, welche Bauteile oder Laborversuche du unterstützen kannst.",
-      "Ob Konstruktion, Übersetzung oder Gestaltung – erzähl uns, woran du arbeiten möchtest.",
-      "Wir suchen Erfahrung in der Fertigung und beim Schweißen für den ersten Prototyp.",
-      "Uns interessieren vor allem die Zusammensetzung des Öls, die Stoffbilanz und der Wärmebedarf."
+      "Mit einer Spende unterstützt du BASOLA als Ganzes. Für Fragen oder andere Ideen sind wir gerne da.",
+      "Du kannst zum Beispiel übersetzen, an der Website mitarbeiten oder erst einmal bei einem Treffen dabei sein.",
+      "Hast du eine Frage zum Modell oder eine Idee für den Bau?",
+      "Wir freuen uns auch über einen Kontakt zu einem Labor für die ersten Ölproben."
     ],
     "scene": [
       [
@@ -198,7 +179,6 @@
       "Den Betrieb in Nuquí planen"
     ]
   },
-  "need": "Jeder ist willkommen, auch ohne Vorerfahrung.",
   "milestones": [
     "Meilensteine",
     "20.000 € für die Entwicklung zugesagt",
@@ -207,18 +187,18 @@
   ],
   "sample": [
     "Für die Boote in Nuquí",
-    "Unser Ziel ist ein Treibstoff für die Fischerboote vor Ort. Die erste Laboranalyse soll zeigen, welche Bestandteile des Öls sich dafür eignen und wie wir sie aufbereiten können.",
+    "Unser Ziel ist Treibstoff für die Fischerboote in Nuquí. Erste Laboranalysen sollen zeigen, wie wir das Öl dafür aufbereiten müssten.",
     "Ölanalyse im Detail"
   ],
-  "brief": "Das Modell steht. Jetzt planen wir den ersten Prototyp in Karlsruhe. Wir wollen messen, wie viel Öl er liefert und wie viel Strom er dafür braucht. So können wir die Solaranlage für Nuquí passend auslegen.",
+  "brief": "In Karlsruhe planen wir den ersten Prototyp. Er soll zunächst ohne Solaranlage laufen. Wie viel Strom er pro Durchlauf braucht, bestimmt mit, wie groß die Solaranlage in Nuquí sein muss.",
   "moreStatus": "Zum Projektstand",
   "gating": "BASOLA wird offiziell ein Projekt von Enactus",
   "pledge": "20.000 € für die Entwicklung zugesagt",
   "scrollHint": "Scrolle weiter",
   "request": "Für den Prototyp suchen wir finanzielle Unterstützung, Bauteile und Werkstätten.",
-  "requestLink": "Förderung besprechen",
+  "requestLink": "Fragen zur Unterstützung?",
   "fund21": {
-    "heading": "Wobei du helfen kannst",
+    "heading": "Die Anlage im Entwurf",
     "tabs": [
       "Anlage",
       "Reaktor",
@@ -226,14 +206,14 @@
       "Behälter"
     ],
     "texts": [
-      "Die Elektrizitätswerke Schönau fördern die Entwicklung. Für Bauteile und Laborversuche suchen wir weitere Unterstützung.",
-      "Eine Werkstatt kann den Reaktorkessel fertigen. Spenden helfen uns, Edelstahl und Heizmanschetten zu beschaffen.",
-      "Für die Kühlung der Dämpfe brauchen wir Rohre und Temperaturfühler. Du kannst Material oder Messtechnik beisteuern.",
-      "Im Behälter sammeln wir das Öl. Mit deiner Spende können wir Proben im Labor untersuchen lassen."
+      "Die Anlage soll Kunststoffreste dort verarbeiten, wo sie anfallen.",
+      "Im Reaktor wollen wir messen, wie viel Energie das Erhitzen der Kunststoffreste braucht.",
+      "Am Kühler wollen wir testen, wie sich die Temperatur auf die Ölmenge auswirkt.",
+      "Aus dem Behälter können wir nach jedem Versuch eine Ölprobe für das Labor entnehmen."
     ],
     "pdf": "Projektblatt",
     "why": "Warum Öl aus Plastik?",
-    "answer": "Was vor Ort recycelt werden kann, sortieren wir aus. Uns interessieren die Reste, die sonst am Ufer liegen bleiben oder verbrannt werden. Ob die Umwandlung in Öl der Umwelt hilft, prüfen wir anhand von Energiebedarf, Emissionen und Rückständen. Dabei zählt auch die spätere Nutzung des Öls.",
+    "answer": "Bei gleicher Menge Kunststoff wollen wir Energieverbrauch, Emissionen und Rückstände mit der heutigen Entsorgung in Nuquí vergleichen. Auch die spätere Nutzung des Öls zählt.",
     "awards": [
       "2. Platz",
       "2. Platz weltweit",
@@ -254,5 +234,20 @@
     "progress": "Projektstand",
     "caption": "Olber aus Ladrilleros · Spanisch mit Untertiteln",
     "watch": "Video ansehen"
-  }
+  },
+  "modelNav": "3D-Modell",
+  "share": "Plastikreste mit Solarstrom in Öl umwandeln",
+  "top": "Nach oben",
+  "donate": "Spenden über betterplace",
+  "donationNote": "Deine Spende unterstützt die Arbeit am Prototyp und die ersten Versuche.",
+  "budget": [
+    "34.000 €",
+    "bisher gesichert",
+    "100.000–200.000 €",
+    "geschätzter Gesamtbedarf",
+    "Von den 34.000 € haben die Elektrizitätswerke Schönau 20.000 € zugesagt.",
+    "Die Spanne hängt vor allem von der Größe der Solaranlage und des Batteriespeichers in Nuquí ab."
+  ],
+  "shredDetail": "Die Flocken gelangen über ein Förderband in den Reaktor. Für jeden Versuch halten wir fest, welche Kunststoffe in der Mischung stecken.",
+  "surfCredit": "Ausschnitt, gefiltert und als Schleife bearbeitet"
 }

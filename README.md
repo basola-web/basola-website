@@ -1,4 +1,32 @@
-# BASOLA 21.2
+# BASOLA 23.4
+
+Anschrift gemäß BASOLA-Impressum und Vereinsdatenschutz. Vorstand, Register und E-Mail-Adresse des Vorstands nach dem Vereinsimpressum. Zentrale Daten in src/components/Legal.astro, Texte in src/legal.ts. Stand 30.12.2026.
+
+Vor Freigabe mit dem Verein prüfen
+- Erreichbarkeit an der Ludwig-Wilhelm-Straße 18 und Zuständigkeit von Emeric Hahner für BASOLA, da die öffentlichen Seiten abweichen. Datenschutzkontakt dsb@karlsruhe.enactus.team bestätigen.
+- Cloudflare Pages (Free) mit Web Analytics. Vor Freigabe Vertragspartner, Protokollfristen, Analysekonfiguration, Einwilligungsbedarf einschließlich § 25 TDDDG, Mailanbieter, Löschpraxis und Rechtsgrundlagen bestätigen. Der Entwurf setzt für die Reichweitenmessung eine tragfähige Interessenabwägung voraus. Falls eine Einwilligung nötig ist, automatische Einbindung vor Veröffentlichung deaktivieren und erst nach Zustimmung messen.
+- FormSubmit mit _captcha=false und unsichtbarem Feld _honey. Das Feld muss bei normalen Anfragen leer bleiben. Bei Verdacht auf Spam kann FormSubmit die Weiterleitung unterdrücken. Rollen, ggf. Verträge zur Auftragsverarbeitung, Empfängerländer und Garantien bei Übermittlungen außerhalb des EWR klären. Die 30 Tage gelten laut FormSubmit für dessen Formulararchiv. Keine echte Nachricht im Test verschickt.
+
+Quellen
+- https://basola.de/de/impressum/
+- https://enactus-karlsruhe.de/de/imprint
+- https://enactus-karlsruhe.de/de/data-privacy
+- https://formsubmit.co/help
+- https://formsubmit.co/privacy.pdf
+- https://formsubmit.co/documentation
+- https://www.cloudflare.com/cloudflare-customer-dpa/
+
+Die Spendenübersicht und die vier Projektblätter beziehen ihre Finanzierungsangaben aus budget in src/i18n/*.json. Die zugesagte EWS-Förderung ist in den 34.000 € enthalten. tests/oil23.py prüft den senkrechten Ölstrom am Schlauch, mit GL16=1 auch in WebGL.
+
+Navigation und Kontakt sind in allen vier Sprachen zusammengeführt. #mitmachen bleibt als altes Sprungziel erhalten. Themen und Name sind freiwillig. Spenden führen zum BASOLA-Projekt von Enactus Karlsruhe auf betterplace (src/donation.ts). Die Bauteilansichten dienen nur der Illustration und beeinflussen weder Spendenlink noch Kontaktformular. Beim Themenwechsel bleibt die Nachricht erhalten. Vor der Veröffentlichung den Empfang im Team-Postfach testen. Die LinkedIn-Vorschau nutzt /assets/basola-share22.jpg und die in astro.config.mjs eingetragene öffentliche Domain. Die Bilddatei erscheint nur in der Linkvorschau.
+
+Unter Windows öffnet START.cmd mit Node.js 24 LTS die Vorschau. Für die Entwicklung npm ci und npm run dev verwenden. Für die Veröffentlichung den Inhalt von dist verwenden. Nach Änderungen npm run build und npm test ausführen. tests/contact22.py prüft Navigation und Formular ohne Nachrichtenversand mit Python, Playwright und Chromium.
+
+## Frühere Versionen
+
+# BASOLA 21.3
+
+Im Kontaktbereich und am Seitenende übernimmt der Browser das Scrollen. Figur, Tank und Schlauch folgen ausschließlich der Neigung des Bootes relativ zum Bildschirm.
 
 Olbers Aussage ist ausschließlich im freiwilligen Video mit Untertiteln zu hören und zu lesen. Die Vorschau „Eine Stimme aus Ladrilleros“ zeigt ein Standbild aus dem Video. Beim Übergang zum Öl richtet sich das Glas am Auslass der Anlage aus. Der anschließende Küstenabschnitt verbindet Ladrilleros und Nuquí in einer Szene.
 
@@ -6,7 +34,7 @@ Unter `/#foerdern` stehen die Förderansicht und das Projektblatt. Alle vier Spr
 
 Olbers Interview aus Ladrilleros öffnet sich über eine Schaltfläche beim Abschnitt „Warum BASOLA?“. Quelle ist IMG_5051.MP4, Ausschnitt ab 0,85 Sekunden, mit Originalton und vier Untertitelspuren. Beim Hosting .vtt als text/vtt ausliefern. Vor dem Veröffentlichen die Freigabe für Bild, Stimme und Übersetzungen bestätigen. Die folgenden älteren Versionsnotizen sind historisch.
 
-Die Kamera folgt dem Kunststoffstück durch die Stirntür zum Förderband. Für die Nahansichten wird die Containerhülle ausgeblendet. Das Kunststoffstück bewegt sich auf einer abgestimmten Bahn vom Wasser zum Strand. Die Figur erscheint beim Team und führt am Seitenende eine Zapfpistole zum Tank. Das ist eine Zukunftsvision. Die Kraftstoffeignung ist noch offen. Bei „Technik einbringen“ zeichnet sich die Anlage in der Desktopvorschau von links nach rechts ab. Die Laborseite führt mit dem Pfeil zur vorherigen internen Seite zurück. Bei Direkteinstieg öffnet der Pfeil die Startseite der gewählten Sprache.
+Die Kamera folgt dem Kunststoffstück durch die Stirntür zum Förderband. Für die Nahansichten wird die Containerhülle ausgeblendet. Das Kunststoffstück bewegt sich auf einer abgestimmten Bahn vom Wasser zum Strand. Die Figur erscheint beim Team und dreht sich vor dem Seitenende um und führt die Zapfpistole zum Tank des Außenbordmotors am Heck. Das ist eine Zukunftsvision. Die Kraftstoffeignung ist noch offen. Bei „Technik einbringen“ zeichnet sich die Anlage in der Desktopvorschau von links nach rechts ab. Die Laborseite führt mit dem Pfeil zur vorherigen internen Seite zurück. Bei Direkteinstieg öffnet der Pfeil die Startseite der gewählten Sprache.
 
 ## Kontakt und Förderung
 

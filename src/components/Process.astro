@@ -8,10 +8,10 @@ import { ui } from "../labels";
 const { t, lang } = Astro.props;
 const info=lab[lang as keyof typeof lab];
 const shred=({
- de:['Vom Kunststoffstück zur Flocke','Der Schredder schneidet das sortierte Plastik in kleine Flocken. So lassen sich die Stücke über das Förderband in den Reaktor transportieren. Für die Versuche wollen wir festhalten, aus welchen Kunststoffen jede Mischung besteht.'],
- en:['From plastic to flakes','The shredder cuts sorted plastic into small flakes. A conveyor belt can then carry them towards the reactor. For each trial, we plan to record which plastics go into the mix.'],
- es:['Del plástico a las escamas','La trituradora corta el plástico clasificado en pequeñas escamas. Así, la cinta transportadora puede llevarlas hacia el reactor. Para cada ensayo queremos registrar qué plásticos contiene la mezcla.'],
- fr:['Du plastique aux paillettes','Le broyeur découpe le plastique trié en petites paillettes. Le convoyeur peut alors les acheminer vers le réacteur. Pour chaque essai, nous souhaitons documenter la composition du mélange.']
+ de:['Vom Kunststoffstück zur Flocke',t.shredDetail],
+ en:['From plastic to flakes',t.shredDetail],
+ es:['Del plástico a las escamas',t.shredDetail],
+ fr:['Du plastique aux paillettes',t.shredDetail]
 })[lang as keyof typeof lab];
 const detail=[info.specs[0],shred,info.sections[2],info.sections[1],info.rows[1]];
 const closeLabel=({de:'Schließen',en:'Close',fr:'Fermer',es:'Cerrar'})[lang as keyof typeof lab];

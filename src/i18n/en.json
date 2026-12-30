@@ -75,20 +75,6 @@
     "Our aims",
     "Less plastic on the shore. Shorter journeys. Local income."
   ],
-  "join": [
-    "How can you",
-    "get involved?"
-  ],
-  "options": [
-    "Fund the project",
-    "Help cover materials, fabrication or oil analysis.",
-    "Join the team",
-    "Design parts, translate or help build the website.",
-    "Contribute engineering expertise",
-    "Review the design or manufacture parts.",
-    "Partner with us on research",
-    "Analyse oil samples or measure energy use."
-  ],
   "team": {
     "label": "Enactus Karlsruhe",
     "title": "Our team",
@@ -99,22 +85,23 @@
   "notice": "Sent via FormSubmit. Privacy information",
   "contact": {
     "eyebrow": "Contact",
-    "heading": "Let's start a conversation.",
-    "lead": "Have a question or an idea? A few lines are enough.",
+    "heading": "Get in touch.",
+    "lead": "Interested but unsure how to get involved? Drop us a line. No experience needed.",
     "name": "Name",
     "email": "Email",
     "organisation": "Organisation",
     "category": "Topic",
     "categoryPlaceholder": "Choose a category",
     "categories": {
-      "funding": "Fund the project",
-      "joining": "Join the team",
-      "collaboration": "Contribute engineering expertise",
-      "testing": "Partner with us on research"
+      "funding": "Support us",
+      "joining": "Get involved",
+      "collaboration": "Engineering",
+      "testing": "Lab work"
     },
     "message": "Message",
     "submit": "Send message",
-    "general": "I have a question"
+    "general": "General",
+    "placeholder": "A question, an idea or just a quick hello."
   },
   "news": {
     "eyebrow": "Awards & news",
@@ -129,7 +116,7 @@
   "labNav": "Technology",
   "v5": {
     "identity": "Enactus Karlsruhe · Prototype in planning",
-    "support": "Support BASOLA",
+    "support": "Donate to BASOLA",
     "places": [
       "This is where we plan to test the pilot plant.",
       "Our student team develops the plant model here and is preparing the first experiments.",
@@ -143,7 +130,7 @@
       ],
       [
         "What can the first sample tell us?",
-        "Measuring viscosity and water content will help us investigate what treatment the oil might need before it could be considered for boat engines."
+        "We plan to measure how much oil each plastic mix yields and analyse what it contains."
       ],
       [
         "How will we measure the impact?",
@@ -154,12 +141,6 @@
         "With local partners we want to plan staffing, training and spare parts deliveries."
       ]
     ],
-    "prompts": [
-      "Would you like to fund materials, manufacturing or lab tests? A short note is enough.",
-      "What interests you and how much time can you offer?",
-      "Which parts or manufacturing methods do you work with?",
-      "Which measurement or research question interests your lab?"
-    ],
     "status": "December 2026 update",
     "roles": "In Nuquí we aim to work with local residents to test how suitable plastic waste can be put to use.",
     "archive": "Our story",
@@ -167,16 +148,16 @@
     "diary": [
       "Development journal",
       "How much electricity does one batch need?",
-      "Our first prototype will run without solar panels. We plan to measure the electricity needed to heat the reactor separately from the electricity needed to convert a batch of plastic. This will let us check our model against measurements.",
+      "We will measure electricity consumption separately for heating and conversion.",
       "Explore the experiments"
     ],
     "caption": "Voices from the coast · Ladrilleros",
     "ask": "How you can help",
     "subs": [
-      "We can walk you through the parts and tests we’re looking to fund next.",
-      "From engineering to translation and design, tell us where you would like to contribute.",
-      "We are looking for fabrication and welding experience for the first prototype.",
-      "We are particularly interested in oil composition, mass balance and heat demand."
+      "A donation supports BASOLA as a whole. We welcome questions and other ideas too.",
+      "You could help with translations, work on the website or just come along to a meeting.",
+      "Have a question about the model or an idea for the build?",
+      "An introduction to a lab that could analyse our first oil samples would help too."
     ],
     "scene": [
       [
@@ -198,7 +179,6 @@
       "Plan operations in Nuquí"
     ]
   },
-  "need": "Everyone is welcome, even without prior experience.",
   "milestones": [
     "Milestones",
     "€20,000 pledged for development",
@@ -207,18 +187,18 @@
   ],
   "sample": [
     "For the boats of Nuquí",
-    "Our goal is fuel for local fishing boats. The first lab analysis will help identify which components of the oil could be used and how to process them.",
+    "Our goal is fuel for fishing boats in Nuquí. The first lab tests will help us understand how the oil would need to be treated.",
     "Oil analysis"
   ],
-  "brief": "Our model is ready. We’re planning an electrically heated prototype in Karlsruhe to measure oil yield and power consumption. These results will help us size the solar installation for Nuquí.",
+  "brief": "We’re planning our first prototype in Karlsruhe. It will run without solar panels at first. Measuring electricity use per batch will help us size the solar installation in Nuquí.",
   "moreStatus": "Project updates",
   "gating": "BASOLA becomes an Enactus project",
   "pledge": "€20,000 pledged for development",
   "scrollHint": "Scroll down",
   "request": "We’re looking for funding, parts and workshops to help build the prototype.",
-  "requestLink": "Discuss funding",
+  "requestLink": "Questions about supporting us?",
   "fund21": {
-    "heading": "How you can help",
+    "heading": "Our plant design",
     "tabs": [
       "Plant",
       "Reactor",
@@ -226,14 +206,14 @@
       "Tank"
     ],
     "texts": [
-      "EWS has pledged development funding. We’re seeking further support for fabrication and trials.",
-      "A workshop can fabricate the reactor vessel. Donations help us buy stainless steel and heating jackets.",
-      "Cooling the vapours requires pipes and temperature sensors. You can provide materials or measuring equipment.",
-      "The tank collects the oil. Donations can fund lab tests on the first samples."
+      "The plant is designed to process plastic waste where it is collected.",
+      "We plan to measure how much energy it takes to heat the plastic in the reactor.",
+      "We want to test how the cooling temperature affects the amount of oil we collect.",
+      "The tank will let us take an oil sample for the lab after each test."
     ],
     "pdf": "Project brief",
     "why": "Why turn plastic into oil?",
-    "answer": "We set aside plastics that can be recycled directly on site. For the remaining suitable waste, we plan to compare energy use, emissions and residues with current disposal methods in Nuquí, including the eventual use of the oil.",
+    "answer": "For the same amount of plastic, we plan to compare energy use, emissions and residues with current disposal methods in Nuquí, including the eventual use of the oil.",
     "awards": [
       "2nd place",
       "2nd worldwide",
@@ -254,5 +234,20 @@
     "progress": "Progress",
     "caption": "Olber from Ladrilleros · Spanish with subtitles",
     "watch": "Watch video"
-  }
+  },
+  "modelNav": "3D model",
+  "share": "Turning plastic waste into oil using solar power",
+  "top": "Back to top",
+  "donate": "Donate via betterplace",
+  "donationNote": "Your donation supports work on the prototype and our first trials.",
+  "budget": [
+    "€34,000",
+    "secured so far",
+    "€100,000–€200,000",
+    "estimated total funding needed",
+    "The €34,000 includes €20,000 pledged by Elektrizitätswerke Schönau.",
+    "The cost of the pilot plant in Nuquí depends largely on how much solar power and battery storage we need."
+  ],
+  "shredDetail": "A conveyor carries the flakes to the reactor. We plan to record the mix of plastics for each trial.",
+  "surfCredit": "Excerpt, filtered and looped"
 }

@@ -10,6 +10,7 @@ const advance=(seconds:number)=>scroller?.raf(seconds*1000);
 // Keep the native document, history, keyboard and touch scrolling intact.
 const desktop=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
 let scroller:Lenis|undefined;
+const contact=document.getElementById('contact');
 function setup(){
  gsap.ticker.remove(advance);
  scroller?.destroy();
@@ -17,7 +18,17 @@ function setup(){
   autoRaf:false,lerp:.1,smoothWheel:true,syncTouch:false,
   stopInertiaOnNavigate:true,
   prevent:el=>el.matches('select,textarea,[data-lenis-prevent],.open nav'),
-  virtualScroll:({event})=>Number.isFinite(event.deltaY)&&!event.ctrlKey&&!event.shiftKey
+  virtualScroll:({event,deltaY})=>{
+   if(event.type!=='wheel'||!Number.isFinite(deltaY)||event.ctrlKey||event.shiftKey)return false;
+   // At the form and footer, let the browser handle both directions immediately.
+   // Clear any in-flight target before returning a native wheel event, even
+   // over the textarea (which bypasses the smooth handler altogether).
+   if(contact && contact.getBoundingClientRect().top<=innerHeight*.65){
+    if(scroller?.isScrolling==='smooth'){scroller.stop();scroller.start()}
+    return false;
+   }
+   return true;
+  }
  }):undefined;
  if(scroller){
   scroller.on('scroll',ScrollTrigger.update);

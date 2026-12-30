@@ -1,5 +1,5 @@
 ---
-const { lang, roles } = Astro.props as { lang: "de" | "en" | "es" | "fr" };
+const { lang } = Astro.props as { lang: "de" | "en" | "es" | "fr" };
 const [heading, program] = {
   de: ["Partner und Förderer", "Gefördert durch das EWS-Sonnencent-Programm"],
   fr: ["Partenaires et soutiens","Programme Sonnencent d’EWS"],
@@ -20,7 +20,7 @@ const logos = [
 ---
 
 <section id="partner" class="wrap supporters">
-  <h2 class="label">{heading}</h2><p style="font-size:16px;max-width:62ch;margin:0 0 32px">{roles}</p>
+  <h2 class="label">{heading}</h2>
   <div class="logos">
     {
       logos.map(([file, name]) => (

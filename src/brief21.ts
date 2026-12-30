@@ -1,3 +1,4 @@
+import {donationUrl} from './donation';
 import {PDFDocument,StandardFonts,rgb,PDFName,PDFString} from 'pdf-lib';
 import de from './i18n/de.json';
 import en from './i18n/en.json';
@@ -32,18 +33,23 @@ export async function brief(lang:'de'|'en'|'es'|'fr',images:{plant:Uint8Array,lo
  [32,209,397].forEach((x,i)=>{
   draw(f.awards[i],x,404,166,19,display,gold);draw(f.labels[i],x,380,163,10,bold,paper)
  });
- draw(f.heading,40,311,519,24,display);
- let y=281;
+ const budget=t.budget;
+ draw(budget[0]+' '+budget[1],40,329,218,11.5,bold,ink);
+ draw(budget[2]+' '+budget[3],262,329,302,11.5,bold,ink);
+ draw(budget[4],40,312,515,10,sans,rust);
+ draw(f.heading,40,277,519,22,display);
+ let y=253;
  for(let i=1;i<=3;i++){
   draw(f.tabs[i],40,y,104,11.5,bold,rust);
-  y=draw(f.texts[i],150,y,402,11.5)-32;
+  y=draw(f.texts[i],150,y,402,11)-26;
  }
  if(y<90)throw Error('brief overflow');
  p.drawLine({start:{x:40,y:103},end:{x:552,y:103},color:rust,thickness:.7});
- draw(t.requestLink,40,72,520,14,bold);
+ draw(t.requestLink,40,72,285,12,bold);
+ draw(t.donate,337,72,217,12,bold,rust);
  const mail='basola@karlsruhe.enactus.team';
  draw(mail,40,48,310,12,sans,rust);draw('basola.de',435,48,105,12,bold,rust);
  const links=[[40,277,'mailto:'+mail],[431,541,'https://basola.de/'+(lang==='de'?'':lang+'/')+'?topic=funding#contact']] as const;
- p.node.set(PDFName.of('Annots'),doc.context.obj(links.map(([x,r,url])=>doc.context.register(doc.context.obj({Type:'Annot',Subtype:'Link',Rect:[x,40,r,62],Border:[0,0,0],A:{S:'URI',URI:PDFString.of(url)}})))));
+ p.node.set(PDFName.of('Annots'),doc.context.obj([...links,[333,555,donationUrl] as const].map(([x,r,url])=>doc.context.register(doc.context.obj({Type:'Annot',Subtype:'Link',Rect:url===donationUrl?[x,67,r,88]:[x,40,r,62],Border:[0,0,0],A:{S:'URI',URI:PDFString.of(url)}})))));
  return doc.save();
 }

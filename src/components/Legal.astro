@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/BaseLayout.astro';
+import {legal} from '../legal';
+import de from '../i18n/de.json';
+import en from '../i18n/en.json';
+import es from '../i18n/es.json';
+import fr from '../i18n/fr.json';
+
+const {lang,privacy=false}=Astro.props as {lang:keyof typeof legal;privacy?:boolean};
+const t={de,en,es,fr}[lang];
+const l=legal[lang];
+const association="Enactus Karlsruhe e.V.";
+const board="Benedikt Krieger, Julia Migula, Lea Bachmann, Vinh Quang Luu";
+const address="Ludwig-Wilhelm-Straße 18";
+const city="76131 Karlsruhe";
+const office="teamvorstand@karlsruhe.enactus.team";
+const project="basola@karlsruhe.enactus.team";
+const dsb="dsb@karlsruhe.enactus.team";
+const title=privacy?l.policy:l.imprint;
+const path='/'+lang+'/';
+const intro=privacy?l.intro:l.project;
+---
+<Base lang={lang} t={t} title={title+' – BASOLA'} description={intro} mainClass="prose legal232">
+  <h1>{title}</h1>
+  <p>{intro}</p>
+  <h2>{privacy?l.controller:l.provider}</h2>
+  <address>
+   <strong>{association}</strong><br/>{address}<br/>{city}, {l.country}<br/>
+   <a href={'mailto:'+office}>{office}</a>
+  </address>
+  <p>{l.representation} {board}.</p>
+  {privacy ? <>
+    <p>{l.officer} <a href={'mailto:'+dsb}>{dsb}</a></p>
+    <h2>{l.access}</h2>
+    <p>{l.host}</p>
+    <p>{l.logs}</p>
+    <p>{l.local}</p>
+    <h2>Cloudflare Web Analytics</h2><p>{l.analytics}</p>
+    <h2>{l.contact}</h2>
+    <p>{l.mail} <a href={'mailto:'+project}>{project}</a></p>
+    <p>{l.form}</p>
+    <p>{l.spamProtection}</p>
+    <p>{l.basis}</p>
+    <p>{l.retention}</p>
+    <h2>{l.transfer}</h2>
+    <p>{l.outside}</p>
+    <p class="sources232">
+      <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>
+      <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>
+      <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">{l.dpa}</a>
+      <a href="https://formsubmit.co/privacy.pdf">FormSubmit (PDF)</a>
+      <a href="https://formsubmit.co/help">FormSubmit · FAQ</a>
+    </p>
+    <h2>{l.external}</h2>
+    <p>{l.links}</p>
+    <h2>{l.rights}</h2>
+    <p>{l.right}</p>
+    <aside><strong>{l.objection}</strong><p>{l.object}</p></aside>
+    <p>{l.complaint} <a href="https://www.baden-wuerttemberg.datenschutz.de/beschwerdeformular/">{l.authority}</a>.</p>
+    <p><a href={path+l.slug+'/'}>{l.imprint}</a></p>
+  </> : <>
+    <p>{l.register} · VR 701085</p>
+    <h2>{l.contact}</h2>
+    <p>{l.lead} · Lea Bachmann<br/><a href={'mailto:'+project}>{project}</a></p>
+    <p>{l.editor} · Emeric Hahner<br/>c/o {association}, {address}, {city}, {l.country}</p>
+    <h2>{l.copyright}</h2>
+    <p>{l.licences}</p>
+    <h2>{l.dispute}</h2>
+    <p>{l.resolution}</p>
+    <p><a href={path+l.policySlug+'/'}>{l.policy}</a></p>
+  </>}
+</Base>
+<style>
+ :global(main.legal232){max-width:760px;font-size:clamp(16px,1.3vw,19px);line-height:1.6}
+ h1,h2{hyphens:auto;text-wrap:balance;letter-spacing:-.04em}
+ :global(main.legal232) h1{font-size:clamp(28px,6.6vw,60px);line-height:1.1}
+ :global(main.legal232) h2{font-size:clamp(22px,3vw,32px);line-height:1.2;margin:1.45em 0 .65em}
+ address{font-style:normal}
+ .sources232{display:flex;flex-wrap:wrap;gap:6px 20px}
+ a{text-underline-offset:.2em}
+ :global(main.legal232) aside{border-left:3px solid var(--rust);padding:12px 20px;background:#10363408}
+ :global(main.legal232) aside p{margin:6px 0}
+</style>

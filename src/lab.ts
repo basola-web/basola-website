@@ -101,8 +101,8 @@ export const lab = {
       ],
       ["Wie wir die Umweltwirkung bewerten wollen", "Lassen sich aus dem Kunststoff direkt neue Produkte herstellen, hat das Vorrang. Für die übrigen Reste wollen wir die Pyrolyse mit der heutigen Entsorgung in Nuquí vergleichen. Wir betrachten jeweils die gleiche Menge Kunststoff und berücksichtigen Transporte, Energiebedarf, Emissionen und Rückstände bis hin zur Nutzung des Öls."],
     ],
-    invite: "Versuche gemeinsam planen",
-    ask: "Kann Ihr Labor Ölproben analysieren oder den Energiebedarf des Reaktors messen? Wir möchten mit Ihnen abstimmen, welche Proben Sie benötigen und welche Messungen möglich sind.",
+    invite: "Lernen wir uns kennen",
+    ask: "Ihr Labor arbeitet an anderen Fragen? Wir freuen uns auch über neue Forschungsideen. Wenn Sie BASOLA erst einmal kennenlernen möchten, erzählen wir Ihnen gerne mehr.",
   },
   en: {
     back: "Back to the process",

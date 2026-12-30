@@ -41,16 +41,6 @@ document.addEventListener("visibilitychange",syncVideo);
 motion.addEventListener("change", () => {
   if (motion.matches){wantsVideo=false;video.pause()}
 });
-document.querySelectorAll<HTMLAnchorElement>(".option").forEach(
-  (a) =>
-    (a.onclick = () => {
-      const selector = document.querySelector<HTMLSelectElement>("form select")!;
-      selector.value = a.dataset.key!;
-      showPrompt();
-      if(matchMedia('(pointer:fine)').matches)
-       requestAnimationFrame(() => document.querySelector<HTMLInputElement>("input[name=name]")!.focus({ preventScroll: true }));
-    }),
-);
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver(
     (entries) =>
@@ -81,7 +71,7 @@ if (topic202 === "lab" || topic202 === "funding") {
   const category = form.querySelector("select")!;
   category.value = topic202 === "funding" ? "funding" : "testing";
 }
-const submit = form.querySelector("button")!;
+const submit = form.querySelector<HTMLButtonElement>("[data-send]")!;
 const normal = submit.innerHTML;
 form.addEventListener("submit", () => {
   submit.textContent = submit.dataset.send!;
@@ -99,54 +89,72 @@ if (new URLSearchParams(location.search).get("sent") === "1") {
 }
 
 const category = form.querySelector('select')!;
-const promptLine = document.querySelector<HTMLElement>('#prompt')!;
-function showPrompt() {
-  const match=Array.from(document.querySelectorAll<HTMLElement>('.option')).find(a=>a.dataset.key===category.value);
-  const guide=form.querySelector<HTMLElement>('.guide')!;
-  const mail=document.querySelector<HTMLAnchorElement>('.direct202')!;
-  mail.href='mailto:basola@karlsruhe.enactus.team'+(match?'?subject='+encodeURIComponent('BASOLA – '+category.selectedOptions[0].textContent!.trim()):'');
-  guide.hidden=!match;
-  guide.querySelector('a')!.hidden=category.value!=='testing';
-  guide.querySelector('#helpText')!.textContent=match?.dataset.info || '';
-  promptLine.textContent=match?.dataset.prompt || '';
+const topics=form.querySelector<HTMLFieldSetElement>('.topics22')!;
+const buttons=Array.from(topics.querySelectorAll('button'));
+const previews=Array.from(document.querySelectorAll<HTMLElement>('.opportunity > *'));
+function showPrompt(){
+ const selected=buttons.find(b=>b.dataset.key===category.value) || buttons[0];
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===selected)));
+ const guide=form.querySelector<HTMLElement>('.guide')!;
+ const mail=document.querySelector<HTMLAnchorElement>('.direct202')!;
+ const subject=['BASOLA',selected.textContent?.trim()].filter(Boolean).join(' – ');
+ mail.href='mailto:basola@karlsruhe.enactus.team?subject='+encodeURIComponent(subject);
+ form.querySelector<HTMLInputElement>('[name=_subject]')!.value=subject;
+ guide.hidden=category.value==='question';
+ guide.querySelector<HTMLElement>('.donate22')!.hidden=category.value!=='funding';
+ guide.querySelector<HTMLElement>('.lab22')!.hidden=category.value!=='testing';
+ guide.querySelector('#helpText')!.textContent=selected.dataset.info||'';
+ previews.forEach((p,i)=>{
+  if(i===Number(selected.dataset.preview??1))p.dataset.active='yes';
+  else delete p.dataset.active;
+ });
 }
+function setTopic(value:string){
+ category.value=value;
+
+ showPrompt();
+}
+buttons.forEach(b=>b.onclick=()=>setTopic(b.dataset.key!));
 document.querySelector('[data-funding]')?.addEventListener('click',()=>{
- if(!form.querySelector<HTMLTextAreaElement>('textarea')!.value.trim()){category.value='funding';showPrompt();
-   const panel=document.querySelector<HTMLElement>('#foerdern')!;
-   if(panel.dataset.choice!=='0'){
-    const part=panel.querySelector('[aria-pressed=true]')!.textContent!.trim();
-    form.querySelector('#helpText')!.textContent=panel.querySelector('.uses21 [aria-hidden=false]')!.textContent;
-    document.querySelector<HTMLAnchorElement>('.direct202')!.href+=encodeURIComponent(' – '+part);
-   }}
+ setTopic('funding');
 });
-category.addEventListener('change',showPrompt);
+category.addEventListener('change',()=>setTopic(category.value));
 window.addEventListener('pageshow',showPrompt);
 showPrompt();
+form.querySelector<HTMLElement>('.native22')!.hidden=true;
+topics.hidden=false;
+document.body.classList.add('previewReady');
 
+// Keep deliberate jumps short, without changing ordinary scrolling.
+let jump=0;
+function cancelJump(){cancelAnimationFrame(jump)}
+for(const name of ['wheel','touchstart','keydown','pointerdown'])window.addEventListener(name,cancelJump,{passive:true});
+window.addEventListener('popstate',cancelJump);
+document.addEventListener('click',e=>{
+ const a=(e.target as Element).closest('a');
+ if(!a || e.defaultPrevented || e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0 ||
+    a.origin!==location.origin || a.pathname!==location.pathname || a.hash!=='#contact')return;
+ e.preventDefault();
+ cancelJump();
+ const target=document.getElementById('contact')!;
+ if(location.hash!=='#contact')history.pushState(null,'','#contact');
+ target.focus({preventScroll:true});
+ const start=scrollY, time=performance.now();
+ const duration=motion.matches?0:Math.min(620,Math.abs(target.getBoundingClientRect().top)*.5);
+ function tick(now:number){
+  const progress=duration?Math.min(1,Math.max(0,(now-time)/duration)):1;
+  const top=target.getBoundingClientRect().top+scrollY;
+  window.scrollTo({top:start+(top-start)*(1-(1-progress)**3),behavior:'instant'});
+  if(progress<1)jump=requestAnimationFrame(tick);
+ }
+ tick(time);
+});
 import './cinema';
 
 // Let the video start before the shared renderer. Wait for
 // the first unobstructed paint and is shared with the map.
 import { afterOpening } from './afterOpening';
 afterOpening.then(()=>{if(!motion.matches) import('./world').then(m=>m.world()).catch(()=>{})});
-
-// Keep existing single-tap links. Only the decorative preview changes.
-const offers=Array.from(document.querySelectorAll<HTMLAnchorElement>('#mitmachen .option'));
-const previews=Array.from(document.querySelectorAll<HTMLElement>('.opportunity > img,.opportunity > .drawing202,.opportunity > svg'));
-if(offers.length===4&&previews.length===4){
- let current=0;
- function select(i:number){
-  offers.forEach((a,j)=>a.classList.toggle('chosen14',i===j));
-  if(current===i)return;
-  previews[current].removeAttribute('data-active');
-  previews[i].setAttribute('data-active','yes');current=i;
- }
- offers.forEach((link,i)=>{
-  link.addEventListener('focus',()=>select(i));
-  link.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')select(i)});
- });
- document.body.classList.add('previewReady');
-}
 
 // Retain the progress boat when WebGL2 is unavailable or the context is lost.
 const rescue=document.querySelector<SVGSVGElement>('.seaFallback svg')!;

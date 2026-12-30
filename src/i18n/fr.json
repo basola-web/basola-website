@@ -75,20 +75,6 @@
     "Notre ambition",
     "Moins de plastique sur la côte. Des trajets plus courts. Des revenus sur place."
   ],
-  "join": [
-    "Comment",
-    "participer ?"
-  ],
-  "options": [
-    "Financer le projet",
-    "Financer du matériel, la fabrication ou une analyse d’huile.",
-    "Rejoindre l’équipe",
-    "Concevoir des pièces, traduire ou contribuer au site.",
-    "Apporter une expertise",
-    "Vérifier la conception ou fabriquer des pièces.",
-    "Participer aux essais",
-    "Analyser des échantillons ou mesurer la consommation d’énergie."
-  ],
   "team": {
     "label": "Enactus Karlsruhe",
     "title": "Notre équipe",
@@ -99,22 +85,23 @@
   "notice": "Envoi via FormSubmit. Politique de confidentialité",
   "contact": {
     "eyebrow": "Contact",
-    "heading": "Parlons de vos idées.",
-    "lead": "Une question ou une idée ? Quelques lignes suffisent.",
+    "heading": "Écrivez-nous.",
+    "lead": "Envie de participer sans savoir par où commencer ? Écrivez-nous, même sans expérience.",
     "name": "Nom",
     "email": "E-mail",
     "organisation": "Organisation",
     "category": "Sujet",
     "categoryPlaceholder": "Choisir un sujet",
     "categories": {
-      "funding": "Financer le projet",
-      "joining": "Rejoindre l’équipe",
-      "collaboration": "Apporter une expertise",
-      "testing": "Participer aux essais"
+      "funding": "Soutenir",
+      "joining": "Participer",
+      "collaboration": "Technique",
+      "testing": "Laboratoire"
     },
     "message": "Message",
     "submit": "Envoyer le message",
-    "general": "Poser une question"
+    "general": "Autre sujet",
+    "placeholder": "Une question, une idée ou un simple bonjour."
   },
   "news": {
     "eyebrow": "Prix et actualités",
@@ -129,7 +116,7 @@
   "labNav": "Technique",
   "v5": {
     "identity": "Enactus Karlsruhe · Prototype à l’étude",
-    "support": "Soutenir BASOLA",
+    "support": "Faire un don à BASOLA",
     "places": [
       "Nous souhaitons tester notre installation pilote ici.",
       "Notre équipe étudiante y développe le modèle et prépare les premiers essais.",
@@ -143,7 +130,7 @@
       ],
       [
         "Que révèle une goutte d’huile ?",
-        "Sa viscosité et sa teneur en eau nous aideront à choisir les traitements à étudier avant d’envisager un usage dans un moteur de bateau."
+        "Nous voulons mesurer le rendement en huile de chaque mélange et analyser la composition de l’huile."
       ],
       [
         "Comment mesurer l’impact ?",
@@ -154,12 +141,6 @@
         "Avec les partenaires locaux, nous voulons préciser les besoins en personnel, en formation et en pièces de rechange."
       ]
     ],
-    "prompts": [
-      "Souhaitez-vous financer des matériaux, la fabrication ou une analyse ? Quelques mots suffisent.",
-      "Quelle mission vous intéresse et de combien de temps disposez-vous ?",
-      "Quels composants ou procédés de fabrication connaissez-vous ?",
-      "Quelle mesure ou question intéresse votre laboratoire ?"
-    ],
     "status": "Décembre 2026",
     "roles": "À Nuquí, nous souhaitons tester avec la population locale comment valoriser les déchets plastiques adaptés.",
     "archive": "Notre histoire",
@@ -167,16 +148,16 @@
     "diary": [
       "Carnet de conception",
       "Combien d’électricité par lot ?",
-      "Pour le premier prototype, nous prévoyons de mesurer séparément l’électricité nécessaire à la montée en température et à la transformation du plastique, avant d’ajouter des panneaux solaires. Ces données serviront à vérifier notre modèle.",
+      "Nous mesurerons séparément la consommation électrique du chauffage et celle de la transformation.",
       "Les essais en détail"
     ],
     "caption": "Voix de la côte · Ladrilleros",
     "ask": "Comment nous aider",
     "subs": [
-      "Nous pouvons vous présenter les pièces et les essais à financer en priorité.",
-      "Conception, traduction ou création graphique, parlez-nous de vos envies.",
-      "Nous recherchons des compétences en fabrication et en soudage pour le premier prototype.",
-      "Nous nous intéressons à la composition de l’huile, au bilan de masse et aux besoins thermiques."
+      "Votre don soutient le projet BASOLA dans son ensemble. Vos questions et vos idées sont aussi les bienvenues.",
+      "Vous pouvez traduire des textes, contribuer au site ou simplement assister à une réunion.",
+      "Une question sur le modèle ou une idée pour la construction du prototype ?",
+      "Vous pouvez aussi nous mettre en relation avec un laboratoire pour analyser les premiers échantillons d’huile."
     ],
     "scene": [
       [
@@ -198,7 +179,6 @@
       "Préparer l’exploitation à Nuquí"
     ]
   },
-  "need": "Tout le monde est bienvenu, même sans expérience.",
   "milestones": [
     "Étapes clés",
     "20 000 € promis pour le développement",
@@ -207,18 +187,18 @@
   ],
   "sample": [
     "Pour les bateaux de Nuquí",
-    "Notre objectif est de produire du carburant pour les bateaux de pêche locaux. Les premières analyses nous aideront à identifier les composants utilisables et les traitements nécessaires.",
+    "Nous souhaitons obtenir du carburant pour les bateaux de pêche de Nuquí. Les premières analyses nous aideront à déterminer le traitement nécessaire de l’huile.",
     "Analyse de l’huile"
   ],
-  "brief": "Notre modèle est prêt. À Karlsruhe, nous préparons un prototype à chauffage électrique pour mesurer la quantité d’huile obtenue et la consommation électrique. Ces données nous aideront à dimensionner les panneaux solaires à Nuquí.",
+  "brief": "Nous préparons à Karlsruhe un premier prototype sans panneaux solaires. Sa consommation électrique par lot nous aidera à dimensionner l’installation solaire de Nuquí.",
   "moreStatus": "Suivre le projet",
   "gating": "BASOLA devient un projet Enactus",
   "pledge": "20 000 € promis pour le développement",
   "scrollHint": "Faire défiler",
   "request": "Nous recherchons des financements, des pièces et des ateliers pour construire le prototype.",
-  "requestLink": "Parler de votre soutien",
+  "requestLink": "Une question sur les dons ?",
   "fund21": {
-    "heading": "Comment nous aider",
+    "heading": "Le projet d’installation",
     "tabs": [
       "Projet",
       "Réacteur",
@@ -226,14 +206,14 @@
       "Cuve"
     ],
     "texts": [
-      "EWS soutient le développement. Nous cherchons des partenaires pour la fabrication et les essais.",
-      "Un atelier peut fabriquer la cuve du réacteur. Les dons nous aident à acheter l’acier inoxydable et les éléments chauffants.",
-      "Pour refroidir les vapeurs, il faut des tubes et des sondes de température. Vous pouvez fournir du matériel ou des instruments de mesure.",
-      "La cuve recueille l’huile. Vos dons peuvent financer l’analyse des premiers échantillons en laboratoire."
+      "L’installation est conçue pour traiter les déchets plastiques sur leur lieu de collecte.",
+      "Nous voulons mesurer l’énergie nécessaire pour chauffer les plastiques dans le réacteur.",
+      "Nous étudierons l’effet de la température de refroidissement sur la quantité d’huile recueillie.",
+      "La cuve permettra de prélever un échantillon d’huile pour le laboratoire après chaque essai."
     ],
     "pdf": "Fiche du projet",
     "why": "Pourquoi transformer le plastique en huile ?",
-    "answer": "Nous écartons les plastiques directement recyclables sur place. Pour les autres déchets adaptés, nous comparerons la consommation d’énergie, les émissions et les résidus aux pratiques actuelles à Nuquí, jusqu’à l’utilisation de l’huile.",
+    "answer": "Pour une même quantité de plastique, nous comparerons la consommation d’énergie, les émissions et les résidus aux méthodes actuelles de traitement à Nuquí. Nous tiendrons compte de l’utilisation de l’huile.",
     "awards": [
       "2e place",
       "2e au monde",
@@ -254,5 +234,20 @@
     "progress": "Avancement",
     "caption": "Olber de Ladrilleros · Espagnol sous-titré",
     "watch": "Voir la vidéo"
-  }
+  },
+  "modelNav": "Modèle 3D",
+  "share": "Transformer les déchets plastiques en huile grâce à l’énergie solaire",
+  "top": "Haut de page",
+  "donate": "Faire un don via betterplace",
+  "donationNote": "Votre don soutient la conception du prototype et les premiers essais.",
+  "budget": [
+    "34 000 €",
+    "de financement assuré",
+    "100 000 à 200 000 €",
+    "budget total estimé",
+    "Sur les 34 000 € de financement assuré, 20 000 € ont été promis par Elektrizitätswerke Schönau.",
+    "Le coût de l’installation pilote à Nuquí dépendra surtout de la puissance solaire et de la capacité de stockage nécessaires."
+  ],
+  "shredDetail": "Un convoyeur transporte les paillettes vers le réacteur. Nous noterons la composition du mélange pour chaque essai.",
+  "surfCredit": "Extrait filtré et monté en boucle"
 }
