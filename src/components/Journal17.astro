@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from "astro:content";
+import {ui} from '../labels';
+const {lang,t}=Astro.props;
+const home=lang==='de'?'/':'/'+lang+'/';
+const entries=(await getCollection('news',({data})=>!data.draft&&data.lang===lang)).sort((a,b)=>b.data.date.localeCompare(a.data.date));
+const articles=await Promise.all(entries.map(async e=>({...e.data,key:e.id.replace(/-(en|fr|es)$/,''),id:e.id,...await render(e)})));
+---
+<a href={home+'#news'}>← {t.news.back}</a>
+<h1>{t.news.title}</h1>
+{articles.map(({key,id,date,title,Content,partner})=>
+ <details class="entry17" id={key} name="diary">
+  <summary><time datetime={date}>{new Date(date).toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</time>
+   <span style={'view-transition-name:story-'+id}>{title.replace(/^[🥇🥈]\s*/u,'')}</span></summary>
+  <div class="paper17">
+  {    date < "2026-01-01" && (
+      <aside>
+        {lang === "de"
+          ? "Archivbeitrag · Die beschriebenen Anwendungen waren zum Zeitpunkt des Beitrags Entwicklungsziele."
+          : lang === "fr" ? "Archives · Les applications décrites étaient des objectifs à la date de publication." : lang === "es"
+            ? "Archivo · Las aplicaciones descritas eran objetivos del proyecto en esa fecha."
+            : "Archive · The applications described were development goals at the time of writing."}
+        <a href={(lang === "de" ? "" : "/" + lang) + "/#fortschritt"}>
+          {t.progress[0]} →
+        </a>
+      </aside>
+    )
+  }
+  <Content/>
+  {partner==='EWS' && <a href={home+'#partner'}>{ui[lang].fund} · EWS →</a>}
+  <div class="endLinks"><a href={home+'#news'}>← {t.buttons[4]}</a></div>
+  </div>
+ </details>)}
+<script>
+const pages=Array.from(document.querySelectorAll<HTMLDetailsElement>('.entry17'));
+function locate(){
+ const active=pages.find(e=>'#'+e.id===location.hash);
+ if(active){active.open=true;requestAnimationFrame(()=>active.scrollIntoView({behavior:'instant'}))}
+ else if(!location.hash&&pages[0])pages[0].open=true;
+}
+function sync(key:string){
+ document.querySelectorAll<HTMLAnchorElement>('.languages a').forEach(a=>a.hash=key);
+}
+pages.forEach(page=>page.querySelector('summary')?.addEventListener('click',()=>{
+ requestAnimationFrame(()=>{if(page.open)page.scrollIntoView({behavior:'instant',block:'start'})});
+}));
+pages.forEach(page=>page.addEventListener('toggle',()=>{
+ const active=pages.find(e=>e.open);
+ const hash=active?'#'+active.id:'';
+ sync(hash);
+ if(location.hash!==hash)history.replaceState(null,'',location.pathname+hash);
+}));
+locate();sync(location.hash);window.addEventListener('hashchange',locate);
+</script>
+<style>
+.entry17{scroll-margin:88px;border-block-start:1px solid #10363444;margin:0}
+.entry17 summary{display:grid;grid-template-columns:1fr auto;gap:8px 14px;padding:24px 0;align-items:center;text-align:left}
+.entry17 summary span{font-size:clamp(22px,3vw,40px);font-weight:600;line-height:1.15;letter-spacing:-.04em;overflow-wrap:anywhere}
+.entry17 time{grid-column:1/-1;font-size:14px;color:var(--rust)}
+.entry17[open] summary span{color:var(--rust)}
+.paper17{padding-bottom:40px}
+</style>

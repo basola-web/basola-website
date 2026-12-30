@@ -1,7 +1,7 @@
 {
   "nav": [
     "Problem",
-    "Solution",
+    "Our idea",
     "Progress",
     "Team",
     "Get involved"
@@ -10,12 +10,12 @@
     "Plastic on shore.",
     "Fuel by boat."
   ],
-  "intro": "On Colombia’s Pacific coast, we aim to turn plastic waste into fuel for boats using solar electricity.",
+  "intro": "In Nuquí, shipping plastic out is expensive. Fuel arrives by boat. We’re developing a system to turn suitable plastic waste into oil locally using solar energy.",
   "start": [
     "Our idea",
     "Pause",
     "Play",
-    "Colombia’s Pacific coast",
+    "Nuquí · Colombia’s Pacific coast",
     "Menu"
   ],
   "why": [
@@ -24,12 +24,12 @@
     "where does the plastic go?"
   ],
   "issues": [
-    "Boats bring food and fuel to the coast. Shipping plastic waste back out often costs more than the material is worth.",
-    "Waste piles up on the shore or gets burned. Meanwhile, long journeys by sea make fuel expensive for fishers."
+    "Boats bring food and fuel to Nuquí. Shipping plastic waste back out often costs too much.",
+    "Waste that cannot be sold or reused often ends up on the shore or is burned."
   ],
-  "loc": "Ladrilleros, Colombia · Where our idea began.",
+  "loc": "Nuquí is the planned site for our pilot plant. Together with our local partner Plástico Precioso, we want to work out how to operate and maintain it.",
   "solution": [
-    "Our solution",
+    "Our idea",
     "From plastic waste",
     "to oil."
   ],
@@ -43,9 +43,9 @@
   "how": [
     "We select suitable plastics that are difficult to recycle into new products locally.",
     "A shredder cuts the plastic into small pieces so it can heat more evenly.",
-    "Electric heaters warm up the reactor. Heat breaks the plastics down into smaller molecules without oxygen.",
+    "We heat the reactor electrically. Without oxygen, the long molecular chains in the plastic break into shorter ones. This is called pyrolysis.",
     "Cooling the vapours produces pyrolysis oil. We plan to burn some of the remaining gas to supply heat to the reactor.",
-    "We plan to test how the oil could be refined into fuel for boats."
+    "Could this become boat fuel? We want to test the oil in a lab and find out what further processing it needs."
   ],
   "buttons": [
     "Previous",
@@ -62,14 +62,14 @@
   ],
   "phases": [
     "Completed",
-    "Digital model",
-    "Our design took second place worldwide in the 2025 iTwin4Good Challenge.",
+    "€20,000 for development",
+    "In December 2026, Elektrizitätswerke Schönau awarded us a grant to develop our solar-powered plant.",
     "Now",
     "Preparing trials",
-    "We’re planning our first oil analyses and prototype. We welcome ideas from labs and workshops in any field.",
+    "We are preparing the first oil analyses and planning an electrically heated prototype. We are looking for labs and workshops to help with these tests.",
     "Our goal",
     "Pilot plant in Nuquí",
-    "We want to work with the community to plan local operation and maintenance of a solar-powered plant."
+    "Together with Plástico Precioso and the community, we want to pilot a plant in Nuquí that can process small batches of plastic waste."
   ],
   "impact": [
     "Our aims",
@@ -81,17 +81,19 @@
   ],
   "options": [
     "Fund the project",
-    "Support materials, lab time or analysis.",
+    "Help cover materials, fabrication or oil analysis.",
     "Join the team",
-    "Help with engineering, translation or design.",
-    "Partner with us",
-    "We’d love to hear about local connections, engineering experience or an idea from another field.",
-    "Test with us",
-    "Run trials or give practical feedback."
+    "Help with design, Spanish translation or storytelling in Karlsruhe.",
+    "Contribute engineering expertise",
+    "Review our design or help us plan how to manufacture components.",
+    "Partner with us on research",
+    "Analyse oil samples, measure energy use or plan experiments with us."
   ],
   "team": {
     "label": "Enactus Karlsruhe",
-    "title": "Our team"
+    "title": "Our team",
+    "intro": "Our student team at Enactus Karlsruhe brings together chemistry, chemical engineering, mechanical engineering, electrical engineering and industrial engineering.",
+    "photo": "The BASOLA team in the workshop"
   },
   "notice": "Sent via FormSubmit. Privacy information",
   "contact": {
@@ -104,10 +106,10 @@
     "category": "I want to",
     "categoryPlaceholder": "Choose a category",
     "categories": {
-      "funding": "Fund",
+      "funding": "Fund the project",
       "joining": "Join the team",
-      "collaboration": "Collaborate",
-      "testing": "Test"
+      "collaboration": "Contribute engineering expertise",
+      "testing": "Partner with us on research"
     },
     "message": "Message",
     "submit": "Send message"
@@ -121,7 +123,88 @@
     "more": "More updates",
     "read": "Read article"
   },
-  "diagram": "Process diagram · Concept",
+  "diagram": "Solar plant · Concept",
   "gasLabel": "Heat from process gas",
-  "labNav": "Technology"
+  "labNav": "Technology",
+  "v5": {
+    "identity": "Enactus Karlsruhe · Prototype in planning",
+    "support": "Support BASOLA",
+    "places": [
+      "Nuquí is the planned site for our pilot plant. Together with our local partner Plástico Precioso, we want to work out how to operate and maintain it.",
+      "Our student team develops the plant model here and is preparing the first experiments.",
+      "BASOLA began in Ladrilleros. Safety concerns led us to move planning for the pilot to Nuquí."
+    ],
+    "topic": "What comes next",
+    "faq": [
+      [
+        "Which plastics will we select?",
+        "Local recycling into new products comes first. With the community, we want to identify polyethylene and polypropylene scraps that lack a local recycling route."
+      ],
+      [
+        "What can the first sample tell us?",
+        "Measuring viscosity and water content will help us investigate what treatment the oil might need before it could be considered for boat engines."
+      ],
+      [
+        "How will we measure the impact?",
+        "We plan to compare energy use, emissions and residues through to oil use with the options available in Nuquí today."
+      ],
+      [
+        "How could the plant run in Nuquí?",
+        "With Plástico Precioso and the community, we want to plan staffing, training and spare parts deliveries."
+      ]
+    ],
+    "prompts": [
+      "Which part of development would you like to support?",
+      "What interests you and how much time can you offer?",
+      "Which parts or manufacturing methods do you work with?",
+      "Which measurement or research question interests your lab?"
+    ],
+    "status": "December 2026 update",
+    "roles": "BASOLA is a project of Enactus Karlsruhe.",
+    "archive": "Our story",
+    "explore": "Explore the plant",
+    "diary": [
+      "Development journal",
+      "How much electricity does one batch need?",
+      "Our first prototype will run without solar panels. We plan to measure the electricity needed to heat the reactor separately from the electricity needed to convert a batch of plastic. This will let us check our model against measurements.",
+      "Explore the experiments"
+    ],
+    "caption": "Voices from the coast · Ladrilleros",
+    "ask": "How you can help",
+    "subs": [
+      "Your support can help us buy materials and arrange tests on the first oil samples.",
+      "From engineering to translation and design, tell us where you would like to contribute.",
+      "We are looking for fabrication and welding experience for the first prototype.",
+      "We are particularly interested in oil composition, mass balance and heat demand."
+    ],
+    "scene": [
+      [
+        "On the Pacific coast",
+        "The boat leaves again.",
+        "The plastic stays."
+      ],
+      [
+        "Nuquí",
+        "What if this plastic had value",
+        "right here on the coast?"
+      ],
+      [
+        "Our idea",
+        "First, we want to produce oil.",
+        "Could it become fuel for boats?"
+      ]
+    ],
+    "result": [
+      "2nd worldwide · iTwin4Good",
+      "Our model took",
+      "second place worldwide.",
+      "Read the story",
+      "Luca, Poloju and Lilia at the award ceremony in Munich"
+    ],
+    "steps": [
+      "Select suitable plastic waste",
+      "Analyse the oil and measure energy use",
+      "Plan operations in Nuquí"
+    ]
+  }
 }

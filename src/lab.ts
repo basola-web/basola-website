@@ -1,4 +1,32 @@
 export const lab = {
+  fr: {
+    back: "Retour au procédé",tag:"Ingénierie et partenariats scientifiques",
+    title:"Du plastique",accent:"à l’échantillon.",
+    lead:"BASOLA est une équipe étudiante d’Enactus Karlsruhe. À Nuquí, sur la côte pacifique colombienne, nous voulons transformer sur place certains déchets plastiques en huile de pyrolyse. Nous préparons les premiers essais.",
+    action:"Contacter l’équipe",download:"Télécharger la fiche technique",updated:"Mise à jour",status:"Conception · Préparation des essais",profile:"Aperçu technique",
+    specs:[
+     ["Matières","Polyéthylène basse et haute densité (PEBD, PEHD) et polypropylène (PP)"],
+     ["Réacteur","Réacteur discontinu agité avec du sable comme caloporteur dans le modèle"],
+     ["Séparation","Condensation par refroidissement à l’eau, séparation de l’huile et du gaz résiduel"],
+     ["Chauffage","Colliers électriques et récupération de chaleur du gaz de procédé"],
+     ["Développement","Prototype sans panneaux photovoltaïques, puis projet pilote solaire avec stockage à Nuquí"]
+    ],
+    goal:"Trois pistes pour les premiers essais",cols:["Sujet","Mesures possibles","Questions de recherche"],
+    rows:[
+     ["Bilan de masse","Masse de la charge, du condensat et des solides, volume et composition du gaz","Comment les rendements varient-ils entre les lots ? Quelle fraction de la masse initiale retrouve-t-on dans les produits ?"],
+     ["Qualité de l’huile","Masse volumique, viscosité, point d’éclair, pouvoir calorifique, teneurs en eau et en halogènes","Comment le mélange de plastiques influe-t-il sur la qualité ? Quels traitements envisager ?"],
+     ["Besoins thermiques","Suivi de la consommation électrique, de la température, du volume et du pouvoir calorifique du gaz","Quelle énergie faut-il pour la chauffe et la réaction ? Les mesures concordent-elles avec le modèle ?"]
+    ],
+    method:"Procédé et périmètre de l’étude",
+    sections:[
+     ["Matières et réacteur","Nous souhaitons comparer des lots de composition connue. Le réacteur agité décompose les plastiques sans oxygène. Comment le brassage modifie-t-il le transfert de chaleur ?"],
+     ["Condensation et prélèvements","Une partie des vapeurs se condense au refroidissement. Pour chaque prélèvement, nous proposons de consigner l’heure, la quantité et les conditions de refroidissement et de stockage. L’huile de pyrolyse est un produit intermédiaire. Son utilisation comme carburant marin reste à démontrer."],
+     ["Gaz et transfert thermique","Au démarrage, les colliers électriques fournissent la chaleur. Un brûleur externe pourrait ensuite utiliser une partie du gaz pour chauffer le fond du réacteur. Le débit disponible, les besoins simultanés et les échanges thermiques limitent la chaleur utile. Le modèle prévoit de brûler l’excédent à la torche sans comptabiliser cette chaleur comme énergie utile."],
+     ["Alimentation et validation","Les premiers essais doivent mesurer la consommation électrique du réacteur par lot. Le dimensionnement solaire à Nuquí exige aussi des données sur les moteurs, le refroidissement, les pertes et les pointes de puissance. Les bilans actuels proviennent de simulations."],
+     ["Sécurité et préparation","Avant les essais, le laboratoire et l’équipe doivent examiner la gestion des gaz, le contrôle de pression, la prévention des incendies et explosions, le transfert des échantillons et l’élimination des déchets. Le schéma illustre un concept et ne constitue pas un plan technique approuvé."]
+    ],
+    invite:"Faisons connaissance",ask:"Votre laboratoire explore d’autres questions ? Nous aimerions savoir ce qui vous intéresse chez BASOLA et découvrir vos pistes de recherche. Nous serons également ravis de vous présenter le projet."
+  },
   de: {
     back: "Zur Prozessgrafik",
     tag: "Technik & Laborpartnerschaften",

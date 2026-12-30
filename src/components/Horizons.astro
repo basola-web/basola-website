@@ -1,0 +1,15 @@
+---
+const {impact}=Astro.props;
+const lines=impact[1].trim().split(/(?<=\.)\s+/);
+---
+<section class="horizons" aria-labelledby="goals-title">
+ <div class="exposure">
+  <div class="reel" aria-hidden="true">
+   {['shore','harbour','sorting'].map(photo=><img src={'/assets/'+photo+'.webp'} alt="" loading="lazy" decoding="async" />)}
+  </div>
+  <div class="wrap intentions">
+   <h2 class="label" id="goals-title">{impact[0]}</h2>
+   <p>{lines.map((line:string)=><span>{line}</span>)}</p>
+  </div>
+ </div>
+</section>

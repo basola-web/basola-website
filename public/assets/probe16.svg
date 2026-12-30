@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 410" fill="none"><defs><linearGradient id="glass16">
+     <stop stop-color="#98eadd" stop-opacity=".55"/><stop offset=".08" stop-color="#fff" stop-opacity=".12"/><stop offset=".17" stop-color="#fff" stop-opacity=".42"/><stop offset=".22" stop-color="#74b3a5" stop-opacity=".05"/><stop offset=".83" stop-color="#03262c" stop-opacity=".22"/><stop offset=".94" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#75b9ad" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="oil16"><stop stop-color="#723209"/><stop offset=".19" stop-color="#ffbf3e"/><stop offset=".54" stop-color="#bb510b"/><stop offset=".88" stop-color="#773109"/><stop offset="1" stop-color="#ffc440"/></linearGradient>
+   </defs><g class="flatGlass">
+     <path fill="url(#oil16)" d="M151 217v113a89 16 0 0 0 178 0V217Z"/>
+     <ellipse cx="240" cy="217" rx="89" ry="15" fill="#ffb745" stroke="#ffe199" stroke-width="2"/>
+     <path fill="url(#glass16)" stroke="#d1fff3" stroke-width="2" d="M145 76v261a95 18 0 0 0 190 0V76Z"/>
+     <ellipse cx="240" cy="76" rx="95" ry="18" stroke="#dafff5" stroke-width="4"/>
+    </g>
+<path d="M288 122.0h26" stroke="#fff9db" stroke-width="2"/><path d="M288 133.5h12" stroke="#fff9db" stroke-width="2"/><path d="M288 145.0h12" stroke="#fff9db" stroke-width="2"/><path d="M288 156.5h12" stroke="#fff9db" stroke-width="2"/><path d="M288 168.0h26" stroke="#fff9db" stroke-width="2"/><path d="M288 179.5h12" stroke="#fff9db" stroke-width="2"/><path d="M288 191.0h12" stroke="#fff9db" stroke-width="2"/><path d="M288 202.5h12" stroke="#fff9db" stroke-width="2"/><path d="M288 214.0h26" stroke="#fff9db" stroke-width="2"/><path d="M288 225.5h12" stroke="#fff9db" stroke-width="2"/><path d="M288 237.0h12" stroke="#fff9db" stroke-width="2"/><path d="M288 248.5h12" stroke="#fff9db" stroke-width="2"/><path d="M288 260.0h26" stroke="#fff9db" stroke-width="2"/><path d="M288 271.5h12" stroke="#fff9db" stroke-width="2"/><path d="M288 283.0h12" stroke="#fff9db" stroke-width="2"/><path d="M288 294.5h12" stroke="#fff9db" stroke-width="2"/><path d="M288 306.0h26" stroke="#fff9db" stroke-width="2"/></svg>

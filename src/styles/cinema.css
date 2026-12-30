@@ -1,0 +1,50 @@
+.tide{display:none}
+.spatial,.turntable{display:none}
+.model[data-view="3"] .plant{visibility:hidden}
+.model[data-view="3"] .spatial{display:block;position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y pinch-zoom}
+.model[data-view="3"] .spatial:active{cursor:grabbing}
+.model[data-view="3"] .turntable{position:absolute;right:2%;bottom:0;display:flex;align-items:center;gap:8px}
+.turntable small{color:var(--ink);font-size:10px;letter-spacing:.07em;pointer-events:none}
+.turntable input{width:88px;height:32px;accent-color:var(--rust);cursor:ew-resize}
+@media(max-width:900px){
+ .model[data-view="3"] .turntable{bottom:-8px;right:1%}
+ .model[data-view="3"] .turntable small{font-size:9px}
+ .turntable input{width:66px}
+}
+.openingSequence{position:relative;isolation:isolate}
+.hero h1 .lineA{display:block}
+.returnTide{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .openingSequence.iris .hero{position:sticky;top:0;min-height:100svh;z-index:3}
+ .openingSequence.iris .hero:before{background:linear-gradient(180deg,#061c2873,transparent 42%,#041f2999),linear-gradient(95deg,#061f2ce0,#05263570 59%,#06273512)}
+ .hero .tide{display:block;position:absolute;pointer-events:none;width:100%;height:13%;bottom:-3.5%;opacity:.48;z-index:-1}
+ .hero .tide path:last-child{display:none}
+ .directed .seen[data-in],.directed .seen.plan>div:before,.directed .heroInner>*{animation:none}
+ .directed .heroInner h1 span,.directed .heroInner h1 em{animation:titleMask .85s cubic-bezier(.15,.83,.3,1) both}
+ .directed .heroInner h1 em{animation-delay:.15s}
+ @keyframes titleMask{from{clip-path:inset(0 0 102%);translate:0 .28em}to{clip-path:inset(-25%);translate:none}}
+ .motionWord{vertical-align:baseline;transform-origin:50% 100%}
+ .directed .coastScene{background:var(--paper)}
+ .directed .voice{background:var(--ink)}
+ .directed .cinematic .voice{background:var(--paper)}
+ .directed #idee{position:relative;isolation:isolate}
+ .directed .stage{isolation:isolate}
+ .directed #fortschritt,.directed #contact{position:relative;isolation:isolate}
+ .directed #fortschritt:before,.directed #contact:before{content:'';position:absolute;inset:0 0 auto;height:clamp(64px,9vw,162px);pointer-events:none;background:#f4efdf;z-index:-1;clip-path:ellipse(68% calc((1 - var(--rise,1))*95%) at 50% 0)}
+ .directed #contact:before{background:var(--paper)}
+ .directed .returnTide{display:block;position:absolute;pointer-events:none;inset:0 0 auto;width:100%;height:clamp(96px,14vw,205px);z-index:-1;fill:none;stroke:#ffcf6185;stroke-dasharray:1;stroke-width:1}
+ #contact .wrap.block{padding-top:clamp(98px,12vw,210px)}
+ .directed #mitmachen .option:focus,.directed #news .story:focus,.directed #contact label:focus-within{opacity:1!important;transform:none!important}
+ .directed #idee .stage{overflow:clip;overflow-clip-margin:90vh}
+}
+@media(max-width:900px){
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+ .iris #warum .atlas{grid-row:1}
+ .iris #warum .planet{width:min(85%,42svh)}
+ .iris #warum{padding-top:9svh}
+}
+
+/* Clip the outer edge of rotating artwork without creating a scroll container. */
+.directed main{overflow-x:clip}
+#pacific{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}

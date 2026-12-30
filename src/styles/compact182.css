@@ -1,0 +1,25 @@
+/* Keep the practical steps beside the pilot goal at every breakpoint. */
+.home #fortschritt #fragen{padding:24px 0 0;scroll-margin-top:94px;max-width:49ch}
+#fortschritt #fragen h4{font-size:clamp(20px,1.65vw,30px);line-height:1.2;letter-spacing:-.03em;margin:0 0 15px}
+#fortschritt #fragen details{border-color:#ffffff42}
+#fortschritt #fragen summary{color:#fbf8ef;font-size:clamp(16px,1.2vw,21px);line-height:1.35;align-items:center;gap:14px;padding:14px 0;cursor:pointer}
+#fortschritt #fragen summary:after,#fortschritt #fragen details[open] summary,#fortschritt #fragen summary:hover,#fortschritt #fragen .labLink{color:#ffda8b}
+#fortschritt #fragen p{line-height:1.55;opacity:.94;margin:0 0 14px}
+#fortschritt #fragen .labLink{display:inline-flex;margin:0 0 18px}
+.home .horizons .exposure{min-height:60svh;padding-block:clamp(40px,7svh,90px)}
+.home .intentions #goals-title{margin-bottom:1.25em}
+.home .intentions p{font-size:clamp(32px,min(5.1vw,8svh),88px)}
+.home .intentions span:last-child{color:#ffda8b}
+.home .exposure:after{background:linear-gradient(90deg,#022526ed,#052e3099 58%,#05293035),linear-gradient(0deg,#00151a45,transparent)}
+.teamLead{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.teamPhoto img{display:block;width:100%;height:auto;border-radius:4px}
+.home #team .people{margin-top:clamp(28px,4vw,70px)}
+.home #team.wrap{padding-bottom:clamp(62px,7vw,125px)}
+.home.directed #contact .returnTide{top:-12px;height:clamp(68px,8vw,130px);opacity:.52}
+@media(max-width:760px){
+ .teamLead{display:flex;flex-direction:column;align-items:stretch;gap:22px}
+ .home .horizons .exposure{min-height:45svh}
+ .home .intentions p{font-size:clamp(26px,7.3vw,48px)}
+ .home .intentions span{margin-block:.36em}
+ .home .exposure:after{background:linear-gradient(100deg,#021b20dc,#021b208c),linear-gradient(0deg,#052e3044,transparent)}
+}

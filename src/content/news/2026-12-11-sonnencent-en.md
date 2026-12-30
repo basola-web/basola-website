@@ -14,4 +14,4 @@ In Nuquí, on Colombia’s Pacific coast, residents collect plastic from beaches
 
 Thank you to EWS and everyone who supports our work through the Sonnencent programme.
 
-[Read our announcement on LinkedIn (in German) ↗](https://de.linkedin.com/posts/basola_basola-enactus-sonnencent-activity-7537147091270144000-23Es)
+[Read our announcement on LinkedIn (in German) ↖](https://de.linkedin.com/posts/basola_basola-enactus-sonnencent-activity-7537147091270144000-23Es)

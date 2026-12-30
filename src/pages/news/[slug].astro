@@ -4,6 +4,7 @@ import { ui } from "../../labels";
 import Base from "../../layouts/BaseLayout.astro";
 import de from "../../i18n/de.json";
 import en from "../../i18n/en.json";
+import fr from "../../i18n/fr.json";
 import es from "../../i18n/es.json";
 export async function getStaticPaths() {
   return (await getCollection("news", ({ data }) => !data.draft)).map(
@@ -13,7 +14,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, lang, date, summary } = entry.data;
-const t = { de, en, es }[lang];
+const t = { de, en, es, fr }[lang];
 const list = (
   await getCollection("news", ({ data }) => data.lang === lang && !data.draft)
 ).sort((a, b) => b.data.date.localeCompare(a.data.date));
@@ -35,7 +36,7 @@ const home = lang === "de" ? "/" : "/" + lang + "/";
       <aside>
         {lang === "de"
           ? "Archivbeitrag · Die beschriebenen Anwendungen waren zum Zeitpunkt des Beitrags Entwicklungsziele."
-          : lang === "es"
+          : lang === "fr" ? "Archives · Les applications décrites étaient des objectifs à la date de publication." : lang === "es"
             ? "Archivo · Las aplicaciones descritas eran objetivos del proyecto en esa fecha."
             : "Archive · The applications described were development goals at the time of writing."}
         <a href={(lang === "de" ? "" : "/" + lang) + "/#fortschritt"}>

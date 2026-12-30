@@ -6,10 +6,10 @@ const items = (
   await getCollection("news", ({ data }) => !data.draft && data.lang === lang)
 ).sort((a, b) => b.data.date.localeCompare(a.data.date));
 ---
-
+ <div>
 {
   items.map(({ id, data }) => (
-    <a data-astro-prefetch="hover" class="story" href={"/news/" + id + "/"}>
+    <a data-astro-prefetch="hover" class="story" href={(lang==='de'?'/':'/'+lang+'/')+'news/#'+id.replace(/-(en|fr|es)$/,'')}>
       <>
         <time>
           {new Date(data.date).toLocaleDateString(lang, {
@@ -29,9 +29,9 @@ const items = (
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.8"
+            stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"
           >
-            <path transform="rotate(-45 12 12)" d="M2 12H21M13 4l8 8-8 8" />
+            <path transform="rotate(-135 12 12)" d="M2 12H21M13 4l8 8-8 8" />
           </svg>
         </b>
       </>
@@ -42,12 +42,13 @@ const items = (
   {
     lang === "de"
       ? "BASOLA auf LinkedIn"
-      : lang === "es"
+      : lang === "fr" ? "BASOLA sur LinkedIn" : lang === "es"
         ? "BASOLA en LinkedIn"
         : "BASOLA on LinkedIn"
   }
   <LinkArrow />
 </a>
+</div>
 <style>
   .follow {
     display: inline-block;

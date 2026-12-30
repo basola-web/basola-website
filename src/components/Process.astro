@@ -1,13 +1,27 @@
 ---
+
+
+import { lab } from "../lab";
 import Plant from "./Plant.astro";
 import "../styles/process.css";
 import { ui } from "../labels";
 const { t, lang } = Astro.props;
+const info=lab[lang as keyof typeof lab];
+const shred=({
+ de:['Vom Kunststoffstück zur Flocke','Der Schredder schneidet das sortierte Plastik in kleine Flocken. So lassen sich die Stücke über das Förderband in den Reaktor transportieren. Für die Versuche wollen wir festhalten, aus welchen Kunststoffen jede Mischung besteht.'],
+ en:['From plastic to flakes','The shredder cuts sorted plastic into small flakes. A conveyor belt can then carry them towards the reactor. For each trial, we plan to record which plastics go into the mix.'],
+ es:['Del plástico a las escamas','La trituradora corta el plástico clasificado en pequeñas escamas. Así, la cinta transportadora puede llevarlas hacia el reactor. Para cada ensayo queremos registrar qué plásticos contiene la mezcla.'],
+ fr:['Du plastique aux paillettes','Le broyeur découpe le plastique trié en petites paillettes. Le convoyeur peut alors les acheminer vers le réacteur. Pour chaque essai, nous souhaitons documenter la composition du mélange.']
+})[lang as keyof typeof lab];
+const detail=[info.specs[0],shred,info.sections[2],info.sections[1],info.rows[1]];
+const closeLabel=({de:'Schließen',en:'Close',fr:'Fermer',es:'Cerrar'})[lang as keyof typeof lab];
+const rotate = lang==='de'?'Modell drehen':lang==='fr'?'Tourner le modèle':lang==='es'?'Girar el modelo':'Rotate model';
 ---
 
 <section id="idee" aria-labelledby="processTitle">
   <div class="journey">
     <div class="stage">
+
       <div class="wrap storyHead">
         <p class="label">02 &nbsp; / &nbsp; {t.solution[0]}</p><a
           href="#fortschritt">{t.nav[2]} ↓</a
@@ -21,7 +35,7 @@ const { t, lang } = Astro.props;
               t.how.map((line, i) => (
                 <div class="chapter">
                   <>
-                    <h3>{t.steps[i]}</h3>
+                    <h3>{t.steps[i]}<button type="button" class="inspect" aria-label={t.buttons[2]+' · '+t.steps[i]} aria-haspopup="dialog" aria-controls={'inspect-'+i}>+</button></h3>
                     <p>{line}</p>
                   </>
                 </div>
@@ -30,7 +44,17 @@ const { t, lang } = Astro.props;
           </div>
         </div>
         <figure>
-          <Plant t={t} /><figcaption>
+          <div class="model" data-view="1">
+            <Plant t={t} />
+            <div class="spatial" role="img" aria-label={t.diagram}></div>
+            <div class="turntable"><input type="range" min="-62" max="62" value="0" aria-label={rotate}/><small>↔ {rotate}</small></div>
+            <div class="points" role="group" aria-label={t.diagram}>{t.steps.map((name:string,i:number)=><button aria-label={'0'+(i+1)+' '+name} data-index={i} style={'left:'+ [11.3,28,40,59,80][i]+'%;top:'+ [31.8,28.2,38,40,58][i]+'%'}>0{i+1}</button>)}</div>
+          </div>
+          <div class="lens" role="group" aria-label={t.diagram}>
+            <button type="button" aria-pressed="true" data-mode="1">2D</button>
+            <button type="button" aria-pressed="false" data-mode="3" disabled>3D</button>
+          </div>
+          <figcaption>
             <span>{t.diagram}</span><b>{t.gasLabel}</b>
           </figcaption>
         </figure>
@@ -45,7 +69,7 @@ const { t, lang } = Astro.props;
         <div class="controls" role="group" aria-label={t.solution[0]}>
           {
             t.steps.map((name, i) => (
-              <button type="button" aria-label={name} aria-pressed={i === 0}>
+              <button type="button" aria-label={'0'+(i+1)+' '+name} aria-pressed={i === 0}>
                 <span>0{i + 1}</span> <b>{name}</b>
               </button>
             ))
@@ -54,6 +78,13 @@ const { t, lang } = Astro.props;
       </div>
     </div>
   </div>
+  {detail.map((row,i)=><dialog class="stationDetail" data-lenis-prevent id={'inspect-'+i} aria-labelledby={'subject-'+i}>
+    <button type="button" class="dismiss" autofocus aria-label={closeLabel}>×</button>
+    <p class="label">0{i+1} / {t.steps[i]}</p>
+    <h3 id={'subject-'+i}>{row[0]}</h3>
+    <p>{row[1]}</p>{row[2]&&<p>{row[2]}</p>}
+    <a href={(lang==='de'?'/':'/'+lang+'/')+'lab/'+(i===4?'#tests':'')}>{t.buttons[2]} →</a>
+  </dialog>)}
   <div id="fach">
     <a class="labEntry" href={(lang === "de" ? "/" : "/" + lang + "/") + "lab/"}
       >{t.buttons[2]} <span aria-hidden="true">→</span></a>

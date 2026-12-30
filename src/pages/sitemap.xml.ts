@@ -1,11 +1,9 @@
-import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
 export const GET: APIRoute = async ({ site }) => {
-  const stories = await getCollection("news", ({ data }) => !data.draft);
   const paths = [
     "/",
     "/en/",
-    "/es/",
+    "/es/", "/fr/", "/fr/lab/", "/fr/news/", "/fr/mentions-legales/", "/fr/confidentialite/",
     "/lab/",
     "/en/lab/",
     "/es/lab/",
@@ -18,7 +16,6 @@ export const GET: APIRoute = async ({ site }) => {
     "/en/privacy-policy/",
     "/es/aviso-legal/",
     "/es/politica-de-privacidad/",
-    ...stories.map((e) => "/news/" + e.id + "/"),
   ];
   return new Response(
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +

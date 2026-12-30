@@ -7,6 +7,8 @@ const root = fileURLToPath(new URL("./dist/", import.meta.url));
 const types = {
   html: "text/html; charset=utf-8",
   pdf: "application/pdf",
+  glb: "model/gltf-binary",
+  bin: "application/octet-stream",
   css: "text/css",
   js: "text/javascript",
   woff2: "font/woff2",
@@ -21,9 +23,11 @@ const types = {
   xml: "application/xml",
   txt: "text/plain",
 };
+const redirects=new Map(fs.readFileSync(path.join(root,'_redirects'),'utf8').trim().split(/\r?\n/).map(line=>line.split(' ')));
 const app = http.createServer((req, res) => {
   try {
     let url = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+    if(redirects.has(url)){res.writeHead(301,{Location:redirects.get(url)});res.end();return}
     let file = path.resolve(root, "." + url);
     if (
       !(file + path.sep).startsWith(root) ||

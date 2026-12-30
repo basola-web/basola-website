@@ -1,0 +1,49 @@
+.dropScene{position:relative;overflow:clip;isolation:isolate;color:#fff9eb;background:radial-gradient(ellipse at 24% 54%,#185755,transparent 58%),#072d30}
+.dropGrid{min-height:88svh;padding-block:clamp(68px,10vw,155px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}
+.dropArt{width:100%;height:auto;overflow:visible}
+.dropCopy{max-width:38rem}
+.dropCopy h2{font-size:clamp(40px,5.1vw,93px);line-height:1.04;text-wrap:balance;letter-spacing:-.05em}
+.dropCopy h2 em{display:block}
+.dropCopy .label,.dropCopy em,.dropCopy a{color:#ffcf77}
+.dropCopy p:not(.label){max-width:45ch;margin:1.3em 0;line-height:1.55}
+.dropCopy a{font-size:16px;font-weight:650;display:inline-flex;align-items:center;gap:.8em;min-height:44px;border-bottom:1px solid}
+.dropScene .fall,.dropScene .echo{opacity:0}
+.dropArt .fall,.dropArt .crest{transform-box:view-box;transform-origin:0 0}
+.dropArt .reflection{opacity:.5}
+@media(max-width:760px){
+ .dropGrid{grid-template-columns:1fr;gap:6px;min-height:0;padding:24px 0 76px}
+ .dropArt{width:min(90%,40svh);margin:auto}
+ .dropCopy h2{font-size:clamp(36px,9vw,54px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .directed .coastScene.cinematic .shore:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 15% 15%,#f9d49fbc,transparent 61%),linear-gradient(169deg,transparent 32%,#8bc0b9a1 55%,transparent 80%);opacity:var(--mist,0);transform:translateX(var(--draft,0%))}
+ .directed .awardCopy{position:relative}
+ .directed .awardCopy:before,.directed #partner:before,.directed .fieldnote:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;transform:scaleX(var(--stroke,0));transform-origin:left;background:linear-gradient(90deg,#bb6929,#e7b550,#7cc5ac)}
+ .directed .fieldnote,.directed #partner{position:relative}
+ .directed #fortschritt ol li:before{scale:1 var(--line-draw,1);transform-origin:top}
+ .directed .currentTitle{color:color-mix(in srgb,var(--ink-base,var(--rust)),var(--spark,#df9856) var(--glint,0%))}
+ .directed #contact .currentTitle,.directed .award .currentTitle,.directed .dropScene .currentTitle{--spark:#fff5cb;--ink-base:#ffcf77}
+ .directed .plan>div:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--intensity,0);background:linear-gradient(90deg,transparent calc(var(--scan) - 13%),#fce5a380 calc(var(--scan) - 1px),#ffe8a6 var(--scan),transparent calc(var(--scan) + 2px))}
+ .directed #team .portrait{overflow:clip}
+}
+@media(forced-colors:active){.directed .currentTitle{-webkit-text-fill-color:currentColor}}
+.inspect{display:none}
+.ready .inspect{display:inline-grid;place-items:center;vertical-align:middle;position:relative;margin-inline-start:10px;width:28px;height:28px;border:1px solid currentColor;border-radius:50%;font:500 20px/1 Arial;color:var(--rust);padding:0}
+.inspect:before{content:"";position:absolute;inset:-8px;border-radius:50%}
+.inspect:hover,.inspect:focus-visible{color:var(--paper);background:var(--rust)}
+.stationDetail{margin:auto;box-sizing:border-box;max-width:min(91vw,560px);max-height:85svh;padding:clamp(24px,4vw,48px);background:#fffaf0;color:var(--ink);border:0;border-radius:14px;box-shadow:0 10px 60px #08292933;overscroll-behavior:contain}
+.stationDetail::backdrop{background:#072927ac}
+.stationDetail .dismiss{position:absolute;top:10px;right:10px;display:grid;place-items:center;background:transparent;color:var(--ink);width:44px;height:44px;padding:0;font:400 28px/1 Arial;border-radius:50%}
+.stationDetail .label{margin:0 38px 20px 0;color:var(--rust)}
+.stationDetail h3{font-size:clamp(24px,3vw,34px);line-height:1.13}
+.stationDetail p:not(.label){font-size:17px;margin:18px 0 0}
+.stationDetail a{display:inline-flex;align-items:center;font-size:16px;margin-top:18px;color:var(--rust);min-height:44px;font-weight:700}
+html:has(.stationDetail[open]){overflow:hidden}
+#tests{scroll-margin-top:90px}
+@media(prefers-reduced-motion:no-preference){
+ .stationDetail[open]{animation:sampleOpen .28s ease-out}
+ @keyframes sampleOpen{from{opacity:0;transform:translateY(12px)}}
+}
+
+/* Keep transformed coast images inside the mobile layout viewport. */
+.voice .shore{contain:paint}

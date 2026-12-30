@@ -11,20 +11,7 @@ function portrait(src: string) {
   if (src.includes("basola_favicon")) return "/assets/basola_favicon.webp";
   return portraits[key].default;
 }
-// These legacy portraits have a rounded brown frame baked into the image.
-const framed = new Set(
-  [
-    "Friedrich_Heinen",
-    "Lea_Bachmann",
-    "Lilia",
-    "Marike_Kardorff",
-    "Paul",
-    "Poloju",
-    "Simon_Langner",
-  ].map((id) => "/assets/Team/" + id + ".png"),
-);
 const { t, lang = "de" } = Astro.props;
-
 const teamMembers: Record<
   string,
   { name: string; role: string; image: string }[]
@@ -232,11 +219,14 @@ const teamMembers: Record<
   ],
 };
 
+const rolesFR=['Fondateur','Direction du projet','Développement commercial','Systèmes et intégration','Gestion du produit','Développement et simulation','Équipe technique','Direction technique','Équipe technique','Équipe technique','Développement web et communication','Externe','Équipe technique','Équipe technique'];
+teamMembers.fr=teamMembers.en.map((m,i)=>({...m,role:rolesFR[i]}));
 const team = teamMembers[lang] ?? teamMembers.de;
 
 const advisorRole =
-  lang === "en" ? "Advisor" : lang === "es" ? "Asesor" : "Berater";
+  lang==="fr"?"Conseiller":lang === "en" ? "Advisor" : lang === "es" ? "Asesor" : "Berater";
 const advisorDescriptions: Record<string, string[]> = {
+  fr: ["Ancien directeur des opérations, Freudenberg Filtration Technologies","Conseiller auprès d’Enactus Germany e.V. depuis 9 ans"],
   en: [
     "Former COO, Freudenberg Filtration Technologies",
     "9 yrs Business Advisor, Enactus Germany e.V.",
@@ -259,22 +249,29 @@ const advisor = {
 ---
 
 <section id="team" class="wrap block">
-  <p class="label">{t.label}</p><h2>{t.title}</h2>
+  <div class="teamLead">
+    <div><p class="label">{t.label}</p><h2>{t.title}</h2>
+      <p class="teamIntro">{t.intro}</p>
+    </div>
+    <div class="teamPhoto"><img src="/assets/basola-team.webp" width="1300" height="829" alt={t.photo} loading="lazy" decoding="async" /></div>
+  </div>
   <div class="people" id="members">
     {
       [...team, advisor].map(({ name, role, image }) => (
         <figure>
           <>
-            <div class:list={["portrait", { framed: framed.has(image) }]}>
+            <div class="portrait">
+              <div class:list={["photo181", {high181:image.includes("joerg_sievert"), framed181: /\/(Friedrich_Heinen|Lea_Bachmann|Lilia|Marike_Kardorff|Paul|Poloju|Simon_Langner)\.png$/i.test(image)}]}>
               <Image
                 src={portrait(image)}
                 width={280}
-                height={280}
+                height={image.includes("basola_favicon") ? 280 : undefined}
                 widths={[160, 280, 380]}
                 sizes="(max-width:540px) 42vw, (max-width:900px) 25vw, 17vw"
                 alt=""
                 loading="lazy"
               />
+              </div>
             </div>
             <figcaption>
               {name}
@@ -294,16 +291,3 @@ const advisor = {
   >
 </section>
 
-<style>
-  .portrait.framed {
-    overflow: hidden;
-    border-radius: 3px;
-    transition: border-radius 0.45s;
-  }
-  .portrait.framed :global(img) {
-    transform: scale(1.1);
-  }
-  figure:hover .portrait.framed {
-    border-radius: 50%;
-  }
-</style>

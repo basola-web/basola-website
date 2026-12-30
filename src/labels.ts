@@ -1,4 +1,7 @@
 export const ui = {
+  fr: {
+    home:"Accueil",partners:"Partenaires",more:"Voir toute l’équipe",less:"Réduire",hint:"Faites défiler ou choisissez une étape",tap:"Choisir une étape",next:"Article suivant",tab:"ouvre un nouvel onglet",close:"Fermer le menu",fund:"Financement Sonnencent",details:"Étapes clés",skip:"Aller au contenu",done:"Formulaire transmis",note:"Merci d’avoir écrit à BASOLA.",send:"Envoi en cours…",optional:"facultatif"
+  },
   de: {
     home: "Startseite",
     partners: "Partner",

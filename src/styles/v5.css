@@ -1,0 +1,94 @@
+.actions{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap}
+.actions .support,.explore{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:7px}
+.actions .support:hover,.explore:hover{color:var(--gold)}
+.heroInner .identity{margin-top:22px;font-size:14px;font-weight:650;color:#ffdf98}
+.hero .footline a{min-height:44px}
+.questions.wrap,.fieldnote{padding-block:clamp(54px,7vw,112px);align-items:start}
+.questions h2,.fieldnote h2{font-size:clamp(36px,4.2vw,72px);line-height:1.04;max-width:15ch;text-wrap:balance;letter-spacing:-.05em}
+.questions details{margin:0;border-top:1px solid var(--line)}
+.questions details:last-child{border-bottom:1px solid var(--line)}
+.questions summary{display:flex;justify-content:space-between;padding:20px 0}
+.questions summary:after{color:var(--rust)}
+.questions details p{margin:0 0 24px}
+.questions summary:hover,.questions details[open] summary{color:var(--rust)}
+.fieldnote{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding-top:0;border-bottom:1px solid var(--line);margin-bottom:52px}
+.fieldnote .journalLink{display:inline-flex;align-items:center;margin-top:16px;min-height:44px;font-weight:700;border-bottom:1px solid}
+#prompt{color:var(--gold);font-size:16px;margin:12px 0}
+#prompt:empty{display:none}
+#fortschritt .milestones img{object-fit:cover;border-radius:4px}
+#fortschritt .milestones a{display:flex;gap:12px;align-items:center}
+#fortschritt .milestones a span{flex:1}
+#fortschritt .milestones time{flex:none}
+#fortschritt li:not(:last-child):before{background:var(--gold)}
+#fortschritt .explore{margin-top:12px}
+#idee .model{position:relative;width:100%;isolation:isolate}
+.model .points{display:none}
+.ready .model .locator{display:none}
+.ready .model[data-view="1"] .points{display:block;position:absolute;inset:0;max-width:94svh;margin:auto}
+.points button{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;background:var(--ink);color:white;min-width:32px;min-height:32px;border-radius:50%;font-size:12px;font-weight:800;box-shadow:0 0 0 2px var(--paper)}
+.points button:after{position:absolute;content:"";inset:-6px}
+.points button:hover,.points button[aria-pressed=true]{background:var(--gold);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+#idee .stage{gap:3.6svh;padding-block:4svh}
+@media(prefers-reduced-motion:no-preference){
+ .points button{transition:background .25s,box-shadow .25s}
+ .seen .label:first-child:before,.fieldnote .label:before{content:"";width:36px;height:2px;background:var(--gold);display:inline-block;margin:0 12px 4px 0}
+}
+@media(max-width:900px){
+ .ready .model[data-view="1"] .points{max-width:63.75svh}
+}
+@media(max-width:760px){
+ .fieldnote{grid-template-columns:1fr;gap:20px}
+ .hero .heroInner{padding-block:112px 110px}
+ .hero .heroInner p{margin:18px 0 22px}
+ .heroInner .identity{margin-top:11px;font-size:13px}
+ #idee .controls button b{display:block;font-size:clamp(10px,2.65vw,14px);overflow-wrap:anywhere;letter-spacing:-.035em;font-weight:700}
+ #idee .controls{gap:4px}
+ #idee .controls button{padding-block:9px}
+ .points button{min-width:26px;min-height:26px;font-size:11px}
+ #idee .hint{font-size:12px}
+ .questions h2{margin-bottom:10px}
+ #fortschritt .milestones a{flex-wrap:wrap}
+ #fortschritt .milestones a span{min-width:132px}
+}
+@media(max-width:440px){
+ .actions{gap:3px 16px}
+ .actions .support{font-size:14px}
+ .hero .actions .pill{padding:12px 15px;gap:8px;font-size:15px}
+}
+.guide{font-size:15px;border-left:2px solid var(--gold);padding-left:18px}
+.guide strong{color:var(--gold);display:block;margin-bottom:4px}
+.guide #prompt{margin:6px 0 0;font-weight:650}
+.guide a:not([hidden]){display:inline-block;margin-top:8px}
+.thread{display:block;width:min(100%,720px);margin:-32px auto 0;color:#e3a12e}
+@media (prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .thread path{stroke-dasharray:1;animation:drawThread linear both;animation-timeline:view();animation-range:entry 0% cover 43%}
+  @keyframes drawThread{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ }
+}
+#fortschritt .milestones img{object-fit:contain;box-sizing:border-box;width:64px;height:46px;background:#fff;padding:3px}
+#fortschritt .milestones img[src$=".jpg"]{object-fit:cover;padding:0}
+#fortschritt .milestones a{padding:16px 0}
+#fortschritt .milestones time{font-variant-numeric:tabular-nums}
+@media(max-width:480px){
+ #fortschritt .milestones a{display:grid;grid-template-columns:63px 1fr}
+ #fortschritt .milestones img{grid-row:2;grid-column:1}
+ #fortschritt .milestones a span{grid-row:2;grid-column:2}
+}
+@media(max-width:360px){
+ .hero .heroInner{padding:100px 0}
+ .hero .heroInner p{font-size:16px}
+ .hero .footline{bottom:20px}
+}
+@media(max-height:500px){
+ #idee .model .plant{max-height:none}
+ #idee .model{max-width:520px;margin-inline:auto}
+ #idee .ready .model .points{max-width:none}
+}
+@media(min-width:761px) and (max-width:1090px){
+ .questions h2,.fieldnote h2{overflow-wrap:anywhere}
+}
+@media(max-width:360px) {
+ .questions summary{font-size:16px}
+ .stops button{letter-spacing:-.02em}
+}

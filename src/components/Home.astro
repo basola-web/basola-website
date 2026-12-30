@@ -1,10 +1,22 @@
 ---
+import "../styles/compact182.css";
+import BoatFallback from "./BoatFallback.astro";
+import Horizons from "./Horizons.astro";
+import Drop from "./Drop.astro";
+import "../styles/current.css";
+import "../styles/v5.css";
+import "../styles/cinema.css";
+import "../styles/voyage.css";
+import "../styles/film.css";
+import "../styles/reel14.css";
+import "../styles/tide142.css";
+import "../styles/act16.css";
 import LinkArrow from "./LinkArrow.astro";
 import Process from "./Process.astro";
 import { Picture } from "astro:assets";
 import Coast from "./Coast.astro";
 import { ui } from "../labels";
-import { getCollection } from "astro:content";
+import "../styles/sea17.css";
 import container from "../assets/Containersolution_basola.png";
 import Base from "../layouts/BaseLayout.astro";
 import Team from "./Team.astro";
@@ -13,30 +25,41 @@ import Partners from "./Partners.astro";
 import Voice from "./Voice.astro";
 const { lang, t } = Astro.props;
 const u = ui[lang as keyof typeof ui];
-const milestones = (
-  await getCollection(
-    "news",
-    ({ data }) => data.lang === lang && !data.draft && data.milestone,
-  )
-).sort((a, b) => a.data.date.localeCompare(b.data.date));
+const v=t.v5;
+const lab=(lang==="de"?"/":"/"+lang+"/")+"lab/";
+const national=({de:'1. Platz in Deutschland · München',en:'1st place in Germany · Munich',fr:'1ʳᵉ place en Allemagne · Munich',es:'Primer puesto en Alemania · Múnich'})[lang as 'de'|'en'|'es'|'fr'];
+const titles = {
+ de:['Projekttagebuch','Von Karlsruhe bis an die Pazifikküste.'],
+ en:['Project journal','From Karlsruhe to the Pacific coast.'],
+ es:['Diario del proyecto','De Karlsruhe a la costa del Pacífico.'],
+ fr:['Journal du projet','De Karlsruhe à la côte Pacifique.']
+}[lang as 'de'|'en'|'es'|'fr'];
+const steps=[[v.faq[0][1]],[v.faq[1][1],v.diary[2]],[v.faq[3][1],v.faq[2][1]]];
+const sound={de:['Meeresrauschen','Ton aus'],en:['Ocean sounds','Mute'],es:['Sonido del mar','Silenciar'],fr:['Bruit des vagues','Couper le son']}[lang as 'de'|'en'|'es'|'fr'];
 const c = t.contact;
 const categories = Object.keys(c.categories);
 const privacy =
   lang === "en"
     ? "/en/privacy-policy/"
-    : lang === "es"
+    : lang === "fr" ? "/fr/confidentialite/" : lang === "es"
       ? "/es/politica-de-privacidad/"
       : "/de/datenschutz/";
 ---
 
 <Base lang={lang} t={t} home title={"BASOLA — " + t.hero.join(" ")}>
-  <section class="hero" id="start">
+  <div class="openingSequence" id="start">
+  <section class="hero">
     <video muted playsinline loop preload="none" poster="/assets/ocean.webp"
       ><source src="/assets/ocean.webm" type="video/webm" /><source
         src="/assets/boat.mp4"
         type="video/mp4"
       /></video
     >
+    <div class="dive14" aria-hidden="true"><div></div></div>
+    <svg class="tide" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+     {Array.from({length:10},(_,i)=><path fill="none" stroke="#ffda88" stroke-width="1.25" opacity={0.14+i*.055} d={`M-5 ${15+i*19} C500 ${290-i*12} 920 ${-141+i*35} 1445 ${55+i*15}`}/>)}
+     <path fill="#fbf8ef" d="M-5 210 C500 150 920 215 1445 205 V265 H-5Z"/>
+    </svg>
     <div class="wrap heroInner">
       <div class="label">
         <svg
@@ -50,8 +73,8 @@ const privacy =
           ></path><circle cx="10" cy="9" r="3"></circle></svg
         >{t.start[3]}
       </div>
-      <h1>{t.hero[0]}{' '}<em>{t.hero[1]}</em></h1>
-      <p>{t.intro}</p><a class="pill" href="#idee"
+      <h1><span class="lineA">{t.hero[0]}</span>{' '}<em>{t.hero[1]}</em></h1>
+      <p>{t.intro}</p><div class="actions"><a class="pill" href="#idee"
         >{t.start[0]}
         <span
           ><svg
@@ -67,6 +90,9 @@ const privacy =
           ></span
         ></a
       >
+      <a class="support" href="#mitmachen">{v.support} <LinkArrow /></a></div>
+      <div class="identity">{v.identity}</div>
+      <a class="resultLink" href="#news"><img alt="" src="/assets/mark.webp" width="32" height="32"/>{v.result[0]} <span aria-hidden="true">↘</span></a>
     </div>
     <div class="wrap footline">
       <a href="#warum"
@@ -84,7 +110,9 @@ const privacy =
           ></span
         >
         {t.why[0]}</a
-      ><button
+      ><button id="surf17" hidden aria-pressed="false" aria-label={sound[0]} title={sound[0]}>
+       <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/><path d="M3 3l18 18"/></svg>
+      </button><button
         id="film"
         aria-label={t.start[2]}
         data-play={t.start[2]}
@@ -112,13 +140,15 @@ const privacy =
         ))
       }
     </div>
-    <Coast lang={lang} />
+    <Coast t={t} />
   </section>
-  <Voice lang={lang} />
+  </div>
+  <Voice lang={lang} caption={v.caption} scene={v.scene} />
   <Process t={t} lang={lang} />
+  <Drop lang={lang} />
   <section id="fortschritt">
     <div class="wrap block">
-      <p class="label">03 &nbsp; / &nbsp; {t.progress[0]}</p>
+      <p class="label">03 &nbsp; / &nbsp; {t.progress[0]} · {v.status}</p>
       <div class="split">
         <div>
           <h2>{t.progress[1]} <em>{t.progress[2]}</em></h2>
@@ -130,20 +160,18 @@ const privacy =
                     <small>{t.phases[i]}</small>
                     <h3>{t.phases[i + 1]}</h3>
                     <p>{t.phases[i + 2]}</p>
-                    {i === 0 && (
-                      <details class="milestones">
-                        <summary>
-                          {u.details} ({milestones.length})
-                        </summary>
-                        {milestones.map(({ id, data }) => (
-                          <a href={"/news/" + id + "/"}>
-                            <time>{data.date.slice(0, 7)}</time>
-                            <span>
-                              {data.title.replace(/^[🥇🥈]\s*/u, "")}<LinkArrow />
-                            </span>
-                          </a>
-                        ))}
-                      </details>
+
+                    {i === 6 && (
+                      <div id="fragen" class="questions">
+                        <h4>{v.topic}</h4>
+                        {steps.map((texts,k)=>
+                          <details name="nextsteps">
+                            <summary><span>{v.steps[k]}</span></summary>
+                            {texts.map(text=><p>{text}</p>)}
+                            {k===1 && <a class="labLink" href={lab+"#tests"}>{v.diary[3]} →</a>}
+                          </details>
+                        )}
+                      </div>
                     )}
                     {i === 3 && (
                       <a
@@ -160,6 +188,7 @@ const privacy =
           </ol>
         </div>
         <figure class="plan" data-in>
+          <span class="planCoast"><img src="/assets/harbour.webp" loading="lazy" alt=""/></span>
           <div>
             <Picture
               alt={t.buttons[3]}
@@ -170,24 +199,53 @@ const privacy =
               sizes="(max-width:760px) 87vw, 41vw"
               loading="lazy"
             />
+            <img class="draft16" alt="" src="/assets/drawing16.webp" loading="lazy"/>
           </div><figcaption>{t.buttons[3]} &nbsp; / &nbsp; BASOLA</figcaption>
+          <a class="explore" href="#idee">{v.explore} ↑</a>
         </figure>
       </div>
     </div>
   </section>
-  <Partners lang={lang} />
+  <section id="news" class="journal17">
+    <div class="award">
+      <figure><img src="/assets/Updates/iTwin4Good_win.jpg" alt={v.result[4]} loading="lazy" decoding="async" /><figcaption>{national}</figcaption></figure>
+      <div class="awardCopy">
+        <p class="label">iTwin4Good &nbsp; / &nbsp; 2025</p>
+        <h2>{v.result[1]} <em>{v.result[2]}</em></h2>
+        <a href={(lang==='de'?'/':'/'+lang+'/')+'news/#2025-08-19-itwin4good-challenge'}>{v.result[3]} <LinkArrow /></a>
+      </div>
+    </div>
+    <div class="wrap entries17"><h2>{titles[0]}</h2><News lang={lang}/></div>
+  </section>
+  <div class="partners17 wrap"><div class="crossing16"><p>{titles[1]}</p>
+    <svg aria-hidden="true" viewBox="0 0 900 106" fill="none" stroke="currentColor">
+     <path pathLength="1" d="M10 80C200 78 235 -38 452 35S722 97 890 39"/>
+     <circle cx="10" cy="80" r="6"/><circle cx="890" cy="39" r="6"/>
+    </svg><div><span>Karlsruhe</span><span>Nuquí</span></div></div>
+  <Partners roles={v.roles} lang={lang} /></div>
+  <Horizons impact={t.impact} />
   <section class="wrap block" id="mitmachen">
     <div class="split">
       <div data-in>
         <p class="label">04 &nbsp; / &nbsp; {t.nav[4]}</p><h2>
           {t.join[0]}{' '}
           <em>{t.join[1]}</em>
-        </h2><p class="label">{t.impact[0]}</p><p class="aim">{t.impact[1]}</p>
+        </h2>
+        <div class="opportunity" aria-hidden="true">
+         <img src="/assets/bank-25.webp" alt="" loading="lazy" decoding="async" data-active="yes"/>
+         <img src="/assets/basola-team.webp" alt="" loading="lazy" decoding="async"/>
+         <Picture src={container} widths={[480,800]} sizes="(max-width:900px) 90vw, 40vw" formats={["webp"]} alt="" loading="lazy"/>
+         <svg viewBox="0 0 400 180" fill="none" stroke="#ffce71">
+          <g stroke-width="1.5">{[0,1,2,3].map(i=><ellipse cx="200" cy="133" rx={55+i*26} ry={9+i*5} opacity={1-i*.2}/>)}</g>
+          <path fill="#d77b23" stroke-width="2" d="M200 25 Q193 41 182 65 A20 20 0 1 0 218 65 Q206 41 200 25Z"/>
+          <path d="M191 62q-7 12 0 18" stroke="#fffbe0" stroke-width="4" stroke-linecap="round"/>
+         </svg>
+        </div>
       </div>
       <div>
         {
           categories.map((key, i) => (
-            <a class="option" data-key={key} href="#contact">
+            <a class="option" data-info={v.subs[i]} data-prompt={v.prompts[i]} data-key={key} href="#contact">
               <>
                 <span>
                   <strong>{t.options[i * 2]}</strong>
@@ -217,11 +275,10 @@ const privacy =
     </div>
   </section>
   <Team t={t.team} lang={lang} />
-  <section id="news" class="wrap block news">
-    <p class="label">{t.news.eyebrow}</p><News lang={lang} />
-  </section>
-
   <section id="contact">
+    <svg class="returnTide" aria-hidden="true" viewBox="0 0 1440 210" preserveAspectRatio="none">
+      {Array.from({length:12},(_,i)=><path pathLength="1" d={`M-8 ${32+i*14} C470 ${325-i*24} 910 ${-174+i*29} 1450 ${126-i*6}`}/>)}
+    </svg>
     <div class="wrap block split">
       <div>
         <p class="label">{c.eyebrow}</p><h2>{c.heading}</h2><a
@@ -233,8 +290,8 @@ const privacy =
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.8"
-            ><path transform="rotate(-45 12 12)" d="M2 12H21M13 4l8 8-8 8"
+            stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"
+            ><path transform="rotate(-135 12 12)" d="M2 12H21M13 4l8 8-8 8"
             ></path></svg
           ></a
         >
@@ -274,7 +331,11 @@ const privacy =
               autocomplete="organization"
             /></label
           >
-          <label
+          <aside class="guide" hidden aria-live="polite">
+            <strong>{v.ask}</strong>
+            <p id="helpText"></p><p id="prompt"></p>
+            <a href={lab} hidden>{v.diary[3]} →</a>
+          </aside><label
             >{c.message}<textarea name="message" rows="3" required
             ></textarea></label
           >
@@ -292,8 +353,8 @@ const privacy =
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.8"
-              ><path transform="rotate(-45 12 12)" d="M2 12H21M13 4l8 8-8 8"
+              stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"
+              ><path transform="rotate(-135 12 12)" d="M2 12H21M13 4l8 8-8 8"
               ></path></svg
             ></a
           >
@@ -315,8 +376,8 @@ const privacy =
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="1.8"
-                ><path transform="rotate(-45 12 12)" d="M2 12H21M13 4l8 8-8 8"
+                stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"
+                ><path transform="rotate(-135 12 12)" d="M2 12H21M13 4l8 8-8 8"
                 ></path></svg
               ></span
             ></button
@@ -325,5 +386,13 @@ const privacy =
       </div>
     </div>
   </section>
-  <script src="../main.ts"></script>
+  <button id="mute17" hidden aria-label={sound[1]} title={sound[1]}><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg></button>
+  <BoatFallback />
+  <script>
+    // Keep scene setup off the critical animation frames.
+    const start=()=>import('../main');
+    if(document.documentElement.dataset.arrival)
+      window.addEventListener('basola-arrived',start,{once:true});
+    else start();
+  </script>
 </Base>

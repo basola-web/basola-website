@@ -1,7 +1,7 @@
 {
   "nav": [
     "Problema",
-    "Solución",
+    "Nuestra idea",
     "Avances",
     "Equipo",
     "Participar"
@@ -10,12 +10,12 @@
     "Plástico en tierra.",
     "Combustible por mar."
   ],
-  "intro": "En la costa pacífica de Colombia queremos transformar residuos plásticos en combustible para lanchas con electricidad de origen solar.",
+  "intro": "En Nuquí, sacar el plástico es costoso. El combustible llega en lancha. Diseñamos una planta para transformar ciertos residuos plásticos en aceite en la comunidad con energía solar.",
   "start": [
     "Nuestra idea",
     "Pausar",
     "Reproducir",
-    "Pacífico colombiano",
+    "Nuquí · Pacífico colombiano",
     "Menú"
   ],
   "why": [
@@ -24,12 +24,12 @@
     "¿qué pasa con el plástico?"
   ],
   "issues": [
-    "Las lanchas traen alimentos y combustible a la costa. Llevar residuos plásticos de vuelta suele costar más de lo que vale el material.",
-    "Los residuos se acumulan en la orilla o se queman. A la vez, el largo trayecto por mar encarece el combustible para la pesca."
+    "Las lanchas llevan alimentos y combustible a Nuquí. Transportar los residuos plásticos de regreso suele resultar demasiado caro.",
+    "Los residuos que no se pueden vender ni reutilizar suelen quedarse en la orilla o se queman."
   ],
-  "loc": "Ladrilleros, Colombia · Aquí nació la idea.",
+  "loc": "Nuquí es el lugar previsto para la planta piloto. Con nuestro socio local Plástico Precioso queremos definir cómo operarla y mantenerla.",
   "solution": [
-    "La solución",
+    "Nuestra idea",
     "De residuos plásticos",
     "a aceite."
   ],
@@ -43,9 +43,9 @@
   "how": [
     "Elegimos plásticos aptos que son difíciles de reciclar localmente en nuevos productos.",
     "Una trituradora reduce el plástico a trozos pequeños para calentarlos de forma uniforme.",
-    "Primero calentamos el reactor con electricidad. Sin oxígeno, el calor descompone los plásticos en moléculas más pequeñas.",
+    "Calentamos el reactor con electricidad. Sin oxígeno, las largas cadenas moleculares del plástico se rompen en cadenas más cortas. Este proceso se llama pirólisis.",
     "Al enfriar los vapores obtenemos aceite de pirólisis. Prevemos usar parte del gas restante en un quemador para calentar el reactor.",
-    "En el laboratorio queremos estudiar cómo refinar el aceite para obtener combustible para lanchas."
+    "¿Se podrá producir combustible para lanchas? Queremos analizar el aceite en el laboratorio para saber qué tratamiento necesita."
   ],
   "buttons": [
     "Anterior",
@@ -62,14 +62,14 @@
   ],
   "phases": [
     "Logrado",
-    "Modelo digital",
-    "Nuestro diseño obtuvo el segundo puesto mundial en el concurso iTwin4Good de 2025.",
+    "20.000 € para el desarrollo",
+    "En diciembre de 2026, Elektrizitätswerke Schönau nos concedió una ayuda para desarrollar nuestra planta solar.",
     "Ahora",
     "Preparación de ensayos",
-    "Estamos preparando los primeros análisis del aceite y la construcción del prototipo. Nos interesan las ideas de laboratorios y talleres de cualquier especialidad.",
+    "Preparamos los primeros análisis del aceite y el diseño de un prototipo con calefacción eléctrica. Buscamos laboratorios y talleres para los ensayos.",
     "Objetivo",
     "Planta piloto en Nuquí",
-    "Queremos acordar con la comunidad cómo operar y mantener una planta solar de pirólisis en la zona."
+    "Junto con Plástico Precioso y la comunidad queremos probar en Nuquí una planta que procese pequeñas cantidades de residuos plásticos."
   ],
   "impact": [
     "Nuestras metas",
@@ -81,17 +81,19 @@
   ],
   "options": [
     "Financiar",
-    "Apoya la compra de materiales o los análisis.",
-    "Únete al equipo",
-    "Ayuda con ingeniería, traducción o diseño.",
-    "Colaborar",
-    "Nos interesan tus contactos locales, tu experiencia técnica o cualquier otra idea que quieras compartir.",
-    "Hacer pruebas",
-    "Participa en ensayos o aporta tu experiencia práctica."
+    "Apoya la compra de materiales, la fabricación o un análisis de aceite.",
+    "Unirme al equipo",
+    "Ayuda en Karlsruhe con el diseño, la traducción o la comunicación del proyecto.",
+    "Aportar experiencia técnica",
+    "Revisa el diseño o ayúdanos a planificar la fabricación de componentes.",
+    "Investigar en el laboratorio",
+    "Analiza muestras de aceite, mide el consumo energético o diseña un ensayo con nosotros."
   ],
   "team": {
     "label": "Enactus Karlsruhe",
-    "title": "Nuestro equipo"
+    "title": "Nuestro equipo",
+    "intro": "En Enactus Karlsruhe reunimos a estudiantes de química e ingeniería química, mecánica, eléctrica e industrial.",
+    "photo": "El equipo de BASOLA en el taller"
   },
   "notice": "Envío mediante FormSubmit. Privacidad",
   "contact": {
@@ -106,8 +108,8 @@
     "categories": {
       "funding": "Financiar",
       "joining": "Unirme al equipo",
-      "collaboration": "Colaborar",
-      "testing": "Probar"
+      "collaboration": "Aportar experiencia técnica",
+      "testing": "Investigar en el laboratorio"
     },
     "message": "Mensaje",
     "submit": "Enviar mensaje"
@@ -121,7 +123,88 @@
     "more": "Más novedades",
     "read": "Leer artículo"
   },
-  "diagram": "Esquema de proceso · Concepto",
+  "diagram": "Planta solar · Concepto",
   "gasLabel": "Calor del gas de proceso",
-  "labNav": "Tecnología"
+  "labNav": "Tecnología",
+  "v5": {
+    "identity": "Enactus Karlsruhe · Prototipo en diseño",
+    "support": "Apoyar a BASOLA",
+    "places": [
+      "Nuquí es el lugar previsto para la planta piloto. Con nuestro socio local Plástico Precioso queremos definir cómo operarla y mantenerla.",
+      "Aquí nuestro equipo de estudiantes desarrolla el modelo de la planta y prepara los primeros ensayos.",
+      "La idea de BASOLA nació en Ladrilleros. Por motivos de seguridad trasladamos la planificación del proyecto piloto a Nuquí."
+    ],
+    "topic": "Próximos pasos",
+    "faq": [
+      [
+        "¿Qué plásticos elegiremos?",
+        "La prioridad es fabricar nuevos productos a nivel local. Con la comunidad queremos identificar restos de polietileno y polipropileno sin una vía de reciclaje local."
+      ],
+      [
+        "¿Qué nos dirá la primera muestra?",
+        "La viscosidad y el contenido de agua nos ayudarán a estudiar el tratamiento que podría necesitar el aceite antes de considerar su uso en motores de lancha."
+      ],
+      [
+        "¿Cómo mediremos el impacto?",
+        "Queremos comparar el consumo energético, las emisiones y los residuos hasta el uso del aceite con las alternativas actuales en Nuquí."
+      ],
+      [
+        "¿Cómo funcionaría la planta en Nuquí?",
+        "Con Plástico Precioso y la comunidad queremos planificar la operación, la capacitación y el transporte de repuestos."
+      ]
+    ],
+    "prompts": [
+      "¿Qué parte del desarrollo te gustaría financiar?",
+      "¿Qué tarea te interesa y cuánto tiempo tienes disponible?",
+      "¿Con qué piezas o métodos de fabricación trabajas?",
+      "¿Qué medición o pregunta de investigación le interesa a tu laboratorio?"
+    ],
+    "status": "Diciembre de 2026",
+    "roles": "BASOLA es un proyecto de Enactus Karlsruhe.",
+    "archive": "Nuestra historia",
+    "explore": "Explorar la planta",
+    "diary": [
+      "Diario de desarrollo",
+      "¿Cuánta electricidad necesita un lote?",
+      "El primer prototipo funcionará sin paneles solares. Queremos medir por separado la electricidad necesaria para calentar el reactor y para transformar un lote de plástico. Así podremos comparar las mediciones con las previsiones del modelo.",
+      "Ver los ensayos"
+    ],
+    "caption": "Voces de la costa · Ladrilleros",
+    "ask": "Cómo puedes ayudar",
+    "subs": [
+      "Tu apoyo nos ayudaría a comprar materiales y analizar las primeras muestras de aceite.",
+      "Desde ingeniería hasta traducción y diseño, cuéntanos en qué te gustaría participar.",
+      "Buscamos experiencia en fabricación y soldadura para el primer prototipo.",
+      "Nos interesan la composición del aceite, el balance de masa y la demanda de calor."
+    ],
+    "scene": [
+      [
+        "En la costa del Pacífico",
+        "La lancha se va.",
+        "El plástico se queda."
+      ],
+      [
+        "Nuquí",
+        "¿Y si el plástico tuviera valor",
+        "aquí mismo en la costa?"
+      ],
+      [
+        "Nuestra idea",
+        "Primero queremos obtener aceite.",
+        "¿Podremos convertirlo en combustible para lanchas?"
+      ]
+    ],
+    "result": [
+      "2.º puesto mundial · iTwin4Good",
+      "Nuestro modelo logró",
+      "el segundo puesto mundial.",
+      "Ver el premio",
+      "Luca, Poloju y Lilia en la entrega de premios en Múnich"
+    ],
+    "steps": [
+      "Seleccionar los residuos plásticos",
+      "Analizar el aceite y medir el consumo de energía",
+      "Planificar la operación en Nuquí"
+    ]
+  }
 }

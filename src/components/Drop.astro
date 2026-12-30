@@ -1,0 +1,63 @@
+---
+const {lang}=Astro.props;
+const copy={
+ de:['Vom Entwurf zum Versuch','Der erste Tropfen','ist der Anfang.','Wie viel Öl entsteht? Was steckt darin? Und wie viel Energie braucht der Prozess? Das wollen wir mit den ersten Versuchen messen.','Die drei Versuche ansehen'],
+ en:['From design to testing','The first drop','is just the beginning.','How much oil can we recover? What does it contain? How much energy does the process require? Our first tests will investigate these questions.','Explore the three tests'],
+ es:['Del diseño a las pruebas','La primera gota','es solo el comienzo.','¿Cuánto aceite se obtiene? ¿Qué contiene? ¿Cuánta energía requiere el proceso? Queremos medirlo en las primeras pruebas.','Ver las tres pruebas'],
+ fr:['De la conception aux essais','La première goutte','marque le début.','Quelle quantité d’huile peut-on obtenir ? Que contient-elle ? Combien d’énergie faut-il ? Nos premiers essais permettront d’étudier ces questions.','Voir les trois essais']
+}[lang as 'de'|'en'|'es'|'fr'];
+---
+<section class="dropScene">
+ <svg class="meniscus" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+   <path fill="#f4efdf" d="M0 0H1200V38C790 122 384 -4 0 66Z"/>
+   <path fill="none" stroke="#f8c779" stroke-width="1.25" pathLength="1" d="M0 78C384 8 790 134 1200 50"/>
+ </svg>
+ <div class="wrap dropGrid">
+  <svg class="dropArt" viewBox="0 0 480 410" fill="none" aria-hidden="true">
+   <defs>
+    <linearGradient id="lagoon"><stop stop-color="#88dbc8" stop-opacity="0"/><stop offset=".47" stop-color="#afeddd"/><stop offset="1" stop-color="#88dbc8" stop-opacity="0"/></linearGradient>
+   </defs>
+   <defs>
+    <linearGradient id="glass16">
+     <stop stop-color="#98eadd" stop-opacity=".55"/><stop offset=".08" stop-color="#fff" stop-opacity=".12"/><stop offset=".17" stop-color="#fff" stop-opacity=".42"/><stop offset=".22" stop-color="#74b3a5" stop-opacity=".05"/><stop offset=".83" stop-color="#03262c" stop-opacity=".22"/><stop offset=".94" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#75b9ad" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="oil16"><stop stop-color="#723209"/><stop offset=".19" stop-color="#ffbf3e"/><stop offset=".54" stop-color="#bb510b"/><stop offset=".88" stop-color="#773109"/><stop offset="1" stop-color="#ffc440"/></linearGradient>
+   </defs>
+   <g class="vial" opacity="0">
+    <g class="flatGlass">
+     <path fill="url(#oil16)" d="M151 217v113a89 16 0 0 0 178 0V217Z"/>
+     <ellipse cx="240" cy="217" rx="89" ry="15" fill="#ffb745" stroke="#ffe199" stroke-width="2"/>
+     <path fill="url(#glass16)" stroke="#d1fff3" stroke-width="2" d="M145 76v261a95 18 0 0 0 190 0V76Z"/>
+     <ellipse cx="240" cy="76" rx="95" ry="18" stroke="#dafff5" stroke-width="4"/>
+    </g>
+    <path d="M341 123h108M341 216h108M341 307h108" stroke="url(#lagoon)"/>
+    {Array.from({length:17},(_,i)=><path d={`M288 ${122+i*11.5}h${i%4?12:26}`} stroke="#fff9db" stroke-width={i%4?1:2}/>)}
+   </g>
+   <g class="reflection" stroke="url(#lagoon)">
+    {Array.from({length:24},(_,i)=><path opacity={.12+.32*(1-i/24)} d={`M${18+14*Math.sin(i)} ${212+i*6} q100 ${i%2?7:-7} 210 0t210 0`}/>)}
+   </g>
+   <g transform="translate(240 212)">
+   <g class="fall"><g transform="translate(-240 -101)">
+    <path d="M240 22C235 47 217 61 217 78a23 23 0 0 0 46 0C263 60 246 47 240 22" fill="url(#oilGlow18)"/>
+    <path d="M230 65Q222 79 229 86" stroke="#fff9cd" stroke-width="3.6" stroke-linecap="round"/>
+   </g></g>
+   </g>
+   <g transform="translate(240 212)" stroke="url(#lagoon)">
+    {[0,1,2,3].map(i=><ellipse class="echo" cx="0" cy="0" rx={228-i*36} ry={46-i*7} stroke-width={1.4+i*.52}/>)}
+   </g>
+   <g class="rim16" transform="translate(240 212)">
+   <g class="crest" stroke-linecap="round" stroke="#ffce71" fill="none">
+    <g transform="translate(-240 -212)">
+    <circle cx="240" cy="212" r="95" stroke-width="14" pathLength="1"/>
+    <circle cx="240" cy="212" r="111" stroke-width="10" stroke-dasharray="179 30 134 38 160 156" transform="rotate(-86 240 212)"/>
+    <circle cx="240" cy="212" r="129" stroke-width="9" stroke-dasharray="116 51 84 51 178 63 130 53 73 12" transform="rotate(-116 240 212)"/>
+   </g></g></g>
+  </svg>
+  <div class="dropCopy">
+   <p class="label">{copy[0]}</p>
+   <h2>{copy[1]} <em>{copy[2]}</em></h2>
+   <p class="assay">{copy[3].split(/(?<=\?)\s+/).map(part=><span>{part}{' '}</span>)}</p>
+   <a href={(lang==='de'?'/':'/'+lang+'/')+'lab/#tests'}>{copy[4]} <span aria-hidden="true">→</span></a>
+  </div>
+ </div>
+</section>

@@ -243,3 +243,27 @@ form :is(input, textarea, select):focus {
     gap: 1.28vw;
   }
 }
+@media(min-width:981px) and (max-width:1180px){
+  header nav .ideaNav,header nav .contactNav{display:none}
+}
+@media(min-width:1181px){
+ header nav{gap:clamp(12px,1.15vw,24px)}
+}
+@media(max-width:540px){
+ header .bar{width:94%;gap:6px}
+ header .bar .brand{width:clamp(82px,26vw,114px);min-width:0}
+ .bar .languages{gap:0}
+ .bar .languages a{min-width:clamp(29px,8.9vw,38px);font-size:13px}
+}
+@media(min-width:981px) and (max-width:1260px){
+ header .bar .contactNav{display:none}
+}
+@media(hover:hover) and (pointer:fine) and (forced-colors:none) and (prefers-reduced-motion:no-preference){
+ body{cursor:url(/assets/compass.svg?v=142) 2 2,auto}
+ body :is(a,button:enabled,summary,select,[role=button]){cursor:url(/assets/follow.svg?v=142) 2 2,pointer}
+ body :is(input:not([type=range]),textarea,[contenteditable=true]){cursor:text}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.home) main h1{animation:headArrival .84s cubic-bezier(.16,.76,.26,1) both}
+ @keyframes headArrival{from{opacity:.42;translate:0 .28em;clip-path:inset(0 0 80%)}to{opacity:1;translate:0;clip-path:inset(-10%)}}
+}

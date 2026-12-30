@@ -1,0 +1,83 @@
+---
+import Seal from './Seal18.astro';
+import '../styles/arrival18.css';
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <radialGradient id="oilGlow18" cx=".35" cy=".29" r=".75">
+  <stop stop-color="#fff5c3"/><stop offset=".18" stop-color="#ffce69"/><stop offset=".68" stop-color="#ef8723"/><stop offset=".89" stop-color="#a64912"/><stop offset="1" stop-color="#ffe89b"/>
+ </radialGradient>
+</defs></svg>
+<div id="arrival18" aria-hidden="true">
+ <svg class="iris18" viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+   <mask id="opening18" maskUnits="userSpaceOnUse" x="-500" y="-500" width="1000" height="1000">
+    <rect x="-500" y="-500" width="1000" height="1000" fill="#fff"/>
+    <circle r="730" fill="black"/>
+   </mask>
+   <radialGradient id="deep18"><stop stop-color="#154841"/><stop offset="1" stop-color="#062827"/></radialGradient>
+  </defs>
+  <rect x="-500" y="-500" width="1000" height="1000" fill="url(#deep18)" mask="url(#opening18)"/>
+ </svg>
+ <Seal opening/>
+</div>
+<script is:inline>
+(()=>{
+ const root=document.documentElement;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const cover=document.getElementById('arrival18');
+ // Do not run a second, dark overlay on internal visits.
+ root.dataset.intro18='skip';
+ const nav=performance.getEntriesByType('navigation')[0];
+ if(reduced.matches||location.hash||location.search||scrollY||nav?.type==='back_forward'||document.hidden)return;
+ try{
+  if(nav?.type!=='reload'&&sessionStorage.getItem('basola:arrival181'))return;
+  sessionStorage.setItem('basola:arrival181','1');
+ }catch{}
+ if(document.referrer){
+  try{if(new URL(document.referrer).origin===location.origin&&nav?.type!=='reload')return}catch{}
+ }
+ const events=['wheel','touchstart','pointerdown','keydown','pagehide','hashchange'];
+ const finish=()=>{
+  if(!root.dataset.arrival)return;
+  delete root.dataset.arrival;
+  delete cover.dataset.running;
+  events.forEach(name=>removeEventListener(name,finish,true));
+  reduced.removeEventListener('change',finish);
+  removeEventListener('scroll',moved);
+  window.dispatchEvent(new Event('basola-arrived'));
+ };
+ function moved(){if(scrollY>3)finish()}
+ events.forEach(name=>addEventListener(name,finish,{capture:true,passive:true}));
+ addEventListener('scroll',moved,{passive:true});
+ reduced.addEventListener('change',finish);
+ cover.addEventListener('animationend',e=>{
+  if(e.target===cover&&e.animationName==='open18')finish();
+ });
+ root.dataset.arrival='first';
+ // Start the clock only after the overlay has been painted.
+ const run=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(!root.dataset.arrival||cover.dataset.running)return;
+  // A slow first layout must not consume the entire drop or logo phase.
+  // Limit each jump to 50 ms, keeping the CSS timings on responsive devices.
+  setTimeout(finish,2800);
+  const tracks=cover.getAnimations?.({subtree:true})||[];
+  if(tracks.length<7){cover.dataset.running='yes';return}
+  cover.dataset.running='clock';
+  tracks.forEach(track=>{track.pause();track.currentTime=0});
+  let previous=performance.now(),elapsed=0;
+  function paint(now){
+   if(!root.dataset.arrival)return;
+   elapsed+=Math.max(0,Math.min(50,now-previous));
+   previous=now;
+   for(const track of tracks)track.currentTime=elapsed;
+   if(elapsed>=1200)finish();
+   else requestAnimationFrame(paint);
+  }
+  requestAnimationFrame(paint);
+ }));
+ if(document.readyState==='loading'){
+  const fallback=setTimeout(run,1200);
+  document.addEventListener('DOMContentLoaded',()=>{clearTimeout(fallback);run()},{once:true});
+ }else run();
+})();
+</script>

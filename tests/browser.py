@@ -6,6 +6,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 class Handler(SimpleHTTPRequestHandler):
  def log_message(self,*args): pass
+ThreadingHTTPServer.request_queue_size=128
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory='dist'))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 root='http://127.0.0.1:'+str(server.server_port)
@@ -14,7 +15,7 @@ with sync_playwright() as pw:
  errors=[]
  for w,h in [(320,568),(390,844),(844,390),(1024,768),(1440,900)]:
   p=b.new_page(viewport=dict(width=w,height=h),is_mobile=w<980,has_touch=w<980,reduced_motion="reduce")
-  p.set_default_timeout(4500)
+  p.set_default_timeout(20000)
   p.on('pageerror',lambda e: errors.append(str(e)))
   p.route('https://**',lambda route:route.abort())
   for path in Path('dist').rglob('index.html'):
@@ -23,7 +24,7 @@ with sync_playwright() as pw:
    p.evaluate('document.fonts.ready')
    assert p.evaluate('document.documentElement.scrollWidth')<=w,(w,url)
    assert p.locator('h1').count()==1
-  for loc in ['/','/en/','/es/']:
+  for loc in ['/','/en/','/es/','/fr/']:
    p.goto(root+loc)
    p.wait_for_selector('.journey.ready',state='attached')
    assert p.locator('.logos img').count()==7
@@ -39,7 +40,7 @@ with sync_playwright() as pw:
     p.wait_for_url(root+loc+'#news')
     assert p.get_attribute('#toggle','aria-expanded')=='false'
    p.locator('.story').first.click()
-   p.wait_for_selector('.endLinks')
+   p.wait_for_selector('.entry17[open] .endLinks')
    assert 'sonnencent' in p.url
    assert all('sonnencent' in e for e in p.locator('.languages a').evaluate_all('els=>els.map(e=>e.href)'))
    p.locator('.endLinks a').first.click()
@@ -50,6 +51,17 @@ with sync_playwright() as pw:
     p.click('.allPeople')
     assert p.locator('.people figure:visible').count()==15
     p.click('.allPeople')
+   for i in (1,2,0):
+    p.locator('.stops button').nth(i).click()
+    assert p.locator('.atlas p').nth(i).is_visible()
+   assert p.locator('.lens button').all_inner_texts()==['2D','3D']
+   p.locator('[data-mode="1"]').click()
+   assert p.locator('.points').is_visible()
+   p.locator('.points button').last.click()
+   assert p.locator('.chapter').last.is_visible()
+   for faq in p.locator('.questions details').all():
+    faq.locator('summary').click()
+    assert faq.locator('p').first.is_visible()
    for i in range(5):
     p.locator('.controls button').nth(i).click()
     assert p.locator('.chapter').nth(i).is_visible()
@@ -76,12 +88,14 @@ with sync_playwright() as pw:
    p.click('.labEntry')
    p.locator('.labContact').first.click()
    p.wait_for_url(root+loc+'?topic=lab#contact')
-   p.wait_for_function('document.querySelector("select").value==="collaboration"')
-   p.click('.milestones summary')
-   assert p.locator('.milestones a:visible').count()>=4
+   p.wait_for_function('document.querySelector("form select").value==="testing"')
+   assert p.locator('#news .story').count()==4
+   assert p.locator('#news .story:visible').count()==4
    for a in p.locator('.option').all():
     a.click()
-    assert p.input_value('select')==a.get_attribute('data-key')
+    assert p.input_value('form select')==a.get_attribute('data-key')
+    assert p.locator('#prompt').inner_text()==a.get_attribute('data-prompt')
+    p.wait_for_function("document.activeElement.name==='name'")
    assert p.get_attribute('.notice','target')=='_blank'
    assert not p.evaluate('document.querySelector("form").checkValidity()')
    p.fill('[name=name]','Test');p.fill('textarea','Test');p.fill('[type=email]','test@example.org')

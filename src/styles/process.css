@@ -273,7 +273,7 @@
 }
 @media (prefers-reduced-motion: no-preference) and (min-height: 630px) and (min-width: 345px) {
   #idee .ready:not(.short) {
-    height: 325svh;
+    height: 335svh;
   }
   #idee .ready:not(.short) .stage {
     position: sticky;

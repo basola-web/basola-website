@@ -1,7 +1,7 @@
 ---
 import t from '../../../i18n/es.json';
-import View from '../../../components/News.astro';
+import View from '../../../components/Journal17.astro';
 import Base from '../../../layouts/BaseLayout.astro';
 const lang='es';
 ---
-<Base t={t} lang={lang} title={t.news.title}><section class="wrap block"><h1>{t.news.title}</h1><View lang={lang}/></section></Base>
+<Base t={t} lang={lang} title={t.news.title} mainClass="prose"><View t={t} lang={lang}/></Base>

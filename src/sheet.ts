@@ -8,6 +8,7 @@ import {
 import { lab } from "./lab";
 import de from "./i18n/de.json";
 import en from "./i18n/en.json";
+import fr from "./i18n/fr.json";
 import es from "./i18n/es.json";
 
 export async function renderSheet(
@@ -15,7 +16,7 @@ export async function renderSheet(
   images: { logo: Uint8Array; plant: Uint8Array },
 ) {
   const l = lab[lang],
-    title = { de, en, es }[lang].buttons[2];
+    title = { de, en, es, fr }[lang].buttons[2];
   const pdf = await PDFDocument.create();
   pdf.setTitle("BASOLA | " + title);
   pdf.setAuthor("BASOLA");

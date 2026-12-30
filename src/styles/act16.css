@@ -1,0 +1,83 @@
+/* Only the seven source photos with a baked-in frame need a tighter crop. */
+#team .people figure{min-width:0;overflow:visible;overflow-wrap:anywhere}
+#team .people figure .portrait{position:relative;overflow:visible;scale:1;transition:translate .42s ease,box-shadow .42s}
+#team .people figure .portrait img{display:block;width:100%;height:100%;object-fit:cover;transform:none;border-radius:3px}
+#team .photo181{aspect-ratio:1;overflow:hidden;border-radius:3px}
+#team .people figure .framed181 img{width:113%;height:113%;object-position:center 14%;max-width:none;margin:-6.5% 0 0 -6.5%}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #team .people figure:hover .portrait{translate:0 -4px;box-shadow:0 12px 20px -12px #16373366}
+
+ #team figure:hover figcaption span{color:var(--rust)}
+}
+.assay span{display:block}
+.assay span:last-child{margin-top:.7em}
+#fortschritt .fieldnote{padding-block:clamp(48px,6vw,112px);margin:0 auto;border:0}
+#fortschritt .journalLink{color:var(--gold)}
+#fortschritt .plan{position:relative;isolation:isolate}
+#fortschritt .planCoast{position:absolute;inset:-14% -4% 12%;z-index:-1;opacity:0;mask-image:radial-gradient(ellipse,#000 20%,transparent 71%)}
+#fortschritt .planCoast img{height:100%;object-fit:cover}
+.plan .draft16{position:absolute;inset:0;height:100%;opacity:0}
+#fortschritt .plan>div:before{display:none}
+.archive16{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:1.9;margin-top:32px}
+.archive16 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.archive16 img:first-child{opacity:1}
+.crossing16{padding:5vw 0 7vw;text-align:center}
+.crossing16 p{font-size:clamp(36px,5.6vw,104px);line-height:1.09;letter-spacing:-.05em;text-wrap:balance}
+.crossing16 p{max-width:18ch;margin:auto}
+.crossing16 svg{display:block;width:100%;margin-top:24px;color:var(--rust);stroke-width:1.6}
+.crossing16 div{display:flex;justify-content:space-between;font-size:14px;font-weight:650}
+#news h2{font-size:clamp(34px,5vw,86px);margin-bottom:32px;overflow-wrap:anywhere}
+.log16{display:grid;grid-template-columns:34% 1fr;gap:6%}
+.archive16{aspect-ratio:1.18;background:#fff;margin:0;position:sticky;top:24svh}
+.archive16 img{object-fit:contain;padding:13%}
+.archive16 img[src$=".jpg"]{object-fit:cover;padding:0}
+#news .story strong{overflow-wrap:anywhere}
+@media(min-width:901px) and (min-height:640px){
+ #fortschritt .plan{position:sticky;top:18svh}
+ .previewReady #mitmachen .split>div:first-child{display:flex;flex-direction:column;align-items:flex-start}
+ .previewReady #mitmachen .opportunity{order:-1;margin:0 0 26px}
+ .previewReady #mitmachen h2{margin-bottom:0}
+}
+@media(max-width:900px){
+ .log16{display:block}
+ .archive16{display:none}
+ .crossing16{padding-block:50px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .archive16 img{transition:opacity .55s,scale 1s}
+ .directed .horizons{position:relative;z-index:1;pointer-events:none}
+ .directed .intentions{pointer-events:none}
+ .directed .crossing16 path{stroke-dasharray:1}
+}
+@media(min-width:850px) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .sampleReady .flatGlass{visibility:hidden}
+}
+.plan picture{display:block}
+.directed .held16{min-height:167svh;overflow:clip}
+.directed .held16 .dropGrid{position:sticky;top:0;min-height:100svh}
+.directed :is(.story,.option):after{position:absolute;content:'';inset:-1px 0 auto;height:1px;background:#b46129;transform:scaleX(var(--trace16,0));transform-origin:left}
+@media(max-width:760px){
+ .directed .held16 .dropGrid{align-content:center;padding-block:4svh}
+ .directed .held16 .dropArt{width:min(90%,33svh)}
+}
+@media(max-width:760px){
+}
+@media(min-width:901px) and (min-height:640px){
+ .directed #mitmachen .split>div:first-child{top:12svh}
+}
+@media(min-width:901px){
+ .log16:not(:has(.archive16)){display:block}
+}
+@media(prefers-reduced-motion:reduce){
+ .log16:has(.archive16){display:block}
+ .log16 .archive16{display:none}
+}
+/* With no animation available, keep the actual sample visible. */
+body:not(.directed) .dropScene .rim16{visibility:hidden}
+body:not(.directed) .dropScene .vial{opacity:1}
+
+#team .people figure .high181 img{object-position:center 9%}
+@media(min-width:761px) and (max-height:610px){
+ .home .dropGrid{padding-block:46px;align-items:start}
+ .home .dropArt{width:min(100%,86svh);margin:0 auto}
+}

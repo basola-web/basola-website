@@ -1,0 +1,21 @@
+---
+const {opening=false}=Astro.props;
+---
+<svg class="seal18" viewBox="-200 -200 400 400" fill="none" aria-hidden="true">
+ {opening && <g class="flake18">
+  <path fill="#eda134" d="M-23 -35L4 -57L21 -44L14 -8L-11 0Z"/>
+  <path fill="#ffda88" d="M-23 -35L4 -57L-4 -28L-11 0Z"/>
+  <path fill="#b95d14" d="M-4 -28L21 -44L14 -8L-11 0Z"/>
+  <path stroke="#fff1bc" stroke-width="2" d="M-23 -35L-4 -28L21 -44"/>
+ </g>}
+ <g class="bead18">
+  <path d="M0 -79C-5 -54 -23 -40 -23 -23a23 23 0 0 0 46 0C23 -41 6 -54 0 -79" fill="url(#oilGlow18)"/>
+  <path d="M-10 -36Q-18 -22 -11 -15" stroke="#fff9cd" stroke-width="3.6" stroke-linecap="round"/>
+ </g>
+ {[0,1].map(()=> <circle class="wave18" r="189" stroke="#aaddcd" stroke-width="2.5"/>)}
+ <g class="sealRing18" stroke-linecap="round" stroke="#ffce71">
+  <circle r="95" stroke-width="14"/>
+  <circle r="111" stroke-width="10" stroke-dasharray="179 30 134 38 160 156" transform="rotate(-86)"/>
+  <circle r="129" stroke-width="9" stroke-dasharray="116 51 84 51 178 63 130 53 73 12" transform="rotate(-116)"/>
+ </g>
+</svg>

@@ -14,4 +14,4 @@ En Nuquí, en la costa pacífica colombiana, la comunidad recoge plástico en la
 
 Agradecemos a EWS y a sus clientes el apoyo que nos brindan a través de Sonnencent.
 
-[Leer el anuncio en LinkedIn (en alemán) ↗](https://de.linkedin.com/posts/basola_basola-enactus-sonnencent-activity-7537147091270144000-23Es)
+[Leer el anuncio en LinkedIn (en alemán) ↖](https://de.linkedin.com/posts/basola_basola-enactus-sonnencent-activity-7537147091270144000-23Es)

@@ -9,14 +9,19 @@ const pages = new Map(
     read("dist/" + f, "utf8"),
   ]),
 );
-assert(pages.size >= 27);
+assert.equal(pages.size,20);
+for(const line of read('dist/_redirects','utf8').trim().split(/\r?\n/)){
+ const [from,to]=line.split(' '),[target,id]=to.split('#');
+ assert(pages.get(target)?.includes('id="'+id+'"'),from);
+}
 let count = 0;
 for (const [path, html] of pages) {
+  assert(html.includes("<title>BASOLA</title>"));
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, path);
   for (const [, url] of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
     if (!/^[#/]/.test(url)) continue;
     const { pathname, hash } = new URL(url, "https://basola.de" + path);
-    if (pathname.endsWith(".pdf")) {
+    if (/\.(pdf|glb)$/.test(pathname)) {
       assert(existsSync("dist" + pathname), pathname);
       count++;
       continue;
@@ -40,7 +45,7 @@ const map = read("dist/sitemap.xml", "utf8");
 for (const path of pages.keys())
   assert(map.includes("https://basola.de" + path + "</loc>"), path);
 
-for (const code of ["DE", "EN", "ES"]) {
+for (const code of ["DE", "EN", "ES","FR"]) {
   const file = "/downloads/BASOLA-" + code + ".pdf";
   const base = code === "DE" ? "/" : "/" + code.toLowerCase() + "/";
   assert(
@@ -55,4 +60,68 @@ for (const code of ["DE", "EN", "ES"]) {
   );
   assert(!pages.get(base).includes("seaNote"));
 }
-console.log("3 localized PDF downloads OK");
+console.log("4 localized PDF downloads OK");
+
+const model = read("dist/models/BASOLA-Anlage.glb");
+assert.equal(model.toString("utf8",0,4),"glTF");
+assert.equal(model.readUInt32LE(8),model.length);
+const gltf=JSON.parse(model.toString("utf8",20,20+model.readUInt32LE(12)));
+assert.equal(gltf.animations[0].name,"BASOLA");
+for(const name of ["SolarRoof","Shutter","STEP_Condenser","STEP_Shredder","Fan","01_Conveyor","02_Shredder","03_Reactor","04_Condenser","05_Receiver"]){
+ assert(gltf.nodes.some(n=>n.name===name),name);
+}
+console.log("Animated GLB and five stations OK");
+
+const cad=read('dist/models/parts.bin');
+let offset=0,triangles=0,sets=0;
+while(offset<cad.length){
+ assert.equal(cad.readUInt32LE(offset),sets++);
+ const vertices=cad.readUInt32LE(offset+4),faces=cad.readUInt32LE(offset+8);
+ offset+=12+vertices*6;
+ for(let j=0;j<faces*3;j++,offset+=2)assert(cad.readUInt16LE(offset)<vertices);
+ triangles+=faces;
+}
+assert.equal(offset,cad.length);assert.equal(sets,13);assert(triangles<50000);
+console.log(sets,'CAD groups,',triangles,'triangles OK');
+
+const solid=read('dist/models/solid.bin');
+offset=0;triangles=0;sets=0;
+while(offset<solid.length){
+ const vertices=solid.readUInt32LE(offset),faces=solid.readUInt32LE(offset+4);
+ assert(vertices>0&&faces>0);
+ offset+=8+vertices*6;
+ for(let j=0;j<faces*3;j++,offset+=2)assert(solid.readUInt16LE(offset)<vertices);
+ triangles+=faces;sets++;
+}
+assert.equal(offset,solid.length);assert.equal(sets,17);assert(triangles<26500);
+for(const name of ['SW_Container','SW_Vessel','SW_Drive','SW_Cover','SW_Fittings','SW_DoorNear','SW_DoorFar','SW_Flanges','SW_TieRods','SW_SightGlass','SW_Port','SW_Seal','Condensate']){
+ assert(gltf.nodes.some(n=>n.name===name),name);
+}
+for(const name of ['DoorNear','DoorFar']){
+ assert(gltf.animations[0].channels.some(c=>c.target.path==='rotation'&&gltf.nodes[c.target.node].name===name),name);
+}
+console.log(sets,'SolidWorks groups,',triangles,'triangles and animated doors OK');
+
+for(const [path,html] of pages){
+ assert(!html.includes('class="wayfinder"'),path+' duplicate reading indicator');
+ if(/^\/(?:en\/|es\/|fr\/)?$/.test(path))assert(!html.includes('id="readbar"'),path);
+}
+assert(solid.length<350000);
+for(const [file,n] of [['Anschluss',1],['Kondensator-Verbindung',15],['Produktauslass',4]]){
+ const raw=read('CAD/Referenzen/'+file+'.glb');
+ assert.equal(raw.readUInt32LE(8),raw.length);
+ const g=JSON.parse(raw.toString('utf8',20,20+raw.readUInt32LE(12)));
+ assert.equal(g.nodes.length,n);
+ const start=28+raw.readUInt32LE(12);
+ for(const mesh of g.meshes){
+  const primitive=mesh.primitives[0];
+  const pos=g.accessors[primitive.attributes.POSITION],idx=g.accessors[primitive.indices];
+  assert.equal(idx.componentType,5125);
+  assert.equal(idx.count%3,0);
+  let byte=start+g.bufferViews[idx.bufferView].byteOffset;
+  for(let i=0;i<idx.count;i++,byte+=4)assert(raw.readUInt32LE(byte)<pos.count);
+ }
+}
+assert(!existsSync('dist/CAD'));
+assert(gltf.animations[0].channels.some(c=>c.target.path==='scale'&&gltf.nodes[c.target.node].name==='Condensate'));
+console.log('Reference geometry, liquid animation and single home progress indicator OK');

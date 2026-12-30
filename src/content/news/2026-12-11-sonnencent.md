@@ -14,4 +14,4 @@ In Nuquí an der kolumbianischen Pazifikküste sammeln Menschen Plastik an Strä
 
 Wir danken den EWS und allen Kundinnen und Kunden, die unsere Arbeit mit dem Sonnencent unterstützen.
 
-[Unsere Ankündigung auf LinkedIn ↗](https://de.linkedin.com/posts/basola_basola-enactus-sonnencent-activity-7537147091270144000-23Es)
+[Unsere Ankündigung auf LinkedIn ↖](https://de.linkedin.com/posts/basola_basola-enactus-sonnencent-activity-7537147091270144000-23Es)

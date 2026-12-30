@@ -5,6 +5,13 @@ import Plant from "./Plant.astro";
 import { lab } from "../lab";
 const { t, lang } = Astro.props as { t: any; lang: keyof typeof lab };
 const l = lab[lang];
+const modelNote={
+ de:"Container und Rührbehälter stammen aus den Konstruktionsdaten. Der Schredder steht an der dort vorgesehenen Position. Solardach, Förderband, Heizung, Kühlereinbau und Rohrverlauf zeigen den geplanten Prozess beispielhaft. Die Flansche und der Anschluss am Sammelbehälter sind aus Beispielmodellen abgeleitet.",
+ en:"The container and mixing vessel come from the engineering files. The shredder is shown in its recorded position. The solar roof, conveyor, heating, cooler placement and pipe routes illustrate the proposed process. The flanges and the receiver port are adapted from reference models.",
+ fr:"Le conteneur et la cuve agitée proviennent des plans de conception. Le broyeur occupe la position indiquée dans ces plans. La toiture solaire, le convoyeur, le chauffage, la disposition du refroidisseur et le tracé des conduites illustrent le procédé envisagé. Les brides et le raccord du réservoir sont adaptés de modèles de référence.",
+ es:"El contenedor y el tanque de agitación proceden de los archivos de diseño. La trituradora ocupa la posición indicada en ellos. El techo solar, la cinta transportadora, la calefacción, la ubicación del condensador y el recorrido de las tuberías ilustran el proceso previsto. Las bridas y la conexión del depósito se basan en modelos de referencia."
+}[lang];
+const modelText={de:'3D-Modell herunterladen',fr:'Télécharger le modèle 3D',en:'Download the 3D model',es:'Descargar el modelo 3D'}[lang];
 const root = lang === "de" ? "/" : "/" + lang + "/";
 const link = root + "?topic=lab#contact";
 ---
@@ -27,7 +34,10 @@ const link = root + "?topic=lab#contact";
           >{l.action}<LinkArrow /></a
         >
       </div>
-      <figure><Plant t={t} /><figcaption>{l.status}</figcaption></figure>
+      <figure><Plant t={t} /><figcaption>{l.status}</figcaption>
+        <a class="modelDownload" href="/models/BASOLA-Anlage.glb" download>{modelText} <span>GLB ↓</span></a>
+        <p class="modelNote">{modelNote}</p>
+      </figure>
     </div>
     <section class="specs">
       <h2>{l.profile}</h2><dl>
@@ -43,7 +53,7 @@ const link = root + "?topic=lab#contact";
         }
       </dl>
     </section>
-    <section class="questions">
+    <section class="experiments" id="tests">
       <h2>{l.goal}</h2>
       <div class="head">{l.cols.map((c) => <strong>{c}</strong>)}</div>
       {
@@ -148,6 +158,10 @@ const link = root + "?topic=lab#contact";
       font-weight: 700;
       color: var(--rust);
     }
+    .modelNote{font-size:14px;line-height:1.55;max-width:62ch;margin:12px auto 0}
+    .modelDownload{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;min-height:44px;margin-top:8px;font-size:15px;color:var(--rust);font-weight:750}
+    .modelDownload span{white-space:nowrap}
+    .modelDownload:hover{text-decoration:underline}
     .tools > * {
       min-height: 44px;
       padding-block: 10px;
@@ -239,7 +253,7 @@ const link = root + "?topic=lab#contact";
     .methods details:first-of-type {
       padding-top: 0;
     }
-    .questions {
+    .experiments {
       border-top: 1px solid var(--ink);
     }
     .row,
@@ -253,6 +267,14 @@ const link = root + "?topic=lab#contact";
     .head {
       font-size: 14px;
       margin-top: 24px;
+    }
+    @media screen and (prefers-reduced-motion:no-preference) {
+      .row {position:relative}
+      .row::after {
+        content:"";position:absolute;inset:auto 0 -1px;height:1px;
+        background:var(--rust);pointer-events:none;
+        transform:scaleX(var(--trace,0));transform-origin:left;
+      }
     }
     .row h3 {
       font-size: 1.1em;

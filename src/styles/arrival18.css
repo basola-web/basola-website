@@ -1,0 +1,53 @@
+/* The first frame needs neither a video decode nor the 3D bundle. */
+#arrival18{display:none;pointer-events:none;position:fixed;inset:0;place-items:center;z-index:2147483645}
+.iris18{position:absolute;width:100%;height:100%;inset:0}
+.seal18{display:block;overflow:visible}
+.seal18 :is(.bead18,.wave18,.sealRing18,.flake18),.iris18 circle{transform-box:fill-box;transform-origin:center}
+#arrival18 .seal18{position:relative;width:clamp(198px,31vmin,294px)}
+@media(prefers-reduced-motion:no-preference){
+ html[data-arrival] #arrival18{display:grid;isolation:isolate}
+ html[data-arrival="first"] #arrival18{animation:open18 .13s 1.07s both}
+ html[data-arrival="first"] .iris18 circle{animation:iris18 .34s .86s cubic-bezier(.68,.02,.37,.98) both}
+ #arrival18 .bead18{transform-origin:center bottom}
+ #arrival18 .flake18{animation:flake18 .42s ease-in both}
+ #arrival18 .bead18{animation:bead18 .35s .28s ease-in both}
+ #arrival18 .wave18{animation:wake18 .37s .565s ease-out both}
+ #arrival18 .wave18+.wave18{animation-delay:.64s}
+ #arrival18 .sealRing18{animation:seal18 .55s .565s both}
+ #arrival18:not([data-running]),#arrival18:not([data-running]) *{animation-play-state:paused!important}
+ html[data-intro18] body.home .heroInner :is(h1 span,h1 em,p,.actions,.resultLink),
+ html[data-intro18] body.home .heroInner>*{animation:none}
+}
+@keyframes open18{from{opacity:1}to{opacity:0}}
+@keyframes iris18{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes flake18{
+ 0%{opacity:1;transform:translateY(-300px) rotate(-112deg) scale(.8)}
+ 23%{opacity:1}
+ 68%{opacity:1;transform:translateY(-242px) rotate(-24deg)}
+ 100%{opacity:0;transform:translateY(-175px) rotate(5deg) scale(.65,1.12)}
+}
+@keyframes bead18{
+ 0%{opacity:0;transform:translateY(-250px) scale(.62,.68)}
+ 32%{opacity:1;transform:translateY(-183px) scale(.93,1)}
+ 82%{opacity:1;transform:translateY(0) scale(.9,1.2)}
+ 100%{opacity:0;transform:scale(1.7,.04)}
+}
+@keyframes wake18{
+ 0%{opacity:0;transform:scale(.04,.01)}
+ 18%{opacity:.9}
+ 100%{opacity:0;transform:scale(1.26,.59)}
+}
+@keyframes seal18{
+ 0%{opacity:0;transform:scale(.03,.01) rotate(-32deg)}
+ 19%{opacity:1;transform:scale(.7,.19) rotate(0)}
+ 54%{opacity:1;transform:scale(1) rotate(0)}
+ 66%{opacity:1;transform:scale(1.12) rotate(3deg)}
+ 100%{opacity:0;transform:scale(3.35) rotate(12deg)}
+}
+
+/* Keep the poster painted behind the decoder until a frame is available. */
+.home .hero{background:#143a3b url(/assets/ocean.webp) center/cover no-repeat}
+@media(max-width:760px){.home .hero{background-position:72% center}}
+.home .hero video{opacity:0}
+.home .hero video.hasFrame181{opacity:1}
+@media(prefers-reduced-motion:no-preference){.home .hero video{transition:opacity .32s ease}}
