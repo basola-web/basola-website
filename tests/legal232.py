@@ -14,9 +14,9 @@ with sync_playwright() as pw:
    assert p.locator('html').get_attribute('lang')==route[:2]
    assert p.locator('.languages a').evaluate_all("aa=>aa.map(a=>a.pathname)")==['/'+s+'/' for s in group]
    t=p.locator('main').inner_text()
-   for value in ['Ludwig-Wilhelm-Straße 18','76131 Karlsruhe','Benedikt Krieger','Julia Migula','Lea Bachmann','Vinh Quang Luu','teamvorstand@karlsruhe.enactus.team','basola@karlsruhe.enactus.team']+(['dsb@karlsruhe.enactus.team','FormSubmit','30',{'de':'unsichtbares','en':'hidden field','es':'campo invisible','fr':'champ invisible'}[route[:2]],'Cloudflare Pages','Cloudflare Web Analytics','21','betterplace'] if i else ['Emeric Hahner','VR 701085']):
+   for value in ['Ludwig-Wilhelm-Straße 18','76131 Karlsruhe','Paul Karl Wolfgang Münch','Jonathan Hirth','Felix Schülke','Arinchayan Darmakumar','teamvorstand@karlsruhe.enactus.team','basola@karlsruhe.enactus.team']+(['dsb@karlsruhe.enactus.team','FormSubmit','30',{'de':'unsichtbares','en':'hidden field','es':'campo invisible','fr':'champ invisible'}[route[:2]],'Cloudflare Pages','Cloudflare Web Analytics','21','betterplace'] if i else ['Emeric Hahner','VR 701085']):
     assert value in t,(route,value)
-   assert all(v not in t for v in ['reCAPTCHA','Google','Adenauerring','Adrian Braess','Julia Hilt','Simon Langner','undefined'])
+   assert all(v not in t for v in ['reCAPTCHA','Google','Adenauerring','Benedikt Krieger','Julia Migula','Vinh Quang Luu','Stefan Eichler','Adrian Braess','Julia Hilt','Simon Langner','undefined'])
    for w,h in [(320,568),(390,844),(844,390),(1440,900)]:
     p.set_viewport_size(dict(width=w,height=h))
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll("main h1,main h2,main p,main address")].every(e=>e.scrollWidth<=e.clientWidth+1)'),(w,route)

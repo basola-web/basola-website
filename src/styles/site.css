@@ -869,9 +869,6 @@ footer a:last-child {
 picture {
   display: block;
 }
-@view-transition {
-  navigation: auto;
-}
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root) {
     animation: depart 0.18s ease both;

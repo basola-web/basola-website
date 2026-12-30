@@ -47,7 +47,7 @@ const below=document.getElementById('captions21')!;
 const small=matchMedia('(max-width:660px) and (min-height:440px)');
 const track=clip.querySelector<HTMLTrackElement>('track[default]')!.track;
 function cue(){
- const visible=track.mode==='hidden' && !document.fullscreenElement && small.matches;
+ const visible=!Array.from(clip.textTracks).some(t=>t.mode==='showing') && track.mode==='hidden' && !document.fullscreenElement && small.matches;
  below.hidden=!visible;
  below.textContent=visible?(track.activeCues?.[0] as VTTCue|undefined)?.text||'':'';
 }

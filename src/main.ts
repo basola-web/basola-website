@@ -99,6 +99,7 @@ function showPrompt(){
  const mail=document.querySelector<HTMLAnchorElement>('.direct202')!;
  const subject=['BASOLA',selected.textContent?.trim()].filter(Boolean).join(' – ');
  mail.href='mailto:basola@karlsruhe.enactus.team?subject='+encodeURIComponent(subject);
+ form.querySelector<HTMLAnchorElement>('.mailAlternative')!.href=mail.href;
  form.querySelector<HTMLInputElement>('[name=_subject]')!.value=subject;
  guide.hidden=category.value==='question';
  guide.querySelector<HTMLElement>('.donate22')!.hidden=category.value!=='funding';

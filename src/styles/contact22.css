@@ -60,3 +60,7 @@ body .goal21{bottom:calc(41px + env(safe-area-inset-bottom))}
  .budget23 div{flex-direction:column-reverse;align-items:start;gap:2px}
  .budget23 dt{text-align:left}
 }
+
+#contact form .mailAlternative{display:inline-flex;align-items:center;gap:.45em;justify-self:start;align-self:start;width:fit-content;max-width:100%;min-height:44px;color:inherit;font-size:15px;text-decoration:underline;text-underline-offset:.25em}
+#contact form .mailAlternative svg{width:18px;height:18px;flex-shrink:0}
+#contact form .mailAlternative:is(:hover,:focus-visible){color:#ffda8b}

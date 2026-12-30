@@ -44,7 +44,7 @@ const teamMembers: Record<
     },
     {
       name: "Lohithaksha Poloju",
-      role: "Venture Development\n& Simulation Engineering",
+      role: "Project Development & Simulation",
       image: "/assets/Team/Poloju.png",
     },
     {
@@ -72,7 +72,7 @@ const teamMembers: Record<
       role: "Web Development & Marketing",
       image: "/assets/Team/Emeric_Hahner.png",
     },
-    { name: "Elias", role: "External", image: "/assets/Team/elias.png" },
+    { name: "Elias", role: "External Relations", image: "/assets/Team/elias.png" },
     {
       name: "Nicolas",
       role: "Technical Team",
@@ -162,7 +162,7 @@ const teamMembers: Record<
     },
     {
       name: "Marike Kardorff",
-      role: "Líder de Negocio",
+      role: "Desarrollo de negocio",
       image: "/assets/Team/Marike_Kardorff.png",
     },
     {
@@ -177,7 +177,7 @@ const teamMembers: Record<
     },
     {
       name: "Lohithaksha Poloju",
-      role: "Desarrollo de emprendimientos\ny simulación de ingeniería",
+      role: "Desarrollo de proyectos y simulación",
       image: "/assets/Team/Poloju.png",
     },
     {
@@ -205,7 +205,7 @@ const teamMembers: Record<
       role: "Desarrollo web y marketing",
       image: "/assets/Team/Emeric_Hahner.png",
     },
-    { name: "Elias", role: "Externo", image: "/assets/Team/elias.png" },
+    { name: "Elias", role: "Relaciones externas", image: "/assets/Team/elias.png" },
     {
       name: "Nicolas",
       role: "Equipo técnico",
@@ -219,7 +219,7 @@ const teamMembers: Record<
   ],
 };
 
-const rolesFR=['Fondateur','Direction du projet','Développement commercial','Systèmes et intégration','Gestion du produit','Développement et simulation','Équipe technique','Direction technique','Équipe technique','Équipe technique','Développement web et communication','Externe','Équipe technique','Équipe technique'];
+const rolesFR=['Fondateur','Direction du projet','Développement commercial','Systèmes et intégration','Gestion du produit','Développement de projets et simulation','Équipe technique','Direction technique','Équipe technique','Équipe technique','Développement web et communication','Relations extérieures','Équipe technique','Équipe technique'];
 teamMembers.fr=teamMembers.en.map((m,i)=>({...m,role:rolesFR[i]}));
 const team = teamMembers[lang] ?? teamMembers.de;
 

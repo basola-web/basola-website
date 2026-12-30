@@ -10,7 +10,7 @@
     "Plastic on shore.",
     "Fuel by boat."
   ],
-  "intro": "In Nuquí, shipping plastic waste out by boat is often too expensive. We’re developing a solar-powered plant to turn that waste into oil locally.",
+  "intro": "In Nuquí, it often costs too much to ship plastic waste out by boat. We’re designing a plant that uses solar power to turn it into oil on site.",
   "start": [
     "Explore our idea",
     "Pause",
@@ -41,7 +41,7 @@
     "Collect the oil"
   ],
   "how": [
-    "We select suitable plastics that are difficult to recycle into new products locally.",
+    "We set aside plastics that can already be recycled locally. For the trials, we focus on leftover polyethylene and polypropylene.",
     "A shredder cuts the plastic into small pieces so it can heat more evenly.",
     "We heat the reactor electrically. Without oxygen, the long molecular chains in the plastic break into shorter ones. This is called pyrolysis.",
     "As the vapours cool, some condense into a liquid called pyrolysis oil.",
@@ -65,8 +65,8 @@
     "€20,000 for development",
     "In December 2026, Elektrizitätswerke Schönau pledged funding for development.",
     "Now",
-    "Preparing trials",
-    "We’re planning an electrically heated prototype. Before adding solar panels, we want to measure how much electricity each batch requires.",
+    "From design to prototype",
+    "We’ll heat the reactor electrically in the first trials. Measuring power use per batch independently of the weather will help us size the solar installation for Nuquí.",
     "Our goal",
     "Pilot plant in Nuquí",
     "In Nuquí we aim to work with local residents to test how suitable plastic waste can be put to use."
@@ -86,7 +86,7 @@
   "contact": {
     "eyebrow": "Contact",
     "heading": "Get in touch.",
-    "lead": "Interested but unsure how to get involved? Drop us a line. No experience needed.",
+    "lead": "Questions, ideas or just curious about joining us? Everyone is welcome, whatever your experience.",
     "name": "Name",
     "email": "Email",
     "organisation": "Organisation",
@@ -115,18 +115,18 @@
   "diagram": "BASOLA plant · Design",
   "labNav": "Technology",
   "v5": {
-    "identity": "Enactus Karlsruhe · Prototype in planning",
+    "identity": "Enactus Karlsruhe · Prototype design phase",
     "support": "Donate to BASOLA",
     "places": [
-      "This is where we plan to test the pilot plant.",
-      "Our student team develops the plant model here and is preparing the first experiments.",
-      "BASOLA began in Ladrilleros. Safety concerns led us to move planning for the pilot to Nuquí."
+      "Nuquí is where we plan to test the pilot plant.",
+      "Here we’re designing the prototype and preparing the first trials.",
+      "Safety concerns led us to move the planned pilot from Ladrilleros to Nuquí."
     ],
     "topic": "What comes next",
     "faq": [
       [
         "Which plastics will we select?",
-        "Local recycling into new products comes first. With the community, we want to identify polyethylene and polypropylene scraps that lack a local recycling route."
+        "We’ll ask residents which types of plastic waste are common in Nuquí and which can already be recycled locally."
       ],
       [
         "What can the first sample tell us?",
@@ -134,11 +134,11 @@
       ],
       [
         "How will we measure the impact?",
-        "We plan to compare energy use, emissions and residues through to oil use with the options available in Nuquí today."
+        "We want to compare our process with current waste disposal in Nuquí, accounting for transport, energy use, emissions and residues through to the point where the oil is used."
       ],
       [
         "How could the plant run in Nuquí?",
-        "With local partners we want to plan staffing, training and spare parts deliveries."
+        "With local partners, we’ll work out who could run the plant, what training they would need and how to get spare parts to the coast."
       ]
     ],
     "status": "December 2026 update",
@@ -187,7 +187,7 @@
   ],
   "sample": [
     "For the boats of Nuquí",
-    "Our goal is fuel for fishing boats in Nuquí. The first lab tests will help us understand how the oil would need to be treated.",
+    "We want to turn the oil into fuel for local fishing boats. Lab tests will help us find out what treatment the oil would need.",
     "Oil analysis"
   ],
   "brief": "We’re planning our first prototype in Karlsruhe. It will run without solar panels at first. Measuring electricity use per batch will help us size the solar installation in Nuquí.",
@@ -212,8 +212,8 @@
       "The tank will let us take an oil sample for the lab after each test."
     ],
     "pdf": "Project brief",
-    "why": "Why turn plastic into oil?",
-    "answer": "For the same amount of plastic, we plan to compare energy use, emissions and residues with current disposal methods in Nuquí, including the eventual use of the oil.",
+    "why": "How would this affect the environment?",
+    "answer": "For the same amount of plastic, how does pyrolysis compare with current disposal methods in Nuquí? We’ll look at energy use, emissions and residues, including the effects of using the oil.",
     "awards": [
       "2nd place",
       "2nd worldwide",
@@ -244,7 +244,7 @@
     "€34,000",
     "secured so far",
     "€100,000–€200,000",
-    "estimated total funding needed",
+    "estimated total cost",
     "The €34,000 includes €20,000 pledged by Elektrizitätswerke Schönau.",
     "The cost of the pilot plant in Nuquí depends largely on how much solar power and battery storage we need."
   ],

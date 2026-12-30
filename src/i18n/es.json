@@ -10,7 +10,7 @@
     "Plástico en tierra.",
     "Combustible por mar."
   ],
-  "intro": "En Nuquí, sacar los residuos plásticos en lancha suele ser demasiado caro. Desarrollamos una planta para transformarlos en aceite con energía solar en la propia comunidad.",
+  "intro": "En Nuquí, sacar los residuos plásticos en lancha suele salir muy caro. Por eso diseñamos una planta que aproveche la energía solar para convertirlos en aceite en la misma comunidad.",
   "start": [
     "Conoce la idea",
     "Pausar",
@@ -30,8 +30,8 @@
   "loc": "Aquí queremos probar la planta piloto.",
   "solution": [
     "Nuestra idea",
-    "De residuos plásticos",
-    "a aceite."
+    "Del plástico",
+    "al aceite."
   ],
   "steps": [
     "Separar",
@@ -41,7 +41,7 @@
     "Recoger el aceite"
   ],
   "how": [
-    "Elegimos plásticos aptos que son difíciles de reciclar localmente en nuevos productos.",
+    "Separamos lo que ya se puede reciclar en la comunidad. Para los ensayos elegimos sobre todo restos de polietileno y polipropileno.",
     "Una trituradora reduce el plástico a trozos pequeños para calentarlos de forma uniforme.",
     "Calentamos el reactor con electricidad. Sin oxígeno, las largas cadenas moleculares del plástico se rompen en cadenas más cortas. Este proceso se llama pirólisis.",
     "Al enfriarse, parte de los vapores se condensa y forma un líquido llamado aceite de pirólisis.",
@@ -65,8 +65,8 @@
     "20.000 € para el desarrollo",
     "En diciembre de 2026, Elektrizitätswerke Schönau se comprometió a financiar el desarrollo.",
     "Ahora",
-    "Preparación de ensayos",
-    "Diseñamos un prototipo con calefacción eléctrica. Antes de instalar paneles solares queremos medir el consumo de electricidad por lote.",
+    "Del diseño al prototipo",
+    "En los primeros ensayos calentaremos el reactor con electricidad. Así podremos medir el consumo por lote sin depender del clima y calcular cuántos paneles solares harán falta en Nuquí.",
     "Objetivo",
     "Planta piloto en Nuquí",
     "En Nuquí queremos probar junto con la comunidad cómo aprovechar los residuos plásticos adecuados."
@@ -86,7 +86,7 @@
   "contact": {
     "eyebrow": "Contacto",
     "heading": "Escríbenos.",
-    "lead": "¿Te gustaría participar pero no sabes por dónde empezar? Escríbenos. No hace falta tener experiencia.",
+    "lead": "¿Tienes una pregunta o te gustaría participar? Nos encantará saber de ti. No necesitas experiencia previa.",
     "name": "Nombre",
     "email": "Correo electrónico",
     "organisation": "Organización",
@@ -119,14 +119,14 @@
     "support": "Donar a BASOLA",
     "places": [
       "Aquí queremos probar la planta piloto.",
-      "Aquí nuestro equipo de estudiantes desarrolla el modelo de la planta y prepara los primeros ensayos.",
-      "La idea de BASOLA nació en Ladrilleros. Por motivos de seguridad trasladamos la planificación del proyecto piloto a Nuquí."
+      "Aquí diseñamos el prototipo y preparamos los primeros ensayos.",
+      "Por motivos de seguridad, elegimos Nuquí en lugar de Ladrilleros para la prueba piloto."
     ],
     "topic": "Próximos pasos",
     "faq": [
       [
         "¿Qué plásticos elegiremos?",
-        "La prioridad es fabricar nuevos productos a nivel local. Con la comunidad queremos identificar restos de polietileno y polipropileno sin una vía de reciclaje local."
+        "Queremos averiguar con la comunidad qué residuos plásticos se generan con frecuencia y cuáles ya se pueden reciclar en Nuquí."
       ],
       [
         "¿Qué nos dirá la primera muestra?",
@@ -134,11 +134,11 @@
       ],
       [
         "¿Cómo mediremos el impacto?",
-        "Queremos comparar el consumo energético, las emisiones y los residuos hasta el uso del aceite con las alternativas actuales en Nuquí."
+        "Queremos comparar nuestro proceso con la forma en que hoy se manejan los residuos en Nuquí. Tendremos en cuenta el transporte, la energía, las emisiones y los residuos que se generan hasta el uso del aceite."
       ],
       [
         "¿Cómo funcionaría la planta en Nuquí?",
-        "Con socios locales queremos planificar la operación, la capacitación y el transporte de repuestos."
+        "Con nuestros aliados locales queremos definir quién operaría la planta, qué capacitación necesitaría y cómo hacer llegar los repuestos a la costa."
       ]
     ],
     "status": "Diciembre de 2026",
@@ -187,7 +187,7 @@
   ],
   "sample": [
     "Para las lanchas de Nuquí",
-    "Queremos obtener combustible para las lanchas de pesca de Nuquí. Los primeros análisis nos ayudarán a determinar qué tratamiento necesitaría el aceite.",
+    "Nuestra meta es producir combustible para las lanchas de pesca. Los primeros análisis nos ayudarán a determinar qué tratamiento necesitaría el aceite.",
     "Análisis del aceite"
   ],
   "brief": "En Karlsruhe estamos diseñando el primer prototipo. Al principio funcionará sin paneles solares. El consumo eléctrico por lote nos ayudará a dimensionar el sistema solar de Nuquí.",
@@ -196,7 +196,7 @@
   "pledge": "20.000 € comprometidos para el desarrollo",
   "scrollHint": "Desliza para continuar",
   "request": "Buscamos financiación, componentes y talleres para construir el prototipo.",
-  "requestLink": "¿Cómo apoyar a BASOLA?",
+  "requestLink": "¿Tienes preguntas sobre cómo apoyar el proyecto?",
   "fund21": {
     "heading": "Diseño de la planta",
     "tabs": [
@@ -212,8 +212,8 @@
       "El depósito permitirá tomar una muestra de aceite para el laboratorio después de cada ensayo."
     ],
     "pdf": "Ficha del proyecto",
-    "why": "¿Por qué obtener aceite del plástico?",
-    "answer": "Para una misma cantidad de plástico, compararemos el consumo de energía, las emisiones y los residuos con los métodos actuales de eliminación en Nuquí. Incluiremos el uso posterior del aceite.",
+    "why": "¿Qué impacto tendría en el ambiente?",
+    "answer": "Para una misma cantidad de plástico, ¿cómo se compara la pirólisis con el manejo actual de los residuos en Nuquí? Evaluaremos el consumo de energía, las emisiones y los residuos de cada opción, incluido el uso final del aceite.",
     "awards": [
       "2.º lugar",
       "2.º mundial",
@@ -242,7 +242,7 @@
   "donationNote": "Tu donación apoya el desarrollo del prototipo y las primeras pruebas.",
   "budget": [
     "34.000 €",
-    "ya asegurados",
+    "ya confirmados",
     "100.000–200.000 €",
     "costo total estimado",
     "Los 34.000 € incluyen los 20.000 € comprometidos por Elektrizitätswerke Schönau.",

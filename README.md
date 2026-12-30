@@ -1,6 +1,8 @@
-# BASOLA 23.4
+# BASOLA 23.6
 
-Anschrift gemäß BASOLA-Impressum und Vereinsdatenschutz. Vorstand, Register und E-Mail-Adresse des Vorstands nach dem Vereinsimpressum. Zentrale Daten in src/components/Legal.astro, Texte in src/legal.ts. Stand 30.12.2026.
+FormSubmit und direkte E-Mail verwenden basola@karlsruhe.enactus.team. Die Weiterleitung wird im Verein verwaltet. Vor Freigabe den tatsächlichen Empfang prüfen.
+
+Anschrift gemäß BASOLA-Impressum und Vereinsdatenschutz. Vorstand gemäß Registermeldung vom 30.11.2026 bei CompanyHouse. Vertretungsregelung mit aktuellem Auszug prüfen. Zentrale Daten in src/components/Legal.astro, Texte in src/legal.ts. Stand 30.12.2026.
 
 Vor Freigabe mit dem Verein prüfen
 - Erreichbarkeit an der Ludwig-Wilhelm-Straße 18 und Zuständigkeit von Emeric Hahner für BASOLA, da die öffentlichen Seiten abweichen. Datenschutzkontakt dsb@karlsruhe.enactus.team bestätigen.
@@ -18,7 +20,7 @@ Quellen
 
 Die Spendenübersicht und die vier Projektblätter beziehen ihre Finanzierungsangaben aus budget in src/i18n/*.json. Die zugesagte EWS-Förderung ist in den 34.000 € enthalten. tests/oil23.py prüft den senkrechten Ölstrom am Schlauch, mit GL16=1 auch in WebGL.
 
-Navigation und Kontakt sind in allen vier Sprachen zusammengeführt. #mitmachen bleibt als altes Sprungziel erhalten. Themen und Name sind freiwillig. Spenden führen zum BASOLA-Projekt von Enactus Karlsruhe auf betterplace (src/donation.ts). Die Bauteilansichten dienen nur der Illustration und beeinflussen weder Spendenlink noch Kontaktformular. Beim Themenwechsel bleibt die Nachricht erhalten. Vor der Veröffentlichung den Empfang im Team-Postfach testen. Die LinkedIn-Vorschau nutzt /assets/basola-share22.jpg und die in astro.config.mjs eingetragene öffentliche Domain. Die Bilddatei erscheint nur in der Linkvorschau.
+Navigation und Kontakt sind in allen vier Sprachen zusammengeführt. #mitmachen bleibt als altes Sprungziel erhalten. Themen und Name sind freiwillig. Spenden führen zum BASOLA-Projekt von Enactus Karlsruhe auf betterplace (src/donation.ts). Die Bauteilansichten dienen nur der Illustration und beeinflussen weder Spendenlink noch Kontaktformular. Beim Themenwechsel bleibt die Nachricht erhalten. Vor der Veröffentlichung den Empfang über die interne Weiterleitung testen. Die LinkedIn-Vorschau nutzt /assets/basola-share22.jpg und die in astro.config.mjs eingetragene öffentliche Domain. Die Bilddatei erscheint nur in der Linkvorschau.
 
 Unter Windows öffnet START.cmd mit Node.js 24 LTS die Vorschau. Für die Entwicklung npm ci und npm run dev verwenden. Für die Veröffentlichung den Inhalt von dist verwenden. Nach Änderungen npm run build und npm test ausführen. tests/contact22.py prüft Navigation und Formular ohne Nachrichtenversand mit Python, Playwright und Chromium.
 
@@ -30,7 +32,7 @@ Im Kontaktbereich und am Seitenende übernimmt der Browser das Scrollen. Figur, 
 
 Olbers Aussage ist ausschließlich im freiwilligen Video mit Untertiteln zu hören und zu lesen. Die Vorschau „Eine Stimme aus Ladrilleros“ zeigt ein Standbild aus dem Video. Beim Übergang zum Öl richtet sich das Glas am Auslass der Anlage aus. Der anschließende Küstenabschnitt verbindet Ladrilleros und Nuquí in einer Szene.
 
-Unter `/#foerdern` stehen die Förderansicht und das Projektblatt. Alle vier Sprachfassungen verwenden die in der Projektmeldung bestätigte Förderzusage. Es gibt keinen öffentlichen Finanzierungsstand und keine direkte Zahlung. Die Detailbilder in public/support/part*.webp sind Ansichten der Baugruppen 03_Reactor, 04_Condenser und 05_Receiver aus public/models/BASOLA-Anlage.glb. Bei Modelländerungen die drei Ansichten aktualisieren. src/brief21.ts erstellt die Projektblätter beim Build.
+Unter `/#foerdern` stehen die Förderansicht und das Projektblatt. Alle vier Sprachfassungen verwenden die in der Projektmeldung bestätigte Förderzusage. Der Finanzierungsstand ist öffentlich. Spenden werden über betterplace abgewickelt. Die Detailbilder in public/support/part*.webp sind Ansichten der Baugruppen 03_Reactor, 04_Condenser und 05_Receiver aus public/models/BASOLA-Anlage.glb. Bei Modelländerungen die drei Ansichten aktualisieren. src/brief21.ts erstellt die Projektblätter beim Build.
 
 Olbers Interview aus Ladrilleros öffnet sich über eine Schaltfläche beim Abschnitt „Warum BASOLA?“. Quelle ist IMG_5051.MP4, Ausschnitt ab 0,85 Sekunden, mit Originalton und vier Untertitelspuren. Beim Hosting .vtt als text/vtt ausliefern. Vor dem Veröffentlichen die Freigabe für Bild, Stimme und Übersetzungen bestätigen. Die folgenden älteren Versionsnotizen sind historisch.
 

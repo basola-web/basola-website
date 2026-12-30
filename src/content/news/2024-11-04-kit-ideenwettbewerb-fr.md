@@ -11,4 +11,4 @@ heroImage: "/assets/kit_gruenderschmiede_logo.png"
 
 Sous le nom de Solar Pyrolyse, nous avons obtenu la deuxième place au concours d’idées de l’Institut de technologie de Karlsruhe. Cette idée a donné naissance à BASOLA.
 
-[Résultats](https://kit-gruenderschmiede.de/gewinner-ideenwettbewerb-2024/)
+[Résultats](https://www.kit-forge.de/de/magazin/gewinner-ideenwettbewerb-2024/)

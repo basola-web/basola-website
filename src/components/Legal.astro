@@ -10,7 +10,7 @@ const {lang,privacy=false}=Astro.props as {lang:keyof typeof legal;privacy?:bool
 const t={de,en,es,fr}[lang];
 const l=legal[lang];
 const association="Enactus Karlsruhe e.V.";
-const board="Benedikt Krieger, Julia Migula, Lea Bachmann, Vinh Quang Luu";
+const board="Paul Karl Wolfgang Münch, Jonathan Hirth, Felix Schülke, Arinchayan Darmakumar";
 const address="Ludwig-Wilhelm-Straße 18";
 const city="76131 Karlsruhe";
 const office="teamvorstand@karlsruhe.enactus.team";
@@ -38,6 +38,7 @@ const intro=privacy?l.intro:l.project;
     <h2>Cloudflare Web Analytics</h2><p>{l.analytics}</p>
     <h2>{l.contact}</h2>
     <p>{l.mail} <a href={'mailto:'+project}>{project}</a></p>
+    <h3>FormSubmit</h3>
     <p>{l.form}</p>
     <p>{l.spamProtection}</p>
     <p>{l.basis}</p>
@@ -48,8 +49,6 @@ const intro=privacy?l.intro:l.project;
       <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>
       <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>
       <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">{l.dpa}</a>
-      <a href="https://formsubmit.co/privacy.pdf">FormSubmit (PDF)</a>
-      <a href="https://formsubmit.co/help">FormSubmit · FAQ</a>
     </p>
     <h2>{l.external}</h2>
     <p>{l.links}</p>
@@ -76,6 +75,7 @@ const intro=privacy?l.intro:l.project;
  :global(main.legal232) h1{font-size:clamp(28px,6.6vw,60px);line-height:1.1}
  :global(main.legal232) h2{font-size:clamp(22px,3vw,32px);line-height:1.2;margin:1.45em 0 .65em}
  address{font-style:normal}
+ :global(main.legal232) p{overflow-wrap:anywhere}
  .sources232{display:flex;flex-wrap:wrap;gap:6px 20px}
  a{text-underline-offset:.2em}
  :global(main.legal232) aside{border-left:3px solid var(--rust);padding:12px 20px;background:#10363408}

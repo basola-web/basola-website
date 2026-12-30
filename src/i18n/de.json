@@ -41,9 +41,9 @@
     "Öl auffangen"
   ],
   "how": [
-    "Was sich direkt recyceln lässt, sortieren wir aus. Für unsere Versuche wählen wir vor allem Reste aus Polyethylen und Polypropylen.",
+    "Was sich vor Ort direkt recyceln lässt, sortieren wir aus. Für die Versuche wählen wir vor allem Reste aus Polyethylen und Polypropylen.",
     "Ein Schredder schneidet die Reste in kleine Stücke. So lassen sie sich gleichmäßiger erwärmen.",
-    "Hitze spaltet die langen Molekülketten des Kunststoffs in kürzere. Das geschieht ohne Sauerstoff und heißt Pyrolyse.",
+    "Wir heizen den Reaktor elektrisch auf. Ohne Sauerstoff zerfallen die langen Molekülketten des Kunststoffs in kürzere. Das nennt man Pyrolyse.",
     "Im Kondensator kühlen die Dämpfe ab. Ein Teil davon wird flüssig und bildet das Pyrolyseöl.",
     "Aus dem Auffangtank können wir nach jedem Durchlauf eine Probe entnehmen."
   ],
@@ -86,7 +86,7 @@
   "contact": {
     "eyebrow": "Kontakt",
     "heading": "Schreib uns.",
-    "lead": "Du möchtest mitmachen, weißt aber noch nicht, wie? Schreib uns einfach. Vorerfahrung brauchst du keine.",
+    "lead": "Ob du eine Frage hast oder mitmachen möchtest, wir freuen uns über deine Nachricht. Vorerfahrung brauchst du keine.",
     "name": "Name",
     "email": "E-Mail",
     "organisation": "Organisation",
@@ -134,7 +134,7 @@
       ],
       [
         "Wie messen wir den Nutzen für die Küste?",
-        "Wir wollen prüfen, wie sich Transport, Energieverbrauch und Emissionen gegenüber der heutigen Entsorgung verändern."
+        "Wir vergleichen den geplanten Betrieb mit der heutigen Entsorgung in Nuquí. Dabei zählen auch Transportwege, Energieverbrauch, Emissionen und Rückstände bis zur Nutzung des Öls."
       ],
       [
         "Wie kann der Betrieb in Nuquí gelingen?",
@@ -212,8 +212,8 @@
       "Aus dem Behälter können wir nach jedem Versuch eine Ölprobe für das Labor entnehmen."
     ],
     "pdf": "Projektblatt",
-    "why": "Warum Öl aus Plastik?",
-    "answer": "Bei gleicher Menge Kunststoff wollen wir Energieverbrauch, Emissionen und Rückstände mit der heutigen Entsorgung in Nuquí vergleichen. Auch die spätere Nutzung des Öls zählt.",
+    "why": "Was bringt das für die Umwelt?",
+    "answer": "Für die gleiche Menge Kunststoff wollen wir zwei Wege vergleichen. Wie viel Energie braucht die heutige Entsorgung in Nuquí, wie viel die Pyrolyse? Welche Emissionen und Rückstände entstehen jeweils? Wir beziehen auch die spätere Nutzung des Öls ein.",
     "awards": [
       "2. Platz",
       "2. Platz weltweit",

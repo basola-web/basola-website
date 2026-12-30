@@ -141,7 +141,9 @@ function updateFilm(value:number){
 }
 function fallback(){
  engine=undefined;spatialOption.disabled=true;
- spatialOption.title=document.documentElement.lang==='de'?'3D benötigt WebGL 2':'WebGL 2';
+ const reason=({de:'Für die 3D-Ansicht wird WebGL 2 benötigt.',fr:'La vue 3D nécessite WebGL 2.',es:'La vista 3D requiere WebGL 2.',en:'The 3D view requires WebGL 2.'} as Record<string,string>)[document.documentElement.lang];
+ spatialOption.title=reason;
+ spatialOption.setAttribute('aria-label',reason);
  if(model.dataset.view==='3')switchView(1);
 }
 window.addEventListener('pacific-lost',fallback);

@@ -19,6 +19,9 @@ with sync_playwright() as pw:
    assert p.goto(root+path,wait_until='domcontentloaded').ok
    f=p.locator('form[action^="https://formsubmit.co/"]')
    trap=f.locator('[name="_honey"]')
+   assert p.locator('.direct202').get_attribute('href').split('?')[0]=='mailto:basola@karlsruhe.enactus.team'
+   assert p.locator('.mailAlternative').get_attribute('href').split('?')[0]=='mailto:basola@karlsruhe.enactus.team'
+   assert p.locator('.mailAlternative').is_visible() and p.evaluate('document.documentElement.scrollWidth<=innerWidth')
    assert trap.count()==1 and not trap.is_visible() and trap.get_attribute('tabindex')=='-1'
    assert not f.evaluate('el=>el.checkValidity()')
    f.locator('[name=email]').fill('test@example.invalid')

@@ -8,7 +8,7 @@ with sync_playwright() as pw:
   p.wait_for_selector('.directed',state='attached')
   if gl:p.wait_for_selector('#pacific[data-view]',timeout=60000)
   p.evaluate('document.fonts.ready')
-  p.evaluate("document.querySelector('#mitmachen').scrollIntoView({behavior:'instant'})")
+  p.evaluate("window.scrollTo({top:document.documentElement.scrollHeight-2.2*innerHeight,behavior:'instant'})")
   p.wait_for_function("document.querySelector('#operator213').getCTM()?.a>0")
   p.evaluate("""()=>{
     const crew=document.querySelector('#crew201'), nozzle=document.querySelector('#nozzle202');
