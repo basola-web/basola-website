@@ -23,7 +23,7 @@ export async function brief(lang:'de'|'en'|'es'|'fr',images:{plant:Uint8Array,lo
   }p.drawText(line,{x,y,size,font,color});return y;
  }
  draw('Enactus Karlsruhe e.V.    /    '+t.v5.status,295,790,265,10,bold,rust);
- draw(f.title,40,731,522,34,display);
+ draw(f.title,40,731,522,Math.min(34,520/display.widthOfTextAtSize(f.title,1)),display);
  draw(t.intro,40,696,516,14);
  p.drawImage(plant,{x:40,y:481,width:300,height:300*plant.height/plant.width});
  draw(t.diagram,40,470,310,10,sans,rust);
@@ -34,8 +34,8 @@ export async function brief(lang:'de'|'en'|'es'|'fr',images:{plant:Uint8Array,lo
   draw(f.awards[i],x,404,166,19,display,gold);draw(f.labels[i],x,380,163,10,bold,paper)
  });
  const budget=t.budget;
- draw(budget[0]+' '+budget[1],40,329,218,11.5,bold,ink);
- draw(budget[2]+' '+budget[3],262,329,302,11.5,bold,ink);
+ draw(budget[1]+' · '+budget[0],40,329,218,11.5,bold,ink);
+ draw(budget[3]+' · '+budget[2],262,329,302,11.5,bold,ink);
  draw(budget[4],40,312,515,10,sans,rust);
  draw(f.heading,40,277,519,22,display);
  let y=253;

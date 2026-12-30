@@ -1,6 +1,6 @@
 export const ui = {
   fr: {
-    home:"Accueil",partners:"Partenaires",more:"Voir toute l’équipe",less:"Réduire",hint:"Faites défiler ou choisissez une étape",tap:"Choisir une étape",next:"Article suivant",tab:"ouvre un nouvel onglet",close:"Fermer le menu",fund:"Financement Sonnencent",details:"Étapes clés",skip:"Aller au contenu",done:"Formulaire transmis",note:"Merci d’avoir écrit à BASOLA.",send:"Envoi en cours…",optional:"facultatif"
+    home:"Accueil",partners:"Partenaires",more:"Voir toute l’équipe",less:"Réduire",hint:"Faites défiler ou choisissez une étape",tap:"Choisir une étape",next:"Article suivant",tab:"ouvre un nouvel onglet",close:"Fermer le menu",fund:"Financement Sonnencent",details:"Étapes clés",skip:"Aller au contenu",done:"Message envoyé",note:"Merci d’avoir écrit à BASOLA.",send:"Envoi en cours…",optional:"facultatif"
   },
   de: {
     home: "Startseite",
@@ -15,7 +15,7 @@ export const ui = {
     fund: "Sonnencent-Förderung",
     details: "Meilensteine",
     skip: "Zum Inhalt",
-    done: "Formular übermittelt",
+    done: "Nachricht gesendet",
     note: "Danke für deine Nachricht an BASOLA.",
     send: "Wird gesendet …",
     optional: "optional",
@@ -33,7 +33,7 @@ export const ui = {
     fund: "Sonnencent funding",
     details: "Milestones",
     skip: "Skip to content",
-    done: "Form submitted",
+    done: "Message sent",
     note: "Thank you for contacting BASOLA.",
     send: "Sending …",
     optional: "optional",
@@ -51,7 +51,7 @@ export const ui = {
     fund: "Financiación de Sonnencent",
     details: "Hitos",
     skip: "Ir al contenido",
-    done: "Formulario enviado",
+    done: "Mensaje enviado",
     note: "Gracias por escribir a BASOLA.",
     send: "Enviando …",
     optional: "opcional",

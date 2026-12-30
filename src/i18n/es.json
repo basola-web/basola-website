@@ -7,31 +7,31 @@
     "Participar"
   ],
   "hero": [
-    "Plástico en tierra.",
-    "Combustible por mar."
+    "¿Y si los residuos plásticos",
+    "pudieran impulsar las lanchas?"
   ],
-  "intro": "En Nuquí, sacar los residuos plásticos en lancha suele salir muy caro. Por eso diseñamos una planta que aproveche la energía solar para convertirlos en aceite en la misma comunidad.",
+  "intro": "En Nuquí queremos transformar residuos plásticos en aceite con energía solar. En el laboratorio estudiaremos si ese aceite sirve para producir combustible para las lanchas de pesca.",
   "start": [
-    "Conoce la idea",
+    "¿Por qué Nuquí?",
     "Pausar",
     "Reproducir",
     "Nuquí · Pacífico colombiano",
     "Menú"
   ],
   "why": [
-    "¿Por qué BASOLA?",
-    "Cuando se va la lancha,",
-    "¿qué pasa con el plástico?"
+    "Nuquí, Colombia",
+    "¿Qué pasa con el plástico",
+    "cuando se van las lanchas?"
   ],
   "issues": [
-    "Las lanchas traen alimentos y combustible a Nuquí. Cada saco de basura ocupa espacio de carga a la vuelta.",
-    "Los residuos que no se aprovechan localmente a menudo quedan en la costa o se queman."
+    "Las lanchas llevan alimentos y combustible a Nuquí. Al regresar, queda poco espacio a bordo y sacar los residuos plásticos suele salir muy caro.",
+    "Cuando no hay forma de aprovecharlos en la comunidad, muchos de esos residuos terminan en la orilla o se queman."
   ],
-  "loc": "Aquí queremos probar la planta piloto.",
+  "loc": "Aquí queremos probar la planta con nuestros aliados locales.",
   "solution": [
     "Nuestra idea",
-    "Del plástico",
-    "al aceite."
+    "Así funcionaría",
+    "la planta"
   ],
   "steps": [
     "Separar",
@@ -41,7 +41,7 @@
     "Recoger el aceite"
   ],
   "how": [
-    "Separamos lo que ya se puede reciclar en la comunidad. Para los ensayos elegimos sobre todo restos de polietileno y polipropileno.",
+    "Separamos los materiales que ya se pueden reciclar en la comunidad. Para los ensayos usaremos sobre todo residuos de polietileno y polipropileno.",
     "Una trituradora reduce el plástico a trozos pequeños para calentarlos de forma uniforme.",
     "Calentamos el reactor con electricidad. Sin oxígeno, las largas cadenas moleculares del plástico se rompen en cadenas más cortas. Este proceso se llama pirólisis.",
     "Al enfriarse, parte de los vapores se condensa y forma un líquido llamado aceite de pirólisis.",
@@ -50,23 +50,23 @@
   "buttons": [
     "Anterior",
     "Siguiente",
-    "Tecnología en detalle",
+    "Conoce la tecnología",
     "Diseño conceptual",
     "Todas las noticias",
     "Más información"
   ],
   "progress": [
     "Avances del proyecto",
-    "Del modelo",
-    "a la costa."
+    "Estamos diseñando",
+    "el primer prototipo"
   ],
   "phases": [
     "Logrado",
     "20.000 € para el desarrollo",
     "En diciembre de 2026, Elektrizitätswerke Schönau se comprometió a financiar el desarrollo.",
     "Ahora",
-    "Del diseño al prototipo",
-    "En los primeros ensayos calentaremos el reactor con electricidad. Así podremos medir el consumo por lote sin depender del clima y calcular cuántos paneles solares harán falta en Nuquí.",
+    "Así preparamos el primer ensayo",
+    "En los primeros ensayos calentaremos el reactor con electricidad, sin paneles solares. Así podremos comparar el consumo de distintas mezclas sin depender del clima.",
     "Objetivo",
     "Planta piloto en Nuquí",
     "En Nuquí queremos probar junto con la comunidad cómo aprovechar los residuos plásticos adecuados."
@@ -78,7 +78,7 @@
   "team": {
     "label": "Enactus Karlsruhe",
     "title": "Nuestro equipo",
-    "intro": "Estudiamos en el Instituto Tecnológico de Karlsruhe (KIT). Como voluntarios de Enactus Karlsruhe diseñamos la planta y preparamos los ensayos.",
+    "intro": "Estudiamos en el Instituto Tecnológico de Karlsruhe (KIT). Somos voluntarios de Enactus Karlsruhe y trabajamos en el diseño de la planta y la preparación de los primeros ensayos.",
     "photo": "El equipo de BASOLA en el taller",
     "email": "Escribir al equipo"
   },
@@ -86,7 +86,7 @@
   "contact": {
     "eyebrow": "Contacto",
     "heading": "Escríbenos.",
-    "lead": "¿Tienes una pregunta o te gustaría participar? Nos encantará saber de ti. No necesitas experiencia previa.",
+    "lead": "¿Tienes una pregunta, una idea o ganas de sumarte al equipo? No necesitas experiencia para participar.",
     "name": "Nombre",
     "email": "Correo electrónico",
     "organisation": "Organización",
@@ -96,11 +96,11 @@
       "funding": "Apoyar",
       "joining": "Participar",
       "collaboration": "Tecnología",
-      "testing": "Laboratorio"
+      "testing": "Ensayos"
     },
     "message": "Mensaje",
     "submit": "Enviar mensaje",
-    "general": "General",
+    "general": "Consulta general",
     "placeholder": "Una pregunta, una idea o simplemente un saludo."
   },
   "news": {
@@ -118,19 +118,19 @@
     "identity": "Enactus Karlsruhe · Prototipo en diseño",
     "support": "Donar a BASOLA",
     "places": [
-      "Aquí queremos probar la planta piloto.",
-      "Aquí diseñamos el prototipo y preparamos los primeros ensayos.",
-      "Por motivos de seguridad, elegimos Nuquí en lugar de Ladrilleros para la prueba piloto."
+      "Aquí queremos probar la planta con nuestros aliados locales.",
+      "En Karlsruhe diseñamos el prototipo y preparamos los primeros ensayos.",
+      "Aquí nació BASOLA. Por razones de seguridad, elegimos Nuquí para el proyecto piloto."
     ],
     "topic": "Próximos pasos",
     "faq": [
       [
         "¿Qué plásticos elegiremos?",
-        "Queremos averiguar con la comunidad qué residuos plásticos se generan con frecuencia y cuáles ya se pueden reciclar en Nuquí."
+        "Junto con la comunidad de Nuquí, queremos identificar qué tipos de plástico se desechan con mayor frecuencia y cuáles ya se pueden reciclar en la zona."
       ],
       [
         "¿Qué nos dirá la primera muestra?",
-        "Queremos medir cuánto aceite produce cada mezcla y analizar su composición."
+        "Queremos saber cuánto aceite se obtiene por cada kilo de plástico y qué sustancias contiene el aceite de cada mezcla."
       ],
       [
         "¿Cómo mediremos el impacto?",
@@ -148,7 +148,7 @@
     "diary": [
       "Diario de desarrollo",
       "¿Cuánta electricidad necesita un lote?",
-      "Mediremos por separado el consumo eléctrico del calentamiento y el de la transformación.",
+      "Mediremos por separado la electricidad necesaria para calentar el reactor y la que se consume durante la pirólisis.",
       "Ver los ensayos"
     ],
     "caption": "Voces de la costa · Ladrilleros",
@@ -162,8 +162,8 @@
     "scene": [
       [
         "",
-        "La idea nació en Ladrilleros.",
-        "Hoy preparamos el proyecto piloto en Nuquí."
+        "¿Y si pudiéramos aprovechar",
+        "ese plástico en Nuquí?"
       ]
     ],
     "result": [
@@ -175,64 +175,64 @@
     ],
     "steps": [
       "Seleccionar los residuos plásticos",
-      "Analizar el aceite y medir el consumo de energía",
+      "Medir la producción de aceite y el consumo eléctrico",
       "Planificar la operación en Nuquí"
     ]
   },
   "milestones": [
     "Hitos",
     "Compromiso de financiación de 20.000 €",
-    "Segundo puesto mundial en iTwin4Good",
+    "Segundo lugar en la final internacional de iTwin4Good",
     "Segundo puesto en el concurso de ideas del KIT"
   ],
   "sample": [
-    "Para las lanchas de Nuquí",
-    "Nuestra meta es producir combustible para las lanchas de pesca. Los primeros análisis nos ayudarán a determinar qué tratamiento necesitaría el aceite.",
-    "Análisis del aceite"
+    "¿Qué contiene el aceite?",
+    "El aceite de pirólisis es un producto intermedio. ¿Cuánta agua contiene? ¿Cuánta energía libera al quemarse? Los análisis nos ayudarán a determinar si podemos convertirlo en combustible y cómo hacerlo.",
+    "Ver los ensayos previstos"
   ],
-  "brief": "En Karlsruhe estamos diseñando el primer prototipo. Al principio funcionará sin paneles solares. El consumo eléctrico por lote nos ayudará a dimensionar el sistema solar de Nuquí.",
-  "moreStatus": "Estado del proyecto",
+  "brief": "En Karlsruhe haremos las primeras pruebas sin paneles solares. El consumo eléctrico por lote nos ayudará a calcular cuántos paneles y qué capacidad de almacenamiento necesitaremos en Nuquí.",
+  "moreStatus": "Próximos pasos e hitos",
   "gating": "BASOLA se convierte en proyecto de Enactus",
   "pledge": "20.000 € comprometidos para el desarrollo",
   "scrollHint": "Desliza para continuar",
   "request": "Buscamos financiación, componentes y talleres para construir el prototipo.",
-  "requestLink": "¿Tienes preguntas sobre cómo apoyar el proyecto?",
+  "requestLink": "¿Quieres apoyar el proyecto?",
   "fund21": {
-    "heading": "Diseño de la planta",
+    "heading": "Así sería la planta",
     "tabs": [
-      "Planta",
+      "Vista general",
       "Reactor",
-      "Enfriador",
-      "Depósito"
+      "Condensador",
+      "Tanque"
     ],
     "texts": [
       "La planta está diseñada para procesar residuos plásticos allí donde se recogen.",
-      "Queremos medir cuánta energía se necesita para calentar el plástico en el reactor.",
-      "Estudiaremos cómo influye la temperatura de enfriamiento en la cantidad de aceite que obtenemos.",
-      "El depósito permitirá tomar una muestra de aceite para el laboratorio después de cada ensayo."
+      "¿Cuánta energía se necesita para calentar el plástico en el reactor? Lo mediremos para cada mezcla.",
+      "El condensador enfría los vapores. Queremos medir cómo influye la temperatura de enfriamiento en la cantidad de aceite que obtenemos.",
+      "El aceite se recoge en el tanque. Al final de cada ensayo podremos tomar una muestra para el laboratorio."
     ],
     "pdf": "Ficha del proyecto",
-    "why": "¿Qué impacto tendría en el ambiente?",
-    "answer": "Para una misma cantidad de plástico, ¿cómo se compara la pirólisis con el manejo actual de los residuos en Nuquí? Evaluaremos el consumo de energía, las emisiones y los residuos de cada opción, incluido el uso final del aceite.",
+    "why": "¿Cómo evaluaremos el impacto ambiental?",
+    "answer": "Compararemos la pirólisis con el manejo actual de los residuos en Nuquí para una misma cantidad de plástico. Tendremos en cuenta el transporte, la energía consumida, las emisiones y los residuos, incluido el impacto del uso del aceite.",
     "awards": [
-      "2.º lugar",
-      "2.º mundial",
+      "Segundo lugar",
+      "Segundo lugar",
       "20.000 €"
     ],
     "labels": [
       "Concurso de ideas del KIT",
-      "iTwin4Good",
+      "Final mundial de iTwin4Good",
       "Ayuda confirmada por EWS"
     ],
-    "play": "Una voz de Ladrilleros",
+    "play": "Olber habla de la basura en Ladrilleros",
     "close": "Cerrar",
     "goal": "Nuestra meta en Nuquí",
-    "title": "Del diseño al prototipo",
+    "title": "Cómo aprovechar los residuos plásticos en Nuquí",
     "backing": "Elektrizitätswerke Schönau ha confirmado su apoyo al desarrollo. Buscamos más colaboración para la fabricación y los primeros ensayos.",
     "needs": "Buscamos talleres, laboratorios que analicen el aceite y personas que financien materiales o ensayos.",
     "who": "¿Quién puede ayudar?",
     "progress": "Avances",
-    "caption": "Olber de Ladrilleros · Español con subtítulos",
+    "caption": "Olber Grueso, vecino de Ladrilleros · Subtítulos en español",
     "watch": "Ver video"
   },
   "modelNav": "Modelo 3D",
@@ -242,12 +242,12 @@
   "donationNote": "Tu donación apoya el desarrollo del prototipo y las primeras pruebas.",
   "budget": [
     "34.000 €",
-    "ya confirmados",
+    "Financiación asegurada",
     "100.000–200.000 €",
-    "costo total estimado",
-    "Los 34.000 € incluyen los 20.000 € comprometidos por Elektrizitätswerke Schönau.",
-    "El costo de la planta piloto en Nuquí dependerá en gran medida de la potencia solar y la capacidad de almacenamiento que necesitemos."
+    "Costo total estimado",
+    "Los 34.000 € incluyen los 20.000 € que Elektrizitätswerke Schönau se comprometió a aportar.",
+    "La estimación incluye el diseño, la construcción y la puesta en marcha en Nuquí. El costo dependerá sobre todo del número de paneles solares y de la capacidad de las baterías."
   ],
-  "shredDetail": "Una cinta transportadora lleva las escamas al reactor. En cada ensayo registraremos qué plásticos contiene la mezcla.",
+  "shredDetail": "Los trozos pequeños se calientan de manera más uniforme. Una banda transportadora los lleva al reactor. En cada ensayo registraremos qué plásticos contiene la mezcla.",
   "surfCredit": "Fragmento filtrado y editado en bucle"
 }

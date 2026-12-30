@@ -7,14 +7,14 @@ const { t, lang } = Astro.props as { t: any; lang: keyof typeof lab };
 const l = lab[lang];
 const backLabel={de:'Zurück',en:'Back',es:'Volver',fr:'Retour'}[lang];
 const research = {
- de:"Welche Kunststoffmischungen liefern wie viel Öl? Wie viel Strom braucht der Reaktor dabei? Für die ersten Versuche suchen wir Labore, die uns bei der Probenanalyse und den Messungen unterstützen.",
+ de:"Wie viel Öl gewinnen wir aus verschiedenen Kunststoffmischungen? Wie viel Strom braucht der Reaktor dabei? Für die ersten Versuche suchen wir Labore, die uns bei der Probenanalyse und den Messungen unterstützen.",
  en:"How much oil does each plastic mix yield, and how much electricity does the reactor use? We are looking for laboratories to help analyse samples and take measurements during the first trials.",
- fr:"Quelle quantité d’huile produit chaque mélange de plastiques et combien d’électricité consomme le réacteur ? Nous recherchons des laboratoires pour analyser les échantillons et effectuer les mesures lors des premiers essais.",
- es:"¿Cuánto aceite produce cada mezcla de plásticos y cuánta electricidad consume el reactor? Buscamos laboratorios que nos ayuden a analizar las muestras y a tomar mediciones durante los primeros ensayos."
+ fr:"Combien d’huile peut-on obtenir avec chaque mélange de plastiques ? Combien d’électricité le réacteur consomme-t-il ? Nous recherchons des laboratoires pour analyser les échantillons et effectuer les mesures lors des premiers essais.",
+ es:"¿Cuánto aceite produce cada mezcla de plásticos y cuánta electricidad consume el reactor? Buscamos laboratorios que nos ayuden a analizar las muestras y a realizar mediciones durante los primeros ensayos."
 }[lang];
 const modelNote={
- de:"Container und Rührbehälter stammen aus den Konstruktionsdaten. Der Schredder steht an der dort vorgesehenen Position. Solardach, Förderband, Heizung, Kühlereinbau und Rohrverlauf zeigen den geplanten Prozess beispielhaft. Die Flansche und der Anschluss am Sammelbehälter sind aus Beispielmodellen abgeleitet.",
- en:"The container and mixing vessel come from the engineering files. The shredder is shown in its recorded position. The solar roof, conveyor, heating, cooler placement and pipe routes illustrate the proposed process. The flanges and the receiver port are adapted from reference models.",
+ de:"Container und Rührbehälter stammen aus den Konstruktionsdaten. Der Schredder steht an der dort vorgesehenen Position. Solardach, Förderband, Heizung, die Position des Kühlers und der Verlauf der Rohre zeigen den geplanten Prozess beispielhaft. Die Flansche und der Anschluss am Sammelbehälter sind aus Beispielmodellen abgeleitet.",
+ en:"The container and mixing vessel come from the engineering files. The position of the shredder follows the design drawings. The solar roof, conveyor, heating, cooler placement and pipe routes illustrate the proposed process. The flanges and the receiver port are adapted from reference models.",
  fr:"Le conteneur et la cuve agitée proviennent des plans de conception. Le broyeur occupe la position indiquée dans ces plans. La toiture solaire, le convoyeur, le chauffage, la disposition du refroidisseur et le tracé des conduites illustrent le procédé envisagé. Les brides et le raccord du réservoir sont adaptés de modèles de référence.",
  es:"El contenedor y el tanque de agitación proceden de los archivos de diseño. La trituradora ocupa la posición indicada en ellos. El techo solar, la cinta transportadora, la calefacción, la ubicación del condensador y el recorrido de las tuberías ilustran el proceso previsto. Las bridas y la conexión del depósito se basan en modelos de referencia."
 }[lang];
@@ -216,6 +216,10 @@ const link = root + "?topic=lab#contact";
     }
     figure :global(.gasLine) {
       stroke: #ad4818;
+    }
+    @media screen and (max-width: 580px) {
+      .dossier .opening h1 {font-size:clamp(34px,10.6vw,52px);line-height:1.12}
+      .dossier .opening h1 em {font-size:1.07em}
     }
     h1 {
       font-size: clamp(52px, 5.6vw, 98px);

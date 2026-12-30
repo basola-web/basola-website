@@ -1,4 +1,4 @@
-# BASOLA 23.6
+# BASOLA 25.0 · Sprachfassung
 
 FormSubmit und direkte E-Mail verwenden basola@karlsruhe.enactus.team. Die Weiterleitung wird im Verein verwaltet. Vor Freigabe den tatsächlichen Empfang prüfen.
 

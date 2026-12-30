@@ -7,31 +7,31 @@
     "Mitmachen"
   ],
   "hero": [
-    "Plastik an Land.",
-    "Treibstoff per Boot."
+    "Was wäre, wenn Plastikmüll",
+    "Boote antreiben könnte?"
   ],
-  "intro": "In Nuquí ist der Abtransport von Plastik per Boot oft zu teuer. Wir entwickeln eine Anlage, die Plastikreste vor Ort mit Solarstrom in Öl umwandeln soll.",
+  "intro": "Wir entwickeln für Nuquí eine Anlage, die Plastikreste mit Solarstrom in Öl umwandeln soll. Im Labor wollen wir prüfen, ob sich daraus Treibstoff für Fischerboote gewinnen lässt.",
   "start": [
-    "Unsere Idee entdecken",
+    "Warum Nuquí?",
     "Pausieren",
     "Abspielen",
     "Nuquí · Kolumbiens Pazifikküste",
     "Menü"
   ],
   "why": [
-    "Warum BASOLA?",
+    "Nuquí, Kolumbien",
     "Wohin mit dem Plastik,",
     "wenn das Boot ablegt?"
   ],
   "issues": [
-    "Lebensmittel und Treibstoff kommen per Boot nach Nuquí. Auf der Rückfahrt braucht jeder Sack Müll Platz an Bord.",
+    "Boote bringen Lebensmittel und Treibstoff nach Nuquí. Auf der Rückfahrt ist der Platz knapp und der Transport von Plastikmüll teuer.",
     "Was vor Ort niemand verwerten kann, bleibt oft am Ufer liegen oder wird verbrannt."
   ],
-  "loc": "Nuquí ist der geplante Standort der Pilotanlage.",
+  "loc": "Hier möchten wir die Anlage gemeinsam mit Partnern vor Ort erproben.",
   "solution": [
     "Unsere Idee",
-    "Vom Plastikrest",
-    "zum Öl."
+    "So soll die Anlage",
+    "funktionieren."
   ],
   "steps": [
     "Sortieren",
@@ -41,7 +41,7 @@
     "Öl auffangen"
   ],
   "how": [
-    "Was sich vor Ort direkt recyceln lässt, sortieren wir aus. Für die Versuche wählen wir vor allem Reste aus Polyethylen und Polypropylen.",
+    "Was sich vor Ort recyceln lässt, kommt nicht in den Reaktor. Für die Versuche wählen wir vor allem Reste aus Polyethylen und Polypropylen.",
     "Ein Schredder schneidet die Reste in kleine Stücke. So lassen sie sich gleichmäßiger erwärmen.",
     "Wir heizen den Reaktor elektrisch auf. Ohne Sauerstoff zerfallen die langen Molekülketten des Kunststoffs in kürzere. Das nennt man Pyrolyse.",
     "Im Kondensator kühlen die Dämpfe ab. Ein Teil davon wird flüssig und bildet das Pyrolyseöl.",
@@ -56,17 +56,17 @@
     "Mehr erfahren"
   ],
   "progress": [
-    "Projektfortschritt",
-    "Vom Modell",
-    "an die Küste."
+    "Projektstand",
+    "Wir entwickeln unseren",
+    "ersten Prototyp."
   ],
   "phases": [
     "Erreicht",
     "20.000 € für die Entwicklung",
     "Im Dezember 2026 haben uns die Elektrizitätswerke Schönau die Förderung zugesagt.",
     "Jetzt",
-    "Vom Entwurf zum Prototyp",
-    "Für die ersten Versuche bekommt der Reaktor eine elektrische Heizung. So können wir den Strombedarf unabhängig vom Wetter messen und die Solaranlage für Nuquí passend auslegen.",
+    "So planen wir den ersten Versuch",
+    "Für die ersten Versuche heizen wir den Reaktor elektrisch und verzichten auf Solarmodule. So können wir die Versuche unabhängig vom Wetter durchführen und den Stromverbrauch verschiedener Mischungen vergleichen.",
     "Unser Ziel",
     "Pilotanlage in Nuquí",
     "In Nuquí wollen wir gemeinsam mit Menschen vor Ort erproben, wie sich geeignete Kunststoffreste verwerten lassen."
@@ -78,7 +78,7 @@
   "team": {
     "label": "Enactus Karlsruhe",
     "title": "Unser Team",
-    "intro": "Wir studieren am Karlsruher Institut für Technologie (KIT). Bei Enactus Karlsruhe entwickeln wir ehrenamtlich die Anlage und bereiten die Versuche vor.",
+    "intro": "Wir studieren am Karlsruher Institut für Technologie (KIT). Bei Enactus Karlsruhe arbeiten wir ehrenamtlich an den Bauplänen und den ersten Versuchen.",
     "photo": "Das BASOLA-Team in der Werkhalle",
     "email": "E-Mail ans Team"
   },
@@ -86,7 +86,7 @@
   "contact": {
     "eyebrow": "Kontakt",
     "heading": "Schreib uns.",
-    "lead": "Ob du eine Frage hast oder mitmachen möchtest, wir freuen uns über deine Nachricht. Vorerfahrung brauchst du keine.",
+    "lead": "Du hast eine Frage, eine Idee oder möchtest einfach mal reinschauen? Bei uns bist du auch ohne Vorerfahrung willkommen.",
     "name": "Name",
     "email": "E-Mail",
     "organisation": "Organisation",
@@ -96,7 +96,7 @@
       "funding": "Fördern",
       "joining": "Mitmachen",
       "collaboration": "Technik",
-      "testing": "Labor"
+      "testing": "Laborversuche"
     },
     "message": "Nachricht",
     "submit": "Nachricht senden",
@@ -118,19 +118,19 @@
     "identity": "Enactus Karlsruhe · Prototyp in Planung",
     "support": "Für BASOLA spenden",
     "places": [
-      "Nuquí ist der geplante Standort der Pilotanlage.",
-      "Hier planen wir den Prototyp und bereiten die ersten Versuche vor.",
-      "Aus Sicherheitsgründen haben wir die weitere Planung von Ladrilleros nach Nuquí verlegt."
+      "Hier möchten wir die Anlage gemeinsam mit Partnern vor Ort erproben.",
+      "In Karlsruhe entwickeln wir den Prototyp und bereiten die ersten Versuche vor.",
+      "Hier entstand die Idee zu BASOLA. Aus Sicherheitsgründen haben wir Nuquí für die Pilotanlage gewählt."
     ],
     "topic": "Was als Nächstes ansteht",
     "faq": [
       [
         "Welche Reste kommen infrage?",
-        "Gemeinsam mit der Gemeinde wollen wir klären, welche Kunststoffe regelmäßig anfallen und welche davon sich in Nuquí bereits recyceln lassen."
+        "Mit den Menschen in Nuquí wollen wir herausfinden, welche Plastikreste am häufigsten anfallen und was sich bereits vor Ort recyceln lässt."
       ],
       [
         "Was verrät uns die erste Ölprobe?",
-        "Wir wollen für jede Kunststoffmischung die Ölmenge und die Zusammensetzung der Probe bestimmen."
+        "Für jede Mischung wollen wir bestimmen, wie viel Öl aus einem Kilogramm Kunststoff entsteht und welche Stoffe das Öl enthält."
       ],
       [
         "Wie messen wir den Nutzen für die Küste?",
@@ -148,7 +148,7 @@
     "diary": [
       "Aus der Entwicklung",
       "Wie viel Strom braucht eine Charge?",
-      "Wie viel Strom das Aufheizen und die Umwandlung jeweils brauchen, messen wir getrennt.",
+      "Dabei erfassen wir getrennt, wie viel Strom wir zum Aufheizen und für die anschließende Pyrolyse benötigen.",
       "Versuche im Detail"
     ],
     "caption": "Ladrilleros · Kolumbien",
@@ -162,8 +162,8 @@
     "scene": [
       [
         "",
-        "In Ladrilleros entstand die Idee.",
-        "Heute planen wir den Einsatz in Nuquí."
+        "Wie lässt sich das Plastik",
+        "direkt in Nuquí nutzen?"
       ]
     ],
     "result": [
@@ -175,45 +175,45 @@
     ],
     "steps": [
       "Kunststoffreste auswählen",
-      "Öl und Energiebedarf prüfen",
+      "Ölausbeute und Strombedarf messen",
       "Den Betrieb in Nuquí planen"
     ]
   },
   "milestones": [
     "Meilensteine",
     "20.000 € für die Entwicklung zugesagt",
-    "2. Platz weltweit bei iTwin4Good",
+    "2. Platz im internationalen Finale von iTwin4Good",
     "2. Platz beim KIT-Ideenwettbewerb"
   ],
   "sample": [
-    "Für die Boote in Nuquí",
-    "Unser Ziel ist Treibstoff für die Fischerboote in Nuquí. Erste Laboranalysen sollen zeigen, wie wir das Öl dafür aufbereiten müssten.",
-    "Ölanalyse im Detail"
+    "Was steckt im Öl?",
+    "Pyrolyseöl ist ein Zwischenprodukt. Wie viel Wasser enthält es? Wie viel Energie liefert es beim Verbrennen? Unsere Analysen sollen zeigen, ob und wie sich das Öl zu Treibstoff verarbeiten lässt.",
+    "Geplante Laborversuche"
   ],
-  "brief": "In Karlsruhe planen wir den ersten Prototyp. Er soll zunächst ohne Solaranlage laufen. Wie viel Strom er pro Durchlauf braucht, bestimmt mit, wie groß die Solaranlage in Nuquí sein muss.",
-  "moreStatus": "Zum Projektstand",
+  "brief": "In Karlsruhe testen wir zunächst ohne Solarmodule. Der Stromverbrauch pro Durchlauf hilft uns abzuschätzen, wie groß die Solaranlage und der Batteriespeicher in Nuquí sein müssen.",
+  "moreStatus": "Nächste Schritte und Meilensteine",
   "gating": "BASOLA wird offiziell ein Projekt von Enactus",
   "pledge": "20.000 € für die Entwicklung zugesagt",
   "scrollHint": "Scrolle weiter",
   "request": "Für den Prototyp suchen wir finanzielle Unterstützung, Bauteile und Werkstätten.",
-  "requestLink": "Fragen zur Unterstützung?",
+  "requestLink": "Fragen zur Förderung?",
   "fund21": {
-    "heading": "Die Anlage im Entwurf",
+    "heading": "Die Anlage im Überblick",
     "tabs": [
-      "Anlage",
+      "Überblick",
       "Reaktor",
-      "Kühler",
-      "Behälter"
+      "Kondensator",
+      "Öltank"
     ],
     "texts": [
       "Die Anlage soll Kunststoffreste dort verarbeiten, wo sie anfallen.",
-      "Im Reaktor wollen wir messen, wie viel Energie das Erhitzen der Kunststoffreste braucht.",
-      "Am Kühler wollen wir testen, wie sich die Temperatur auf die Ölmenge auswirkt.",
-      "Aus dem Behälter können wir nach jedem Versuch eine Ölprobe für das Labor entnehmen."
+      "Wie viel Energie braucht der Reaktor, um die Kunststoffreste zu erhitzen? Das messen wir für jede Mischung.",
+      "Im Kondensator kühlen die Dämpfe ab. Wir wollen messen, wie sich die Kühltemperatur auf die Ölmenge auswirkt.",
+      "Im Tank sammeln wir das Öl. Nach jedem Versuch lässt sich daraus eine Probe fürs Labor entnehmen."
     ],
     "pdf": "Projektblatt",
-    "why": "Was bringt das für die Umwelt?",
-    "answer": "Für die gleiche Menge Kunststoff wollen wir zwei Wege vergleichen. Wie viel Energie braucht die heutige Entsorgung in Nuquí, wie viel die Pyrolyse? Welche Emissionen und Rückstände entstehen jeweils? Wir beziehen auch die spätere Nutzung des Öls ein.",
+    "why": "Wie nachhaltig ist das Verfahren?",
+    "answer": "Für die gleiche Menge Plastik vergleichen wir die Pyrolyse mit der heutigen Entsorgung in Nuquí. Wir berücksichtigen Transportwege, Energieverbrauch, Emissionen und Rückstände bis zur Nutzung des Öls.",
     "awards": [
       "2. Platz",
       "2. Platz weltweit",
@@ -224,15 +224,15 @@
       "iTwin4Good",
       "EWS-Förderung zugesagt"
     ],
-    "play": "Eine Stimme aus Ladrilleros",
+    "play": "Olber über den Müll in Ladrilleros",
     "close": "Schließen",
     "goal": "Unser Ziel für Nuquí",
-    "title": "Vom Entwurf zum Prototyp",
+    "title": "Öl aus Plastikresten in Nuquí",
     "backing": "Mit den Elektrizitätswerken Schönau haben wir einen Förderer für die Entwicklung gewonnen. Für den Bau und die ersten Versuche suchen wir weitere Unterstützung.",
     "needs": "Wir suchen Werkstätten für den Bau, Labore für die Ölanalyse und Menschen, die Material oder Versuche finanzieren.",
     "who": "Wer kann helfen?",
     "progress": "Projektstand",
-    "caption": "Olber aus Ladrilleros · Spanisch mit Untertiteln",
+    "caption": "Olber Grueso aus Ladrilleros · Spanisch mit deutschen Untertiteln",
     "watch": "Video ansehen"
   },
   "modelNav": "3D-Modell",
@@ -242,12 +242,12 @@
   "donationNote": "Deine Spende unterstützt die Arbeit am Prototyp und die ersten Versuche.",
   "budget": [
     "34.000 €",
-    "bisher gesichert",
+    "Bisher gesichert",
     "100.000–200.000 €",
-    "geschätzter Gesamtbedarf",
-    "Von den 34.000 € haben die Elektrizitätswerke Schönau 20.000 € zugesagt.",
-    "Die Spanne hängt vor allem von der Größe der Solaranlage und des Batteriespeichers in Nuquí ab."
+    "Geschätzter Gesamtbedarf",
+    "In den 34.000 € sind die 20.000 € enthalten, die uns die Elektrizitätswerke Schönau zugesagt haben.",
+    "Die Schätzung umfasst Entwicklung, Bau und Einsatz in Nuquí. Die Kosten hängen vor allem von der Größe der Solaranlage und des Batteriespeichers ab."
   ],
-  "shredDetail": "Die Flocken gelangen über ein Förderband in den Reaktor. Für jeden Versuch halten wir fest, welche Kunststoffe in der Mischung stecken.",
+  "shredDetail": "Je kleiner die Stücke, desto gleichmäßiger lassen sie sich erhitzen. Ein Förderband bringt sie in den Reaktor. Für jeden Versuch halten wir fest, welche Kunststoffe wir mischen.",
   "surfCredit": "Ausschnitt, gefiltert und als Schleife bearbeitet"
 }

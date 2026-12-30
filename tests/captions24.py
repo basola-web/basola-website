@@ -1,0 +1,15 @@
+exec(open('tests/transfer20.py').read().split('with sync_playwright')[0])
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.getenv('BASOLA_BROWSER'),args=['--disable-gpu','--disable-webgl'])
+ p=b.new_page(viewport=dict(width=320,height=568),is_mobile=True,reduced_motion='reduce',device_scale_factor=.7)
+ for l in ['fr','es','de','en']:
+  p.goto(root+('/' if l=='de' else '/'+l+'/'),wait_until='domcontentloaded')
+  p.wait_for_selector('.journey.ready',state='attached')
+  p.evaluate("document.getElementById('watch21').click()")
+  p.wait_for_function("document.querySelector('#interview21 video').currentTime>0.15")
+  p.wait_for_function("document.getElementById('captions21').textContent.length>0")
+  print(l,p.evaluate("""()=>{let e=document.querySelector('#interview21');return [e.scrollWidth-e.clientWidth, e.scrollHeight-e.clientHeight,document.querySelector('#interviewTitle21').innerText]}"""),flush=True)
+  p.screenshot(path='/tmp/i24'+l+'.jpg')
+  p.keyboard.press('Escape')
+ b.close()
+server.shutdown()

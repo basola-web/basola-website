@@ -48,7 +48,7 @@ body .goal21{bottom:calc(41px + env(safe-area-inset-bottom))}
 .home #fortschritt .support22{max-width:none;container-type:inline-size}
 .budget23{display:flex;flex-wrap:wrap;gap:12px 6%;margin:0 0 12px}
 .budget23 div{display:flex;flex-direction:column-reverse;align-items:start;gap:4px}
-.budget23 dd{margin:0;color:#ffda8b;font-size:clamp(21px,5.4cqw,38px);font-weight:600;letter-spacing:-.04em;line-height:1.2;white-space:nowrap}
+.budget23 dd{flex-shrink:0;margin:0;color:#ffda8b;font-size:clamp(21px,5.4cqw,38px);font-weight:600;letter-spacing:-.04em;line-height:1.2;white-space:nowrap}
 .budget23 dt{font-size:clamp(14px,3.2cqw,17px);line-height:1.25}
 .home #fortschritt .support22 .budgetNote23{font-size:15px;margin-bottom:12px}
 @container(max-width:425px){
@@ -56,7 +56,7 @@ body .goal21{bottom:calc(41px + env(safe-area-inset-bottom))}
  .budget23 div{flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:12px}
  .budget23 dt{text-align:right}
 }
-@container(max-width:320px){
+@container(max-width:380px){
  .budget23 div{flex-direction:column-reverse;align-items:start;gap:2px}
  .budget23 dt{text-align:left}
 }

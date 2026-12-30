@@ -25,7 +25,7 @@ const [imprint, privacy, imprintURL, privacyURL] =
           "/es/aviso-legal/",
           "/es/politica-de-privacidad/",
         ]
-      : ["Imprint", "Privacy", "/en/imprint/", "/en/privacy-policy/"];
+      : ["Legal notice", "Privacy", "/en/imprint/", "/en/privacy-policy/"];
 const u = ui[lang as keyof typeof ui];
 const page = Astro.url.pathname.replace(/\/?$/, "/");
 const article = page.match(/^\/news\/(.+)\/$/)?.[1]?.replace(/-(en|es|fr)$/, "");

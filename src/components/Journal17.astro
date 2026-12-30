@@ -35,7 +35,7 @@ const articles=await Promise.all(entries.map(async e=>({...e.data,key:e.id.repla
 <div class="history201">
 {articles.map(({key,id,date,title,Content,partner})=>
  <details class="entry17" id={key} name="diary">
-  <summary><time datetime={date}>{new Date(date).toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</time>
+  <summary><time datetime={date}>{new Date(date).toLocaleDateString(lang==='en'?'en-GB':lang,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</time>
    <span style={'view-transition-name:story-'+id}>{labels[key] ?? title}</span></summary>
   <div class="paper17">
   <Content/>

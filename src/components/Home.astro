@@ -74,7 +74,7 @@ const privacy =
           ></path><circle cx="10" cy="9" r="3"></circle></svg
         >{t.start[3]}
       </div>
-      <h1><span class="lineA">{t.hero[0]}</span>{' '}<em>{t.hero[1]}</em></h1>
+      <h1><span class="lineA">{lang==='de' ? t.hero[0].replace('Was wäre, wenn','Was\u00a0wäre,\u00a0wenn') : lang==='fr' ? t.hero[0].replace('déchets plastiques','déchets\u00a0plastiques') : t.hero[0]}</span>{' '}<em>{lang==='de' ? t.hero[1].replace('antreiben könnte','antreiben\u00a0könnte') : t.hero[1]}</em></h1>
       <p>{t.intro}</p><div class="actions"><a class="pill" href="#warum"
         >{t.start[0]}
         <span
@@ -333,7 +333,7 @@ const privacy =
   <BoatFallback />
   <span class="goal21" aria-hidden="true">{f.goal}</span>
   <dialog id="interview21" data-lenis-prevent aria-labelledby="interviewTitle21">
-    <div><p id="interviewTitle21">{f.caption.replace("Olber ", "Olber Grueso ")}</p><button autofocus type="button" aria-label={f.close}>×</button></div>
+    <div><p id="interviewTitle21">{f.caption}</p><button autofocus type="button" aria-label={f.close}>×</button></div>
     <video playsinline controls poster="/support/ladrilleros.webp" preload="none" width="960" height="540">
       <source src="/support/olber.mp4" type="video/mp4"/>
       <source src="/support/olber.webm" type="video/webm"/>
