@@ -25,17 +25,37 @@ import '../styles/arrival18.css';
  const root=document.documentElement;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const cover=document.getElementById('arrival18');
- // Do not run a second, dark overlay on internal visits.
  root.dataset.intro18='skip';
  const nav=performance.getEntriesByType('navigation')[0];
- if(reduced.matches||location.hash||location.search||scrollY||nav?.type==='back_forward'||document.hidden)return;
- try{
-  if(nav?.type!=='reload'&&sessionStorage.getItem('basola:arrival181'))return;
-  sessionStorage.setItem('basola:arrival181','1');
- }catch{}
- if(document.referrer){
-  try{if(new URL(document.referrer).origin===location.origin&&nav?.type!=='reload')return}catch{}
+ const url=new URL(location.href);
+ const returning=nav?.type==='back_forward';
+ const reload=nav?.type==='reload';
+ const internal=!!document.referrer && new URL(document.referrer).origin===location.origin;
+ // Step URLs are temporary handoffs from the lab or language switcher.
+ const handoff=url.hash==='#idee' && url.searchParams.has('step');
+ if(!returning && handoff && (reload||!internal)){
+   url.searchParams.delete('step');
+   url.hash='';
+   history.replaceState(history.state,'',url);
  }
+ if(returning||location.hash||url.searchParams.has('sent')||url.searchParams.has('topic'))return;
+ // A new visit or refresh must not restore the scroll position of a past scene.
+ if(!reload&&internal&&!handoff)return;
+ if('scrollRestoration' in history){
+   history.scrollRestoration='manual';
+   // Some browsers restore the previous offset just after pageshow.
+   let interrupted=false;
+   const cancel=()=>{interrupted=true};
+   const input=['wheel','touchstart','pointerdown','keydown','hashchange'];
+   input.forEach(type=>addEventListener(type,cancel,{capture:true,passive:true}));
+   addEventListener('pageshow',()=>requestAnimationFrame(()=>{
+    if(!interrupted&&!location.hash&&scrollY)scrollTo({top:0,behavior:'instant'});
+    input.forEach(type=>removeEventListener(type,cancel,true));
+    history.scrollRestoration='auto';
+   }),{once:true});
+ }
+ if(scrollY)scrollTo({top:0,behavior:'instant'});
+ if(reduced.matches)return;
  const events=['wheel','touchstart','pointerdown','keydown','pagehide','hashchange'];
  const finish=()=>{
   if(!root.dataset.arrival)return;

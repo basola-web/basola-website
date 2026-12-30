@@ -1,0 +1,87 @@
+import {ScrollTrigger} from 'gsap/ScrollTrigger';
+import {ramp,clip} from './direction';
+
+// Shared by the two renderers. The skiff origin is its moving waterline.
+export const samplePose={angle:0,level:5};
+const boat={x:0,y:0,beam:0,roll:0};
+let follow:(()=>void)|undefined;
+export function hull(x:number,y:number,beam=0,roll=0){Object.assign(boat,{x,y,beam,roll});follow?.()}
+
+export function pour(){
+ const get=(s:string)=>document.querySelector<SVGElement>(s)!;
+ const art=get('.dropArt'),vial=get('.vial'),liquid=get('#oilPlane20'),top=get('#oilTop20');
+ const stream=get('#stream20'),trace=get('#trace20'),glint=get('#glint20');
+ const fallback=get('.seaFallback svg');
+ const crew=get('#crew201'),cup=get('#cup201'),arm=get('#arm201'),decant=get('#decant201');
+ let progress=0,finish=0,started=-1,frame=0;
+ function animate(time:number){
+  frame=0;if(started<0)return;
+  finish=clip((time-started)/1700);paint();
+  if(finish<1)frame=requestAnimationFrame(animate);
+ }
+ function onScroll(){
+  if(progress<.35){started=-1;finish=0;cancelAnimationFrame(frame);return}
+  const arrived=document.documentElement.scrollHeight-innerHeight-scrollY<=(started<0?2:24);
+  if(arrived&&started<0){started=performance.now();frame=requestAnimationFrame(animate)}
+  if(!arrived&&started>=0){started=-1;finish=0;cancelAnimationFrame(frame)}
+  paint();
+ }
+ function paint(){
+  const p=progress;
+  // A free surface stays horizontal as the measuring glass rotates.
+  const degrees=98*ramp(p,0,.65);
+  const a=degrees*Math.PI/180,s=Math.sin(a),c=Math.cos(a);
+  const level=Math.max(5,89*s-135*c);
+  samplePose.angle=a;samplePose.level=level;
+  vial.setAttribute('transform','rotate('+degrees+' 240 212)');
+  const plane='rotate('+(-degrees)+' 240 212) translate(0 '+(level-5)+')';
+  liquid.setAttribute('transform',plane);top.setAttribute('transform',plane);
+  if(p<=.35){stream.style.opacity='0';return}
+  const r=art.getBoundingClientRect(),k=r.width/480;
+  const x=r.left+k*(240+90*c+136*s),y=r.top+k*(212+90*s-136*c);
+  const gpu=boat.x>0&&document.querySelector('#pacific[data-view]');
+  const f=fallback.getBoundingClientRect();
+  const w=document.documentElement.clientWidth,h=innerHeight;
+  const total=Math.max(1,document.documentElement.scrollHeight-h);
+  const fraction=clip(scrollY/total),arrival=ramp(fraction,.89,.971);
+  const bx=gpu?boat.x:f.left+f.width*.5,by=gpu?boat.y:f.top+f.height*.83;
+  const scale=(gpu?boat.beam:f.width*.44)/43,roll=gpu?boat.roll:0;
+  crew.setAttribute('transform',`translate(${bx} ${by}) rotate(${roll*180/Math.PI}) scale(${scale})`);
+  crew.style.opacity=String(arrival);
+  const raise=ramp(fraction,.92,.986),tip=ramp(finish,.29,.62)-ramp(finish,.76,.98);
+  const lower=ramp(finish,.75,1);
+  const cx=28+4*raise-5*tip-4*lower,cy=-15-10*raise+4*tip+10*lower;
+  cup.setAttribute('transform',`translate(${cx} ${cy}) rotate(${-114*tip})`);
+  arm.setAttribute('d',`M22 -20 L27 ${cy+4} L${cx-3} ${cy+1}`);
+  decant.setAttribute('d',`M${cx-6} ${cy+5} Q${cx-8} ${cy+7} ${cx-5} -8`);
+  decant.style.opacity=String(ramp(finish,.52,.62)*(1-ramp(finish,.7,.8)));
+  const edge=w-Math.min(22,w*.03);
+  const tx=bx+scale*(cx*Math.cos(roll)-(cy-5)*Math.sin(roll));
+  const ty=by+scale*(cx*Math.sin(roll)+(cy-5)*Math.cos(roll));
+  // Once the glass leaves the viewport, a short travelling bead stays in the margin.
+  const exit=total-scrollY;
+  const distance=clip(1-exit/Math.max(1,total-scrollY-r.top+.1*h));
+  const lead=ramp(p,.35,.76);
+  const dropY=h*(.51+.34*distance);
+  const catchUp=ramp(finish,0,.24);
+  const headY=p<1?y+(Math.max(y+4,h*.51)-y)*lead:dropY+(ty-dropY)*catchUp;
+  const detach=ramp(p,.58,.94);
+  const tailY=y+(headY-h*.115*(1-ramp(finish,.14,.29))-y)*detach;
+  const startX=x+(edge-x)*detach;
+  const endX=x+(edge-x)*ramp(p,.35,.51)+(tx-edge)*catchUp;
+  trace.setAttribute('d',`M${startX} ${tailY} Q${endX} ${tailY+3} ${endX} ${tailY+Math.max(0,(headY-tailY)*.63)} Q${endX} ${headY-4} ${endX} ${headY}`);
+  trace.setAttribute('stroke-width',String(2.4-1.1*detach));
+  trace.style.opacity=String(1-ramp(finish,.21,.29));
+  glint.setAttribute('transform',`translate(${endX} ${headY}) scale(${.29+.22*ramp(finish,.18,.27)})`);
+  glint.style.opacity=String(1-ramp(finish,.25,.35));
+  stream.style.opacity=String(clip((p-.35)*30));
+ }
+ follow=()=>{if(progress>.35)paint()};
+ window.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('resize',onScroll);
+ const trigger=ScrollTrigger.create({trigger:art,start:'center 62%',end:'center 10%',
+  onUpdate:self=>{progress=self.progress;onScroll();if(progress<=.35)paint()},onRefresh:self=>{progress=self.progress;onScroll();if(progress<=.35)paint()}});
+ paint();
+ return ()=>{trigger.kill();follow=undefined;cancelAnimationFrame(frame);started=-1;
+ window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onScroll);progress=0;paint()};
+}

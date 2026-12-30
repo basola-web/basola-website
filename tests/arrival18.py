@@ -31,14 +31,13 @@ with sync_playwright() as pw:
   if w==390:assert p.evaluate('document.querySelector("video").paused')
   print(w,events,flush=True)
   assert p.locator('.dusk16,.group16').count()==0
-  assert p.locator('#team + #contact').count()==1
+  assert p.locator('#team + #mitmachen + #contact').count()==1
   p.goto('about:blank')
   p.goto(root+path+'#team')
   assert p.evaluate('events18.length===0')
   p.goto('about:blank')
   p.goto(root+path)
-  p.wait_for_timeout(260)
-  assert p.evaluate("events18.length===0 && !document.documentElement.dataset.arrival")
+  p.wait_for_function('events18.length>=2')
   p.emulate_media(reduced_motion='reduce')
   p.goto('about:blank')
   p.goto(root+path)

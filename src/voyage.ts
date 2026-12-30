@@ -39,9 +39,9 @@ export function followMaterial(){
   const leaving=ramp(1-relative,0,.62);
   // Keep moving around the outside of the heading on narrow screens.
   const approach=ramp(1-relative,.61,1.22);
-  const fly=ramp(progress,.031,.17);
+  const fly=ramp(progress,0,.098);
   const size=Math.min(56,Math.max(32,short*.066));
-  const dissolve=belt?ramp(progress,.164,.174):ramp(1-relative,.36,.66);
+  const dissolve=belt?ramp(progress,.089,.108):ramp(1-relative,.36,.66);
   const alpha=ramp(story,-.075,.035)*(1-dissolve);
   if(alpha<.001){hide();return}
   if(!shown){carrier.hidden=false;shown=true}
@@ -55,9 +55,9 @@ export function followMaterial(){
    x=mix(x,(1+coastPoint.x)*w*.5,blend);
    y=mix(y,(1-coastPoint.y)*h*.5,blend);
   }
-  const exitX=narrow?w-mix(size*.68,16,leaving):w*(.72-.11*approach);
+  const exitX=narrow?mix(size*.75,size*.67,approach):w*(.44-.067*approach);
   x=mix(x,exitX,sail);
-  y=mix(y,h*(narrow?.48-.09*approach:.39-.12*approach),leaving);
+  y=mix(y,h*(narrow?.35-.024*approach:.51-.03*approach),leaving);
   const bob=Math.sin(clock*1.72+story*5);
   y+=bob*2.7*(1-leaving);
   let diameter=mix(size*.79,size*1.14,bay);
@@ -65,7 +65,7 @@ export function followMaterial(){
   if(belt){
    // Track a projected, moving target, not a hard-coded screen coordinate.
    x=mix(x,(1+belt.x)*w*.5,fly);
-   y=mix(y,(1-belt.y)*h*.5,fly)-Math.sin(fly*Math.PI)*h*(narrow?.036:.09);
+   y=mix(y,(1-belt.y)*h*.5,fly);
    diameter=mix(diameter,.158*unit,fly*fly);
   }
   px=x;py=y;reach=1-leaving;

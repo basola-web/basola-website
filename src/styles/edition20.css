@@ -1,0 +1,38 @@
+body.home.directed .coastScene.cinematic{height:185svh}
+.home .coastScene .statement p:last-child{font-size:clamp(29px,4.2vw,74px);line-height:1.13;text-wrap:balance;max-width:22ch;margin-inline:auto}
+.home #fortschritt .pledge20{font-weight:650;font-size:clamp(16px,1.3vw,20px);margin:1em 0 .25em}
+body.home .dropScene .vial{opacity:1}
+body.home .dropScene .dropGrid{grid-template-columns:minmax(0,1fr) clamp(120px,20vw,242px);max-width:1160px}
+body.home .dropScene .dropArt{grid-column:2;grid-row:1}
+body.home .dropScene .dropCopy{grid-column:1;grid-row:1}
+body.home .dropScene{background:linear-gradient(180deg,#0d403e,#0b3736)}
+.home #fortschritt:before{display:none}
+.home #fortschritt .wrap.block{padding-top:clamp(35px,5vw,75px)}
+#bead20{position:fixed;left:0;top:0;width:16px;height:25px;z-index:45;transform-origin:center bottom;pointer-events:none;opacity:0;filter:drop-shadow(0 1px 2px #6b400641)}
+.home .echo20{opacity:0}
+body.home .partners17.wrap{display:block;padding-block:clamp(32px,5vw,70px)}
+body.home .partners17 #partner{width:100%;margin:0;padding:0}
+@media(max-width:900px){
+ .home.previewReady #mitmachen .opportunity{display:none}
+ .home #mitmachen .option{padding-block:18px}
+ .home .coastScene .statement p:last-child{font-size:clamp(28px,7vw,46px)}
+}
+@media(max-width:620px){
+ body.home .dropScene .dropGrid{display:block}
+ body.home .dropScene .dropArt{width:clamp(90px,27vw,122px);margin:-8px -12px 0 6px}
+}
+@media(prefers-reduced-motion:reduce){#bead20{display:none}}
+.home .iris .dive14{opacity:.17}
+.home #idee #fach{padding-bottom:clamp(25px,4svh,48px)}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+ .home .openingSequence.iris #warum{padding-top:2svh}
+ .home .openingSequence.iris #warum .planet{width:min(94%,43svh)}
+}
+@media(min-width:901px){
+ .home .partners17 #partner .logos{gap:3%;flex-wrap:nowrap;align-items:center}
+ .home .partners17 #partner .logos>*{flex:1 1 11%;min-width:0;max-width:12%}
+}
+#stream20{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;opacity:0}
+#trace20{filter:drop-shadow(0 1px 1px #6b40064d)}
+body.home footer .coast-credit{padding-bottom:72px}body.home footer .coast-credit a{font-size:inherit}
+@media(prefers-reduced-motion:reduce){#stream20{display:none}}

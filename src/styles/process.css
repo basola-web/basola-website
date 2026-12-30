@@ -430,24 +430,6 @@
 .returnHeat.active {
   opacity: 1;
 }
-.showcase figcaption b {
-  display: none;
-}
-.showcase:has(.returnHeat.active) figcaption b {
-  display: inline;
-  color: var(--rust);
-}
-.showcase:has(.returnHeat.active) figcaption b:before {
-  content: "";
-  display: inline-block;
-  width: 25px;
-  border-top: 2px dashed;
-  margin-right: 8px;
-  vertical-align: middle;
-}
-.showcase:has(.returnHeat.active) figcaption span {
-  display: none;
-}
 .ready:has(.returnHeat.active) .part[data-part="4"] {
   opacity: 1;
 }

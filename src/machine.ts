@@ -91,6 +91,12 @@ export function assemble(canvas: HTMLElement,shared:ReturnType<typeof world>,par
  const cadParts=['SW_Container','SW_Sidewall','SW_Roof','SW_DoorFar','SW_DoorNear','SW_LockFar','SW_LockNear','SW_Vessel','SW_Drive','SW_Cover','SW_Fittings','SW_Adapters','SW_Flanges','SW_SightGlass','SW_TieRods','SW_Port','SW_Seal'];
  const parents=[root,front,lid,doors[0],doors[1],doors[0],doors[1],reactor,tankTop,tankTop,reactor,root,root,root,root,root,root];
  const coatings=[teal,ivory,teal,ivory,ivory,silver,silver,steel,blue,steel,silver,steel,teal,0x89dece,silver,steel,ink];
+ const housing:T.Mesh[]=[];
+ function frame(part:T.Mesh){
+  if(portable)return;
+  part.material=(part.material as T.Material).clone();
+  (part.material as T.Material).transparent=true;housing.push(part);
+ }
  const src=new DataView(solid);
  let offset=0;
  for(const [i,name] of cadParts.entries()){
@@ -109,13 +115,14 @@ export function assemble(canvas: HTMLElement,shared:ReturnType<typeof world>,par
    part.material.onBeforeCompile=finish.onBeforeCompile;
    part.material.roughness+=.022*((i%3)-1);
   }part.material.side=T.DoubleSide;
+  if(i===0||i>=3&&i<=6)frame(part);
   if(name==='SW_SightGlass'){
    Object.assign(part.material,{transparent:true,opacity:.32,depthWrite:false,roughness:.16});
   }
  }
  if(offset!==solid.byteLength)throw Error('Unexpected assembly revision');
  // Additional concept equipment, separate from the SolidWorks hull.
- box(root,0xb6c9bc,0,1.197,-1.099,5.86,2.392,.032).name='RearLiner';
+ const rear=box(root,0xb6c9bc,0,1.197,-1.099,5.86,2.392,.032);rear.name='RearLiner';frame(rear);
  box(front,ivory,0,-1.198,-.124,5.85,2.39,.025).name='FrontLiner';
  const canopy=group(lid);canopy.scale.set(.63,.67,.91);
  box(canopy,teal,0,.03,0,9.58,.1,2.64);
@@ -162,9 +169,12 @@ export function assemble(canvas: HTMLElement,shared:ReturnType<typeof world>,par
  cool.scale.setScalar(.643);cool.position.z=.405;
  oil.scale.setScalar(.63);oil.position.z=.53;
  for(const g of groups)shadow(g.position.x,.006,g.position.z,1.62,1.48);
- for(const y of [.22,.32,1.94])box(root,silver,0,y,-.983,5.75,.028,.041);
- for(const x of [-2.57,-1.05,.14,1.19,2.55])box(root,ink,x,1.13,-1.024,.062,2.26,.078);
- for(let i=0;i<25;i++)box(root,0xe9aa36,-2.7+i*.22,.009,1.061,.074,.012,.054).rotation.y=-.44;
+ for(const y of [.22,.32,1.94])frame(box(root,silver,0,y,-.983,5.75,.028,.041));
+ for(const x of [-2.57,-1.05,.14,1.19,2.55])frame(box(root,ink,x,1.13,-1.024,.062,2.26,.078));
+ for(let i=0;i<25;i++){
+  const stripe=box(root,0xe9aa36,-2.7+i*.22,.009,1.061,.074,.012,.054);
+  stripe.rotation.y=-.44;frame(stripe);
+ }
  for(const x of [-.65,.65])box(sort,teal,x,.19,0,.1,.08,1.08);
  for(let i=0;i<6;i++)cyl(sort,silver,-.74+i*.286,.78,.681,.043,.039).rotation.x=Math.PI/2;
  // Belt with individual rollers and sorted fragments.
@@ -307,6 +317,13 @@ export function assemble(canvas: HTMLElement,shared:ReturnType<typeof world>,par
  cyl(valve,silver,0,0,-.24,.058,.47).rotation.x=Math.PI/2;
  mesh(valve,new T.TorusGeometry(.124,.021,8,24),copper,0,0,0);
  for(const a of [0,Math.PI/3,Math.PI*2/3])box(valve,copper,0,0,0,.23,.022,.022).rotation.z=a;
+ // Sampling spout, downstream of the handwheel.
+ cyl(valve,silver,0,0,.145,.052,.29).rotation.x=Math.PI/2;
+ cyl(valve,silver,0,-.097,.29,.052,.24);
+ cyl(valve,copper,0,-.205,.29,.067,.042);
+ const spout=cyl(valve,ink,0,-.23,.29,.042,.012);
+ const tap=new T.Object3D();tap.position.y=-.5;spout.add(tap);
+ scene.userData.tap=tap;
  box(cool,teal,0,.424,.29,1.12,.166,.099,.02);
  label(cool,'04',0,.424,.346,.225,.124);
  label(oil,'05',0,.19,.56,.27,.14,'#153f39');
@@ -382,14 +399,14 @@ export function assemble(canvas: HTMLElement,shared:ReturnType<typeof world>,par
  const smooth=(x:number)=>T.MathUtils.smoothstep(x,0,1);
  const frames=[
   // progress, target x, target y, width, yaw, elevation
-  [0,0,1.34,8.35,-.53,.39],[.085,-.37,1.32,8.1,-.38,.32],
+  [0,0,1.34,8.35,-.53,.39],[.084,-.87,1.16,7.9,-.94,.18],[.121,-1.34,.99,6.62,-1.05,.22],
   [.164,-1.72,.64,3.55,-.565,.99],[.206,-1.73,.63,2.81,-.43,.88],
   [.262,-1.71,1.05,2.65,-.32,.52],[.322,-1.62,.95,3.12,-.19,.47],
   [.41,-.49,1.03,4.9,.27,.39],[.5,.25,.79,3.22,.38,.285],
   [.6,1.08,1.17,3.48,.055,.34],[.69,1.56,.81,2.74,-.21,.257],
   [.775,2.31,1.32,1.19,-.12,.14],
-  [.855,2.39,.86,2.67,-.22,.2],[.93,1.26,1.05,5.63,-.43,.34],
-  [1,0,1.34,8.35,-.53,.39]
+  [.855,2.39,.86,2.67,-.22,.2],[.93,1.54,.9,4.52,-.19,.21],
+  [1,.06,1.12,8.12,-.21,.23]
  ];
  // Monotone cubic motion. Adjacent keyframes share velocity, including
  // when the user reverses direction. Keep the end poses stationary.
@@ -408,10 +425,16 @@ export function assemble(canvas: HTMLElement,shared:ReturnType<typeof world>,par
   const detail=smooth((p-.685)/.09)*(1-smooth((p-.775)/.091));
   const liquid=smooth((p-.695)/.089);
   levelTube.scale.y=.118*Math.max(.001,liquid);levelTube.position.x=2.267+.059*liquid;
-  const close=smooth((p-.855)/.145);
+  // Keep the sample valve visible until the camera leaves the plant.
+  const close=0;
+  const opacity=1-smooth((p-.137)/.065)*(1-smooth((p-.874)/.116));
+  for(const part of housing){
+   part.visible=opacity>.001;
+   (part.material as T.Material).opacity=opacity;
+  }
   lightX.value=scene.position.x-3.8+7.6*(smooth(p/.13)-close);
-  const opening=smooth((p-.016)/.105)*(1-close);
-  const reveal=smooth((p-.04)/.122)*(1-close);
+  const opening=smooth(p/.08);
+  const reveal=smooth((p-.119)/.062);
   for(let i=0;i<2;i++)doors[i].rotation.y=(i?1:-1)*opening*1.47;
   front.scale.y=Math.max(.001,1-opening);front.visible=opening<.999;
   nameplate.material.opacity=1-smooth(opening/.22);
@@ -471,7 +494,12 @@ export function assemble(canvas: HTMLElement,shared:ReturnType<typeof world>,par
   const dFeed=feedTime*(.58+feedLength+drop)-.58;
   const point=materialPath.point;
   materialPath.progress=p;
-  if(dFeed<0){
+  if(p<.167&&!portable){
+   // The end doors hinge at x=-2.974. Cross the opening only once both are clear.
+   const entry=smooth((p-.076)/.091);
+   point.set(-3.68+1.947*entry,1.24-.705*entry,-.24-.72*entry);
+   focusChip.rotation.set(-Math.PI/2+.63*(1-entry),0,.87*(1-entry));
+  }else if(dFeed<0){
    point.set(-1.733,.535-.013*smooth(feedTime*7),-.38+dFeed);
    focusChip.rotation.set(-Math.PI/2,0,0);
   }else if(dFeed<=feedLength){
@@ -483,10 +511,10 @@ export function assemble(canvas: HTMLElement,shared:ReturnType<typeof world>,par
    point.set(-1.733,1.17-(dFeed-feedLength),.899);
    focusChip.rotation.set(0,0,0);
   }
-  focusChip.visible=!portable&&p>.164&&p<.331;
+  focusChip.visible=!portable&&p>.089&&p<.331;
   if(focusChip.visible){
    focusChip.position.copy(point);
-   focusChip.material.opacity=smooth((p-.164)/.01)*(1-smooth((p-.314)/.017));
+   focusChip.material.opacity=smooth((p-.089)/.019)*(1-smooth((p-.314)/.017));
    const inside=smooth((dFeed+.28)/.25);
    focusChip.scale.setScalar(.158-.045*inside);
    focusChip.scale.z*=1+1.15*inside;

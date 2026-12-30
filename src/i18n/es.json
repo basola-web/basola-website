@@ -10,7 +10,7 @@
     "Plástico en tierra.",
     "Combustible por mar."
   ],
-  "intro": "Somos un equipo de estudiantes de Karlsruhe. Junto con socios en Colombia diseñamos una planta que aproveche la energía solar para obtener aceite de residuos plásticos.",
+  "intro": "Con nuestros socios en Colombia diseñamos una planta que utilizará energía solar para transformar residuos plásticos en aceite en la propia comunidad.",
   "start": [
     "Conoce la idea",
     "Pausar",
@@ -38,14 +38,14 @@
     "Triturar",
     "Calentar",
     "Enfriar",
-    "Analizar"
+    "Recoger el aceite"
   ],
   "how": [
     "Elegimos plásticos aptos que son difíciles de reciclar localmente en nuevos productos.",
     "Una trituradora reduce el plástico a trozos pequeños para calentarlos de forma uniforme.",
     "Calentamos el reactor con electricidad. Sin oxígeno, las largas cadenas moleculares del plástico se rompen en cadenas más cortas. Este proceso se llama pirólisis.",
     "Al enfriarse, parte de los vapores se condensa y forma un líquido llamado aceite de pirólisis.",
-    "¿Se podrá producir combustible para lanchas? Queremos analizar el aceite en el laboratorio para saber qué tratamiento necesita."
+    "El aceite se acumula en un tanque del que podemos tomar una muestra en cada ensayo."
   ],
   "buttons": [
     "Anterior",
@@ -83,16 +83,16 @@
     "Financiar",
     "Apoya la compra de materiales, la fabricación o un análisis de aceite.",
     "Unirme al equipo",
-    "Ayuda en Karlsruhe con el diseño, la traducción o la comunicación del proyecto.",
+    "Diseñar piezas, traducir o colaborar en la web.",
     "Aportar experiencia técnica",
-    "Revisa el diseño o ayúdanos a planificar la fabricación de componentes.",
+    "Revisar el diseño o fabricar piezas.",
     "Investigar en el laboratorio",
-    "Analiza muestras de aceite, mide el consumo energético o diseña un ensayo con nosotros."
+    "Analizar muestras de aceite o medir el consumo de energía."
   ],
   "team": {
     "label": "Enactus Karlsruhe",
     "title": "Nuestro equipo",
-    "intro": "En BASOLA trabajamos de forma voluntaria. Estudiamos química e ingeniería química, mecánica, eléctrica e industrial.",
+    "intro": "Estudiamos en el KIT y colaboramos como voluntarios en BASOLA a través de Enactus Karlsruhe.",
     "photo": "El equipo de BASOLA en el taller"
   },
   "notice": "Envío mediante FormSubmit. Privacidad",
@@ -119,18 +119,17 @@
     "title": "Actualidad",
     "prev": "Artículo anterior",
     "next": "Artículo siguiente",
-    "back": "Volver a los hitos",
+    "back": "Volver al proyecto",
     "more": "Más novedades",
     "read": "Leer artículo"
   },
-  "diagram": "Planta solar · Concepto",
-  "gasLabel": "Calor del gas de proceso",
+  "diagram": "Planta BASOLA · Diseño",
   "labNav": "Tecnología",
   "v5": {
     "identity": "Enactus Karlsruhe · Prototipo en diseño",
     "support": "Apoyar a BASOLA",
     "places": [
-      "En Nuquí trabajamos con Plástico Precioso. Aquí queremos probar la planta piloto.",
+      "Aquí queremos probar la planta piloto.",
       "Aquí nuestro equipo de estudiantes desarrolla el modelo de la planta y prepara los primeros ensayos.",
       "La idea de BASOLA nació en Ladrilleros. Por motivos de seguridad trasladamos la planificación del proyecto piloto a Nuquí."
     ],
@@ -160,7 +159,7 @@
       "¿Qué medición o pregunta de investigación le interesa a tu laboratorio?"
     ],
     "status": "Diciembre de 2026",
-    "roles": "BASOLA es un proyecto de Enactus Karlsruhe.",
+    "roles": "Estamos planificando la operación piloto en Nuquí con Plástico Precioso.",
     "archive": "Nuestra historia",
     "explore": "Explorar la planta",
     "diary": [
@@ -179,9 +178,9 @@
     ],
     "scene": [
       [
-        "Nuquí",
-        "Transportar pequeñas cantidades resulta caro.",
-        "Por eso diseñamos una planta pequeña para Nuquí."
+        "",
+        "La idea nació en Ladrilleros.",
+        "Hoy preparamos el proyecto piloto en Nuquí."
       ]
     ],
     "result": [
@@ -197,16 +196,21 @@
       "Planificar la operación en Nuquí"
     ]
   },
-  "need": "Para el primer prototipo buscamos talleres, laboratorios y personas con experiencia en el procesamiento de plásticos.",
+  "need": "Todo el mundo es bienvenido, incluso sin experiencia.",
   "milestones": [
     "Hitos",
-    "Compromiso de financiación de Elektrizitätswerke Schönau",
+    "Compromiso de financiación de 20.000 €",
     "Segundo puesto mundial en iTwin4Good",
     "Segundo puesto en el concurso de ideas del KIT"
   ],
   "sample": [
-    "¿Qué contiene",
-    "una gota de aceite?",
-    "Queremos medir cuánta agua contienen las primeras muestras y con qué facilidad fluye el aceite. Ambos factores influyen en su tratamiento posterior."
-  ]
+    "¿Podemos obtener combustible para lanchas?",
+    "En el laboratorio queremos averiguar si es posible refinar el aceite para este uso y cómo hacerlo.",
+    "Análisis del aceite"
+  ],
+  "brief": "Estamos preparando la construcción de un prototipo con calefacción eléctrica. El consumo por ensayo nos ayudará a calcular el tamaño de la instalación solar para Nuquí.",
+  "moreStatus": "Estado del proyecto",
+  "gating": "BASOLA se convierte en proyecto de Enactus",
+  "pledge": "20.000 € comprometidos para el desarrollo",
+  "scrollHint": "Desliza para continuar"
 }

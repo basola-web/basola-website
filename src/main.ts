@@ -1,3 +1,4 @@
+import {hull} from './pour20';
 import './map181';
 import './surf17';
 import "./process";
@@ -22,19 +23,13 @@ video.addEventListener("pause", update);
 const connection=(navigator as Navigator & {connection?:{saveData?:boolean,effectiveType?:string}}).connection;
 let wantsVideo=!motion.matches&&!connection?.saveData&&!['slow-2g','2g'].includes(connection?.effectiveType||'');
 update();
-let inView=false;
-let opening=!!document.documentElement.dataset.arrival;
-// Buffer without compositing a moving video underneath the expanding mask.
-if(opening){
- if(wantsVideo)video.preload='auto';
- window.addEventListener('basola-arrived',()=>{
-  opening=false;
-  requestAnimationFrame(syncVideo);
- },{once:true});
-}
+// Decode while the intro still covers the hero. Keep the poster until a frame is ready.
+let inView=!!document.documentElement.dataset.arrival;
+video.muted=true;
+if(inView&&wantsVideo&&!document.hidden)play();
 
 function syncVideo(){
- if(!opening && wantsVideo && inView && !document.hidden)play();
+ if(wantsVideo && inView && !document.hidden){if(video.paused)play()}
  else video.pause();
 }
 film.onclick=()=>{wantsVideo=video.paused;syncVideo()};
@@ -126,39 +121,17 @@ afterOpening.then(()=>{if(!motion.matches) import('./world').then(m=>m.world()).
 const offers=Array.from(document.querySelectorAll<HTMLAnchorElement>('#mitmachen .option'));
 const previews=Array.from(document.querySelectorAll<HTMLElement>('.opportunity img,.opportunity svg'));
 if(offers.length===4&&previews.length===4){
- const section=document.getElementById('mitmachen')!;
- const small=matchMedia('(max-width:900px)');
- let current=0,pending=0,active=false;
+ let current=0;
  function select(i:number){
   offers.forEach((a,j)=>a.classList.toggle('chosen14',i===j));
   if(current===i)return;
   previews[current].removeAttribute('data-active');
   previews[i].setAttribute('data-active','yes');current=i;
  }
- function follow(){
-  pending=0;
-  if(!small.matches||!active||section.contains(document.activeElement))return;
-  let best=Infinity,index=0;
-  offers.forEach((a,i)=>{
-   const b=a.getBoundingClientRect(),gap=Math.abs(b.top+b.height*.5-innerHeight*.59);
-   if(gap<best){best=gap;index=i}
-  });
-  select(index);
- }
- function tick(){if(active&&small.matches&&!pending)pending=requestAnimationFrame(follow)}
  offers.forEach((link,i)=>{
-  const frame=document.createElement('span');
-  frame.className='mobileStill';
-  frame.setAttribute('aria-hidden','true');
-  frame.append((previews[i].closest('picture')||previews[i]).cloneNode(true));
-  link.querySelector('span')!.prepend(frame);
   link.addEventListener('focus',()=>select(i));
   link.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')select(i)});
  });
- const watch=new IntersectionObserver(([entry])=>{active=entry.isIntersecting;tick()});
- watch.observe(section);
- window.addEventListener('scroll',tick,{passive:true});
- window.addEventListener('resize',tick);
  document.body.classList.add('previewReady');
 }
 
@@ -171,8 +144,12 @@ function backup(){
   boatFrame=0;
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const fraction=Math.min(1,Math.max(0,scrollY/max));
+  const growth=Math.max(0,Math.min(1,(fraction-.883)/.092));
+  const size=Math.max(34,Math.min(62,innerWidth*.047));
+  rescue.style.width=(size+growth*(Math.max(96,Math.min(122,innerWidth*.249))-size))+'px';
   const run=document.documentElement.clientWidth-rescue.getBoundingClientRect().width;
   rescue.style.transform='translateX('+run*fraction+'px)';
+  hull(0,0);
  });
 }
 for(const type of ['scroll','resize','pageshow','pacific-lost'])window.addEventListener(type,backup,{passive:true});
@@ -180,13 +157,51 @@ motion.addEventListener('change',backup);
 new ResizeObserver(backup).observe(document.body);
 backup();
 
+// Preserve bookmarks to the former home-page questions.
+if(location.hash==='#fragen')location.replace(location.pathname+'news/#fragen');
 // Direct links can finish loading before the interactive scene is attached.
 if(location.hash==='#idee'&&location.search.includes('step=')){
  const n=Number(new URLSearchParams(location.search).get('step'));
  const restore=()=>requestAnimationFrame(()=>{
-  if(location.hash==='#idee'&&Number.isInteger(n)&&n>=1&&n<=5)
+  if(location.hash==='#idee'&&Number.isInteger(n)&&n>=1&&n<=5){
+    const url=new URL(location.href);
+    url.searchParams.delete('step');
+    url.hash='';
+    history.replaceState(history.state,'',url);
     document.querySelectorAll<HTMLButtonElement>('.controls button')[n-1]?.click();
+  }
  });
  if(document.readyState==='complete')restore();
  else addEventListener('pageshow',restore,{once:true});
 }
+
+// The portrait is also visible without a pinned scroll scene (landscape phones).
+const portraitButton=document.querySelector<HTMLButtonElement>('.olberPortrait')!;
+const portrait=portraitButton.querySelector('video')!;
+const dataSaver=(navigator as Navigator & {connection?:{saveData?:boolean}}).connection?.saveData;
+let onScreen=false, userPaused=false, requested=false;
+portrait.muted=true;
+function portraitState(){
+ const playing=!portrait.paused;
+ portraitButton.toggleAttribute('data-active',playing);
+ portraitButton.setAttribute('aria-label',(playing?portraitButton.dataset.pause:portraitButton.dataset.play)+' · Olber Grueso');
+}
+function syncPortrait(){
+ if(document.hidden||!onScreen||userPaused||(!requested&&(motion.matches||dataSaver))){
+  portrait.pause();
+ }else portrait.play().catch(portraitState);
+}
+portrait.addEventListener('playing',()=>{portrait.classList.add('playing');portraitState()});
+portrait.addEventListener('pause',portraitState);
+portraitButton.onclick=()=>{
+ requested=true;
+ onScreen=true;
+ userPaused=!portrait.paused;
+ syncPortrait();
+};
+new IntersectionObserver(([entry])=>{
+ onScreen=entry.isIntersecting&&entry.intersectionRatio>=.4;
+ syncPortrait();
+},{threshold:[0,.4]}).observe(portraitButton);
+document.addEventListener('visibilitychange',syncPortrait);
+motion.addEventListener('change',()=>{requested=false;syncPortrait()});

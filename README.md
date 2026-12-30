@@ -1,4 +1,43 @@
-# BASOLA 19.0
+# BASOLA 20.1
+
+Die Kamera folgt dem Kunststoffstück durch die Stirntür zum Förderband. Für die Nahansichten wird die Containerhülle ausgeblendet. Die letzte Szene startet automatisch am unteren Seitenrand. Die Figur fängt dort den Tropfen auf. Der Vorgang illustriert ein Entwicklungsziel. Die Laborseite führt mit dem Pfeil zur vorherigen internen Seite zurück. Bei Direkteinstieg öffnet der Pfeil die Startseite der gewählten Sprache.
+
+## Start
+
+Unter Windows die ZIP vollständig in einen neuen Ordner entpacken. Mit Node.js 24 LTS öffnet START.cmd die fertige Vorschau aus dist im Browser. Dafür ist keine Paketinstallation nötig. Alternativ im Projektordner `node Vorschau.mjs` ausführen und die angezeigte Adresse öffnen.
+
+Für die Entwicklung `npm ci`, dann `npm run dev` verwenden. Unter Windows erledigt ENTWICKLUNG.cmd die Einrichtung beim ersten Start. Nach Änderungen aktualisiert `npm run build` den Ordner dist einschließlich der vier PDF-Dateien.
+
+## Inhalt und Animation
+
+Die vier Sprachversionen verwenden src/i18n. Die Pilotanlage ist geplant. Die Eignung des Öls für Bootsmotoren ist offen. Der Lichtverlauf zum Boot veranschaulicht diese Frage. Die Förderzusage stammt aus der Meldung vom 11. Dezember 2026.
+
+- src/machine.ts und src/world.ts liefern die Position des modellierten Probenventils. Die Darstellung ist schematisch und ergänzt den vorhandenen Entwurf. Die separat angebotene GLB-Datei bleibt unverändert.
+- src/transfer20.ts führt den Tropfen zum Glas. src/pour20.ts steuert Glas, Flüssigkeitsspiegel und Lichtspur. Mit aktivierter Bewegungsreduktion bleibt das Glas stehen.
+- Die Website braucht für die interaktive 3D-Ansicht WebGL 2. Andernfalls bleiben die 2D-Zeichnung, Karte und das kleine Boot nutzbar.
+
+## Prüfen
+
+Nach dem Build prüft `npm test` die statischen Seiten, Links, PDF-Dateien und Modelldaten. Für die optionalen Browsertests werden Python, Playwright und Chromium benötigt. BASOLA_BROWSER kann auf eine lokale Chromium-Installation zeigen.
+
+- `python tests/browser.py` prüft die Navigation und Bedienelemente ohne Nachrichten zu senden.
+- `python tests/transfer20.py` prüft die Positionen am Auslass und im Glas.
+- `python tests/pour20.py` prüft das Kippen des Glases und die Übergabe an das Boot.
+- Für die beiden letzten Tests aktiviert die Umgebungsvariable GL16=1 den WebGL-Test mit Software-Rendering.
+
+Die folgenden Versionsnotizen und ältere nummerierte Prüfskripte beschreiben frühere Fassungen. Einige dort erwähnte Abschnitte wurden inzwischen zusammengeführt oder entfernt.
+
+# BASOLA 19.2
+
+Das Bootsvideo läuft bereits unter dem Intro an. Die Ölprobe begleitet den Übergang von der Anlage zu den Projektzielen ohne zusätzliche Scrollpause. Alle Themen auf der Technikseite verwenden dieselbe Spalte.
+
+## BASOLA 19.1
+
+Beim Neustart öffnet sich die Startseite mit dem Intro. Der Rücksprung vom Technikbereich gilt einmalig. Die Modellbeschriftung bleibt bei allen Schritten gleich. Die Küstenszene enthält keine Mengenannahme.
+
+Das Plastikfragment endet am Förderband. Der Menüpunkt Aktuelles bündelt Projektstand, nächste Schritte und alle vier Meldungen. Olbers stummes Porträt lässt sich per Tipp starten und pausieren.
+
+## BASOLA 19.0
 
 Die Küstenszene besteht aus dem Zitat und der Begründung für die kleine Anlage. Die Ziele folgen auf die Ölprobe. Drei Meilensteine führen zum vollständigen Archiv. Nach dem Team folgen die Möglichkeiten zur Mitarbeit und das Formular.
 

@@ -20,7 +20,7 @@ with sync_playwright() as pw:
   p.goto(root+path+'#warum')
   p.wait_for_selector('.directed',state='attached',timeout=12000)
   p.evaluate('document.fonts.ready')
-  print(w,p.evaluate("""()=>[document.documentElement.scrollHeight/innerHeight,...['.coastScene','.dropScene','#news'].map(s=>document.querySelector(s).offsetHeight/innerHeight)]"""),flush=True)
+  print(w,p.evaluate("""()=>[document.documentElement.scrollHeight/innerHeight,...['.coastScene','.dropScene','#fortschritt'].map(s=>document.querySelector(s).offsetHeight/innerHeight)]"""),flush=True)
   def at(s,tag,progress=0):
    p.evaluate('''([s,k])=>{const el=document.querySelector(s);scrollTo({top:scrollY+el.getBoundingClientRect().top+k*(el.offsetHeight-innerHeight),behavior:'instant'})}''',[s,progress])
    p.wait_for_timeout(275)
@@ -31,7 +31,7 @@ with sync_playwright() as pw:
    for k in [.2,.535,.76,.2]:
     at('.coastScene',str(k),k)
     assert p.evaluate("""()=>{let [a,b]=document.querySelectorAll('.coastFrames .frame');return (+getComputedStyle(a).opacity + +getComputedStyle(b).opacity)>.95 && (Math.min(+getComputedStyle(a).opacity,+getComputedStyle(b).opacity)<.05||a.getBoundingClientRect().bottom<=b.getBoundingClientRect().top)}"""),(w,k)
-  for s in ['.openingSequence','.dropScene','.horizons','#news','#team','#mitmachen','#contact']:at(s,s[1:])
+  for s in ['.openingSequence','.dropScene','.horizons','#fortschritt','#team','#mitmachen','#contact']:at(s,s[1:])
   p.close()
   print('OK',w,errors,flush=True)
  assert not errors,errors

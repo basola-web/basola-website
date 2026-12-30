@@ -17,7 +17,7 @@ function setup(){
   autoRaf:false,lerp:.1,smoothWheel:true,syncTouch:false,
   stopInertiaOnNavigate:true,
   prevent:el=>el.matches('select,textarea,[data-lenis-prevent],.open nav'),
-  virtualScroll:({event})=>!event.ctrlKey&&!event.shiftKey
+  virtualScroll:({event})=>Number.isFinite(event.deltaY)&&!event.ctrlKey&&!event.shiftKey
  }):undefined;
  if(scroller){
   scroller.on('scroll',ScrollTrigger.update);
@@ -57,7 +57,7 @@ if(!document.body.classList.contains('home')){
    gsap.fromTo(row,{'--trace':0},{'--trace':1,ease:'none',scrollTrigger:{
     trigger:row,start:'top 92%',end:'top 58%',scrub:true}});
   }
-  for(const node of document.querySelectorAll('main h2:not(.experiments h2),main .story,main .methods details,main .gallery img')){
+  for(const node of document.querySelectorAll('main h2:not(.experiments h2),main .story,main .gallery img')){
    gsap.fromTo(node,{y:22,opacity:.76},{y:0,opacity:1,scrollTrigger:{trigger:node,start:'top bottom',end:'top 78%',scrub:true}});
   }
  });

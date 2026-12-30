@@ -36,16 +36,21 @@ with sync_playwright() as pw:
     assert p.evaluate('document.activeElement.closest("nav")!==null')
     p.keyboard.press('Escape')
     p.tap('#toggle')
-    p.tap('nav a[href$="#news"]')
-    p.wait_for_url(root+loc+'#news')
-    assert p.get_attribute('#toggle','aria-expanded')=='false'
-   p.locator('.story').first.click()
+    p.tap('nav a[href$="/news/"]')
+   else:
+    p.locator('.status191').click()
+   p.wait_for_url(root+loc+'news/')
+   for faq in p.locator('.questions details').all():
+    faq.locator('summary').click()
+    assert faq.locator('p').first.is_visible()
+   p.locator('.entry17 summary').first.click()
    p.wait_for_selector('.entry17[open] .endLinks')
+   p.wait_for_function("location.hash.includes('sonnencent')")
    assert 'sonnencent' in p.url
    assert all('sonnencent' in e for e in p.locator('.languages a').evaluate_all('els=>els.map(e=>e.href)'))
    p.locator('.endLinks a').first.click()
-   p.wait_for_url(root+loc+'#news')
-   p.wait_for_function("Math.abs(document.getElementById('news').getBoundingClientRect().top)<80")
+   p.wait_for_url(root+loc+'#fortschritt')
+   p.wait_for_function("Math.abs(document.getElementById('fortschritt').getBoundingClientRect().top)<80")
    if w<=760:
     assert p.locator('.people figure:visible').count()==6
     p.click('.allPeople')
@@ -67,7 +72,7 @@ with sync_playwright() as pw:
     assert p.locator('.chapter').nth(i).is_visible()
    p.locator('.controls button').nth(3).click()
    assert p.locator('.returnHeat.active').count()==1
-   assert p.locator('.showcase figcaption b').is_visible()
+   assert p.locator('.showcase figcaption span').is_visible() and not p.locator('.showcase figcaption b').count()
    p.click('.labEntry')
    p.wait_for_url(root+loc+'lab/')
    assert p.locator('.row').count()==3
@@ -83,14 +88,13 @@ with sync_playwright() as pw:
     el.locator('summary').click()
     assert el.locator('p').is_visible()
    p.locator('.return').last.click()
-   p.wait_for_url(root+loc+'?step=4#idee')
-   p.wait_for_selector('.returnHeat.active',state='attached')
+   p.wait_for_url(root+loc)
+   p.wait_for_selector('.journey.ready',state='attached')
    p.click('.labEntry')
    p.locator('.labContact').first.click()
    p.wait_for_url(root+loc+'?topic=lab#contact')
    p.wait_for_function('document.querySelector("form select").value==="testing"')
-   assert p.locator('#news .story').count()==3
-   assert p.locator('#news .story:visible').count()==3
+   assert p.locator('.status191').count()==1
    for a in p.locator('.option').all():
     a.click()
     assert p.input_value('form select')==a.get_attribute('data-key')

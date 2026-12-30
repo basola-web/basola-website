@@ -1,7 +1,7 @@
 ---
 import "../styles/compact182.css";
 import BoatFallback from "./BoatFallback.astro";
-import Horizons from "./Horizons.astro";
+
 import Drop from "./Drop.astro";
 import "../styles/current.css";
 import "../styles/v5.css";
@@ -18,23 +18,18 @@ import Coast from "./Coast.astro";
 import { ui } from "../labels";
 import "../styles/sea17.css";
 import "../styles/edition19.css";
+import "../styles/edition20.css";
 import container from "../assets/Containersolution_basola.png";
 import Base from "../layouts/BaseLayout.astro";
 import Team from "./Team.astro";
-import News from "./News.astro";
+
 import Partners from "./Partners.astro";
 import Voice from "./Voice.astro";
 const { lang, t } = Astro.props;
 const u = ui[lang as keyof typeof ui];
 const v=t.v5;
 const lab=(lang==="de"?"/":"/"+lang+"/")+"lab/";
-const titles = {
- de:['Projekttagebuch','Von Karlsruhe bis an die Pazifikküste.'],
- en:['Project journal','From Karlsruhe to the Pacific coast.'],
- es:['Diario del proyecto','De Karlsruhe a la costa del Pacífico.'],
- fr:['Journal du projet','De Karlsruhe à la côte Pacifique.']
-}[lang as 'de'|'en'|'es'|'fr'];
-const steps=[[v.faq[0][1]],[v.faq[1][1],v.diary[2]],[v.faq[3][1],v.faq[2][1]]];
+const journal=(lang==='de'?'/':'/'+lang+'/')+'news/';
 const sound={de:['Meeresrauschen','Ton aus'],en:['Ocean sounds','Mute'],es:['Sonido del mar','Silenciar'],fr:['Bruit des vagues','Couper le son']}[lang as 'de'|'en'|'es'|'fr'];
 const c = t.contact;
 const categories = Object.keys(c.categories);
@@ -74,7 +69,7 @@ const privacy =
         >{t.start[3]}
       </div>
       <h1><span class="lineA">{t.hero[0]}</span>{' '}<em>{t.hero[1]}</em></h1>
-      <p>{t.intro}</p><div class="actions"><a class="pill" href="#idee"
+      <p>{t.intro}</p><div class="actions"><a class="pill" href="#warum"
         >{t.start[0]}
         <span
           ><svg
@@ -109,7 +104,7 @@ const privacy =
             ></path></svg
           ></span
         >
-        {t.why[0]}</a
+        {t.scrollHint}</a
       ><button id="surf17" hidden aria-pressed="false" aria-label={sound[0]} title={sound[0]}>
        <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/><path d="M3 3l18 18"/></svg>
       </button><button
@@ -143,50 +138,19 @@ const privacy =
     <Coast t={t} />
   </section>
   </div>
-  <Voice lang={lang} caption={v.caption} scene={v.scene} />
+  <Voice controls={t.start} lang={lang} caption={v.caption} scene={v.scene} />
   <Process t={t} lang={lang} />
   <Drop lang={lang} sample={t.sample} />
-  <Horizons impact={t.impact} />
-  <section id="fortschritt">
+
+  <section id="fortschritt"><span id="news" aria-hidden="true"></span>
     <div class="wrap block">
-      <p class="label">03 &nbsp; / &nbsp; {t.progress[0]} · {v.status}</p>
+      <p class="label">03 &nbsp; / &nbsp; {t.progress[0]}</p>
       <div class="split">
         <div>
           <h2>{t.progress[1]} <em>{t.progress[2]}</em></h2>
-          <ol data-in>
-            {
-              [0, 3, 6].map((i) => (
-                <li>
-                  <>
-                    <small>{t.phases[i]}</small>
-                    <h3>{t.phases[i + 1]}</h3>
-                    <p>{t.phases[i + 2]}</p>
-
-                    {i === 6 && (
-                      <div id="fragen" class="questions">
-                        <h4>{v.topic}</h4>
-                        {steps.map((texts,k)=>
-                          <details name="nextsteps">
-                            <summary><span>{v.steps[k]}</span></summary>
-                            {texts.map(text=><p>{text}</p>)}
-                            {k===1 && <a class="labLink" href={lab+"#tests"}>{v.diary[3]} →</a>}
-                          </details>
-                        )}
-                      </div>
-                    )}
-                    {i === 3 && (
-                      <a
-                        class="labLink"
-                        href={(lang === "de" ? "/" : "/" + lang + "/") + "lab/"}
-                      >
-                        {t.buttons[2]} →
-                      </a>
-                    )}
-                  </>
-                </li>
-              ))
-            }
-          </ol>
+          <p class="brief191">{t.brief}</p>
+          <p class="pledge20">{t.pledge}</p>
+          <a class="status191" href={journal}>{t.moreStatus} <LinkArrow /></a>
         </div>
         <figure class="plan" data-in>
           <span class="planCoast"><img src="/assets/harbour.webp" loading="lazy" alt=""/></span>
@@ -202,28 +166,16 @@ const privacy =
             />
             <img class="draft16" alt="" src="/assets/drawing16.webp" loading="lazy"/>
           </div><figcaption>{t.buttons[3]} &nbsp; / &nbsp; BASOLA</figcaption>
-          <a class="explore" href="#idee">{v.explore} ↑</a>
         </figure>
       </div>
     </div>
   </section>
-  <section id="news" class="journal17">
-    <div class="wrap entries17">
-      <h2>{t.milestones[0]}</h2>
-      <News lang={lang} labels={t.milestones} more={t.buttons[4]}/>
-    </div>
-  </section>
-  <div class="partners17 wrap"><div class="crossing16"><p>{titles[1]}</p>
-    <svg aria-hidden="true" viewBox="0 0 900 106" fill="none" stroke="currentColor">
-     <path pathLength="1" d="M10 80C200 78 235 -38 452 35S722 97 890 39"/>
-     <circle cx="10" cy="80" r="6"/><circle cx="890" cy="39" r="6"/>
-    </svg><div><span>Karlsruhe</span><span>Nuquí</span></div></div>
-  <Partners roles={v.roles} lang={lang} /></div>
+  <div class="partners17 wrap">  <Partners roles={v.roles} lang={lang} /></div>
   <Team t={t.team} lang={lang} />
   <section class="wrap block" id="mitmachen">
     <div class="split">
       <div data-in>
-        <p class="label">04 &nbsp; / &nbsp; {t.nav[4]}</p><h2>
+        <p class="label">05 &nbsp; / &nbsp; {t.nav[4]}</p><h2>
           {t.join[0]}{' '}
           <em>{t.join[1]}</em>
         </h2>

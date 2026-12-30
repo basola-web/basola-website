@@ -118,9 +118,6 @@ points.forEach((point,i)=>point.onclick=()=>buttons[i].click());
 stage.querySelector('figure')!.addEventListener('keydown',e=>{
  if(e.key==='Escape'){manual=true;switchView(1);choice.focus()}
 });
-document.querySelector('.explore')?.addEventListener('click',()=>switchView(engine?3:1));
-
-// Render on demand. A short burst runs the rollers after a change of step.
 const canvas=model.querySelector<HTMLElement>('.spatial')!;
 const dial=model.querySelector<HTMLInputElement>('.turntable input')!;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');

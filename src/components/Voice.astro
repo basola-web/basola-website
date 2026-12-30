@@ -4,7 +4,7 @@ import background from "../assets/coast/village.webp";
 import beach from "../assets/coast/beach.webp";
 import dusk from "../assets/coast/dusk.webp";
 import olber from "../assets/Olber.png";
-const { lang, caption, scene } = Astro.props as { scene:string[][]; caption:string; lang: "de" | "en" | "es" | "fr" };
+const { lang, caption, scene, controls } = Astro.props as { controls:string[]; scene:string[][]; caption:string; lang: "de" | "en" | "es" | "fr" };
 const [quote, role] = {
   de: [
     "„Mit einer Anlage zur Umwandlung von Plastikmüll in Kraftstoff könnte unsere Gemeinschaft das Müllproblem in den Küstenregionen und den Gemeinden lösen.“",
@@ -35,12 +35,15 @@ const [quote, role] = {
        <p class="label">{caption}</p>
        <blockquote>{quote}</blockquote>
        <figcaption>
-        <div class="olberPortrait"><Image src={olber} width={176} height={176} alt="" loading="lazy" /><video muted playsinline preload="none" aria-hidden="true" data-src="/assets/olber-portrait.mp4"></video></div>
+        <button type="button" class="olberPortrait" aria-label={controls[2]+" · Olber Grueso"} data-play={controls[2]} data-pause={controls[1]}><Image src={olber} width={176} height={176} alt="" loading="lazy" /><video muted playsinline loop preload="none" aria-hidden="true">
+         <source src="/assets/olber-portrait.webm" type="video/webm"/>
+         <source src="/assets/olber-portrait.mp4" type="video/mp4"/>
+        </video><span class="clipControl" aria-hidden="true"></span></button>
         <div>Olber Grueso<span>{role}</span></div>
        </figcaption>
       </figure>}
       <div class="frame statement">
-       <p class="label">{place}</p>
+       {place && <p class="label">{place}</p>}
        <p>{lead} <em>{accent}</em></p>
       </div>
     </Fragment>)}

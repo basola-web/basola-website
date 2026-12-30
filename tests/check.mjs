@@ -127,15 +127,19 @@ assert(gltf.animations[0].channels.some(c=>c.target.path==='scale'&&gltf.nodes[c
 console.log('Reference geometry, liquid animation and single home progress indicator OK');
 for (const base of ['/', '/en/', '/es/', '/fr/']) {
  const page = pages.get(base);
- const ordered = ['id="warum"', 'class="coastScene"', 'id="idee"', 'class="dropScene"', 'class="horizons"', 'id="fortschritt"', 'id="news"', 'id="partner"', 'id="team"', 'id="mitmachen"', 'id="contact"'];
+ const ordered = ['id="warum"', 'class="coastScene"', 'id="idee"', 'class="dropScene"',  'id="fortschritt"', 'id="news"', 'id="partner"', 'id="team"', 'id="mitmachen"', 'id="contact"'];
  let last=-1;
  for(const marker of ordered){
   const pos=page.indexOf(marker);
   assert(pos>last,base+marker);
   last=pos;
  }
+ assert(page.includes('id="bead20"') && page.includes('id="tap20"'));
+ assert(!page.includes('class="horizons"') && !page.includes('class="crossing16"'));
+ assert(page.includes('class="pledge20"') && page.includes('class="planet"'));
  assert.equal((page.match(/class="frame /g)||[]).length,2);
- assert.equal((page.match(/class="story"/g)||[]).length,3);
+ assert(!page.includes('name="nextsteps"')&&!page.includes('class="story"'));
+ assert.equal((pages.get(base+'news/').match(/name="nextsteps"/g)||[]).length,3);
  assert.equal((pages.get(base+'news/').match(/class="entry17"/g)||[]).length,4);
  assert(!page.includes('class="resultLink"'));
 }

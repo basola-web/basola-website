@@ -50,7 +50,7 @@
 @media(max-width:760px){.home .hero{background-position:72% center}}
 .home .hero video{opacity:0}
 .home .hero video.hasFrame181{opacity:1}
-@media(prefers-reduced-motion:no-preference){.home .hero video{transition:opacity .48s ease-out}}
+@media(prefers-reduced-motion:no-preference){.home .hero video{transition:opacity .18s ease-out}}
 
 /* Give the first frame the same dimensions and lighting as the sticky scene. */
 @media(prefers-reduced-motion:no-preference) and (min-height:630px){

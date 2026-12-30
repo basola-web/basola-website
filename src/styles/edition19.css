@@ -1,4 +1,4 @@
-.home.directed .coastScene.cinematic{height:266svh}
+.home.directed .coastScene.cinematic{height:185svh}
 .home.directed .exposure:before{background:#0b3736}
 .home .exposure{background:#0b3736}
 .home .exposure .reel{mask-image:linear-gradient(transparent,#000 17%,#000 82%,transparent)}
@@ -21,3 +21,26 @@
  #news .dates19 .story b{grid-column:3}
 }
 .home.directed .dropScene.held16{min-height:130svh}
+.home #fortschritt{position:relative}
+.home #fortschritt .split{align-items:center}
+.home #fortschritt .plan{position:relative;top:auto}
+.home #fortschritt .brief191{font-size:clamp(17px,1.42vw,24px);line-height:1.6;max-width:45ch;margin-block:1.3em}
+.home #fortschritt .status191{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:700;color:#ffda8b}
+.status191:hover{text-decoration:underline;text-underline-offset:5px}
+.home #fortschritt:after{display:block;content:'';position:absolute;inset:auto 0 -1px;height:min(3svh,32px);pointer-events:none;background:var(--paper);clip-path:ellipse(84% 98% at var(--tide-x,50%) 100%)}
+/* A short bridge between the process and its intended use. */
+.home .dropScene .dropGrid{
+ min-height:0;position:relative;display:grid;grid-template-columns:clamp(110px,17vw,235px) minmax(0,1fr);
+ max-width:1020px;gap:clamp(12px,3vw,54px);align-items:center;padding:clamp(58px,8svh,90px) 0 clamp(26px,4svh,52px)
+}
+.home .dropScene .dropArt{display:block;width:100%;margin:0}
+.home .dropScene .dropCopy{max-width:62ch}
+.home .dropScene .dropCopy h2{font-size:clamp(23px,2.4vw,36px);line-height:1.16;letter-spacing:-.035em;text-wrap:pretty}
+.home .dropScene .dropCopy .assay{margin:.65em 0 .25em;max-width:58ch;line-height:1.52}
+.home .dropScene .dropCopy a{border:0;color:#ffda8b}
+.home .dropScene .dropCopy a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:620px){
+ .home .dropScene .dropGrid{display:block;padding:48px 0 24px}
+ .home .dropScene .dropArt{width:85px;float:right;margin:0 -8px 4px 8px}
+ .home .dropScene .dropCopy .assay{font-size:16px}
+}

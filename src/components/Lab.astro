@@ -5,6 +5,13 @@ import Plant from "./Plant.astro";
 import { lab } from "../lab";
 const { t, lang } = Astro.props as { t: any; lang: keyof typeof lab };
 const l = lab[lang];
+const backLabel={de:'Zurück',en:'Back',es:'Volver',fr:'Retour'}[lang];
+const research = {
+ de:"Welche Kunststoffmischungen liefern wie viel Öl? Wie viel Strom braucht der Reaktor dabei? Für die ersten Versuche suchen wir Labore, die uns bei der Probenanalyse und den Messungen unterstützen.",
+ en:"How much oil does each plastic mix yield, and how much electricity does the reactor use? We are looking for laboratories to help analyse samples and take measurements during the first trials.",
+ fr:"Quelle quantité d’huile produit chaque mélange de plastiques et combien d’électricité consomme le réacteur ? Nous recherchons des laboratoires pour analyser les échantillons et effectuer les mesures lors des premiers essais.",
+ es:"¿Cuánto aceite produce cada mezcla de plásticos y cuánta electricidad consume el reactor? Buscamos laboratorios que nos ayuden a analizar las muestras y a tomar mediciones durante los primeros ensayos."
+}[lang];
 const modelNote={
  de:"Container und Rührbehälter stammen aus den Konstruktionsdaten. Der Schredder steht an der dort vorgesehenen Position. Solardach, Förderband, Heizung, Kühlereinbau und Rohrverlauf zeigen den geplanten Prozess beispielhaft. Die Flansche und der Anschluss am Sammelbehälter sind aus Beispielmodellen abgeleitet.",
  en:"The container and mixing vessel come from the engineering files. The shredder is shown in its recorded position. The solar roof, conveyor, heating, cooler placement and pipe routes illustrate the proposed process. The flanges and the receiver port are adapted from reference models.",
@@ -16,10 +23,10 @@ const root = lang === "de" ? "/" : "/" + lang + "/";
 const link = root + "?topic=lab#contact";
 ---
 
-<Base t={t} lang={lang} title={t.buttons[2] + " – BASOLA"} description={l.lead}>
+<Base t={t} lang={lang} title={t.buttons[2] + " – BASOLA"} description={research}>
   <article class="wrap dossier">
     <div class="paper imprint">BASOLA / {l.status}</div><div class="tools">
-      <a class="return" href={root + "?step=4#idee"}>← {l.back}</a><a
+      <a class="return" href={root} aria-label={backLabel} title={backLabel}><svg aria-hidden="true" width="31" height="24" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M29 12H3m9-9-9 9 9 9"/></svg></a><a
         class="pdfDownload"
         href={"/downloads/BASOLA-" + lang.toUpperCase() + ".pdf"}
         download
@@ -30,7 +37,7 @@ const link = root + "?topic=lab#contact";
     <div class="opening">
       <div>
         <p class="label">{l.tag}</p><h1>{l.title} <em>{l.accent}</em></h1>
-        <p class="lead">{l.lead}</p><a class="pill labContact" href={link}
+        <p class="lead">{research}</p><a class="pill labContact" href={link}
           >{l.action}<LinkArrow /></a
         >
       </div>
@@ -78,6 +85,7 @@ const link = root + "?topic=lab#contact";
     </section>
     <section class="methods">
       <h2>{l.method}</h2>
+      <div class="methodList">
       {
         l.sections.map(([title, copy]) => (
           <details>
@@ -88,6 +96,7 @@ const link = root + "?topic=lab#contact";
           </details>
         ))
       }
+      </div>
       <div class="paper">
         {
           l.sections.map(([title, copy]) => (
@@ -107,9 +116,22 @@ const link = root + "?topic=lab#contact";
       >
       <p class="paper">BASOLA · basola.de · basola@karlsruhe.enactus.team</p>
     </section>
-    <a class="return" href={root + "?step=4#idee"}>← {l.back}</a>
+    <a class="return" href={root} aria-label={backLabel} title={backLabel}><svg aria-hidden="true" width="31" height="24" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M29 12H3m9-9-9 9 9 9"/></svg></a>
   </article>
+  <script>
+    const previous=document.referrer && new URL(document.referrer);
+    if(previous && previous.origin===location.origin && history.length>1){
+      document.querySelectorAll<HTMLAnchorElement>('.return').forEach(link=>{
+        link.addEventListener('click',event=>{
+          if(event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+          event.preventDefault();history.back();
+        });
+      });
+    }
+  </script>
   <style>
+    a.return{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:44px;margin-left:-7px}
+    a.return:hover{color:var(--ink)}
     .pdfDownload {
       display: inline-flex;
       align-items: center;
@@ -223,7 +245,15 @@ const link = root + "?topic=lab#contact";
       row-gap: 0;
     }
     .methods h2 {
-      grid-row: span 5;
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .methodList {
+      grid-column: 2;
+      min-width: 0;
+    }
+    .methods details p {
+      margin-inline: 0;
     }
     dl,
     dd,

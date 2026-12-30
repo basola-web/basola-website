@@ -1,5 +1,6 @@
 import {followMaterial} from './voyage';
 import {lightAt,shot,travelOf} from './direction';
+import {hull} from './pour20';
 import {sample} from './sample';
 import {fragments} from './fragments';
 import {coastland} from './coastland';
@@ -87,9 +88,26 @@ function createWorld(){
    }`
  }));
  sea.frustumCulled=false;sea.renderOrder=99;scene.add(sea);
+ // Feather only the technical close-ups, before drawing the water.
+ const fadeScene=new T.Scene(),fadeLens=new T.Camera();
+ const bounds=new T.Vector4();
+ const feather=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+  transparent:true,depthTest:false,depthWrite:false,uniforms:{bounds:{value:bounds}},
+  blending:T.CustomBlending,blendSrc:T.ZeroFactor,blendDst:T.OneMinusSrcAlphaFactor,
+  vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader:`uniform vec4 bounds;
+   void main(){
+    vec2 st=(gl_FragCoord.xy-bounds.xy)/bounds.zw;
+    vec2 edge=min(st,1.-st);
+    float keep=smoothstep(.0,.095,edge.x)*smoothstep(.0,.15,edge.y);
+    gl_FragColor=vec4(0.,0.,0.,1.-keep);
+   }`
+ }));
+ feather.frustumCulled=false;fadeScene.add(feather);
+ const tip20=new T.Vector3(),tapFrame=new Event('tapframe');
  const planet=get('.planet'),model=get('.spatial'),coast=get('.coastScene'),journey=get('.journey'),contact=get('#contact');
  const hero=get('.hero');
- const voice=get('.voice');
+ const voice=get('.voice'), stage=get('.journey .stage');
  const drawFragments=fragments(compact);
  const drawSample=compact?null:sample();
  const sampleMode=matchMedia('(min-width:850px) and (pointer:fine)');
@@ -116,9 +134,9 @@ function createWorld(){
    }
   }else if(delta>=.25)slowFrames=0;
   last=now;dirty=false;
-  if(w!==innerWidth||h!==innerHeight){
-   if(w&&w!==innerWidth)budget=compact?680000:1850000;
-   w=innerWidth;h=innerHeight;
+  if(w!==document.documentElement.clientWidth||h!==innerHeight){
+   if(w&&w!==document.documentElement.clientWidth)budget=compact?680000:1850000;
+   w=document.documentElement.clientWidth;h=innerHeight;
    renderer.setPixelRatio(Math.min(devicePixelRatio,compact?1.15:1.35,Math.sqrt(budget/(w*h))));
    renderer.setSize(w,h,false);
   }
@@ -177,7 +195,7 @@ function createWorld(){
   }
   // Sample the same wave terms as the grid for heave and pitch.
   const fraction=clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-h),0,1);
-  const beam=clamp(w*.024,10,31);
+  const beam=mix(clamp(w*.024,10,31),clamp(w*.119,46,59),ease(fraction,.883,.975));
   // Keep the entire hull in view even as the boat pitches.
   const inset=(beam*1.07+1)/w;
   const bow=u.bow.value=mix(inset,1-inset,fraction>.93?.93+.07*(1-Math.pow((1-fraction)/.07,1.25)):fraction);
@@ -197,6 +215,7 @@ function createWorld(){
   launch.quaternion.copy(camera.quaternion);
   launch.rotateZ(clamp(Math.atan2(.24*h*depth*(level(bow+beam/w)-level(bow-beam/w)),2*beam),-.19,.19));
   launch.scale.setScalar(beam*scale);
+  hull(bow*w,h-lift,beam,-launch.rotation.z);
   launch.visible=false;
   sea.visible=!reduce.matches;
   renderer.clear();
@@ -235,6 +254,16 @@ function createWorld(){
     renderer.setScissor(box.left,h-box.bottom,seam,box.height);
    }
    if(solid>0)renderer.render(scene,camera);
+   if(showPlant&&plant.userData.tap){
+    const ratio=renderer.getPixelRatio();
+    bounds.set(box.left*ratio,(h-box.bottom)*ratio,box.width*ratio,box.height*ratio);
+    renderer.render(fadeScene,fadeLens);
+    const p=plant.userData.tap.getWorldPosition(tip20).project(camera);
+    const surface=canvas.getBoundingClientRect();
+    model.dataset.tapX=String(surface.left+(p.x+1)*surface.width/2-b.left);
+    model.dataset.tapY=String(surface.top+(1-p.y)*surface.height/2-b.top);
+    model.dispatchEvent(tapFrame);
+   }
    scene.environment=null;
    renderer.shadowMap.enabled=false;
    renderer.setScissorTest(false);
@@ -250,11 +279,13 @@ function createWorld(){
    drawFragments(renderer,w,h,scrollY/hero.offsetHeight,a,u.clock.value);
   }
   // The coast duration can change independently of the conveyor handoff.
-  if(story>-.08&&rect.bottom>0&&!reduce.matches){
+  // A disappearing canvas must not reset the flake to the start of its flight.
+  const passedBelt=rect.top<=-.108*Math.max(1,rect.height-stage.offsetHeight);
+  if(story>-.08&&!passedBelt&&!reduce.matches){
    const path=plant.userData.materialPath;
-   const follow=path&&b.width>0&&!journey.classList.contains('short');
-   const p=follow&&showPlant?path.progress:0;
-   if(follow&&showPlant){
+   const follow=path&&showPlant&&!journey.classList.contains('short');
+   const p=follow?path.progress:0;
+   if(follow){
     camera.updateMatrixWorld();
     landing.copy(path.point).add(plant.position).project(camera);
    }
@@ -288,6 +319,7 @@ function createWorld(){
  document.addEventListener('visibilitychange',refresh);reduce.addEventListener('change',refresh);
  new ResizeObserver(refresh).observe(get('main'));
  canvas.addEventListener('webglcontextlost',()=>{
+  follower.hide();
   follower.hide();
   coast.classList.remove('inlet');
   document.body.classList.remove('sampleReady');off=true;canvas.remove();

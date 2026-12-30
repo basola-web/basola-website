@@ -10,7 +10,7 @@
     "Du plastique à terre.",
     "Du carburant par bateau."
   ],
-  "intro": "Nous sommes une équipe étudiante de Karlsruhe. Avec nos partenaires en Colombie, nous concevons une installation qui utilisera l’énergie solaire pour extraire de l’huile de déchets plastiques.",
+  "intro": "Avec nos partenaires en Colombie, nous concevons une installation solaire pour transformer les déchets plastiques en huile sur place.",
   "start": [
     "Découvrir le projet",
     "Pause",
@@ -38,14 +38,14 @@
     "Broyer",
     "Chauffer",
     "Refroidir",
-    "Analyser"
+    "Recueillir l’huile"
   ],
   "how": [
     "Nous sélectionnons des plastiques difficiles à recycler localement en nouveaux produits.",
     "Un broyeur réduit les déchets en petits fragments pour que la chaleur se répartisse mieux.",
     "Nous chauffons le réacteur à l’électricité. En l’absence d’oxygène, les longues chaînes moléculaires du plastique se scindent en chaînes plus courtes. C’est la pyrolyse.",
     "En refroidissant, une partie des vapeurs se condense en un liquide appelé huile de pyrolyse.",
-    "Quels traitements permettraient d’obtenir du carburant pour les bateaux ? Pour le savoir, nous prévoyons d’analyser l’huile en laboratoire."
+    "L’huile s’accumule dans un réservoir où nous pouvons prélever un échantillon à chaque essai."
   ],
   "buttons": [
     "Retour",
@@ -83,16 +83,16 @@
     "Financer le projet",
     "Financer du matériel, la fabrication ou une analyse d’huile.",
     "Rejoindre l’équipe",
-    "Concevoir à Karlsruhe, traduire en espagnol ou raconter le projet.",
+    "Concevoir des pièces, traduire ou contribuer au site.",
     "Apporter une expertise",
-    "Examiner les plans ou préparer la fabrication de pièces avec nous.",
+    "Vérifier la conception ou fabriquer des pièces.",
     "Participer aux essais",
-    "Analyser des échantillons, mesurer les besoins énergétiques ou concevoir une série d’essais."
+    "Analyser des échantillons ou mesurer la consommation d’énergie."
   ],
   "team": {
     "label": "Enactus Karlsruhe",
     "title": "Notre équipe",
-    "intro": "Nous travaillons bénévolement pour BASOLA. Notre équipe réunit des étudiants en chimie, en génie chimique, mécanique, électrique et industriel.",
+    "intro": "Nous étudions au KIT et travaillons bénévolement sur BASOLA au sein d’Enactus Karlsruhe.",
     "photo": "L’équipe BASOLA dans l’atelier"
   },
   "notice": "Envoi via FormSubmit. Politique de confidentialité",
@@ -119,18 +119,17 @@
     "title": "Actualités",
     "prev": "Article précédent",
     "next": "Article suivant",
-    "back": "Retour aux étapes clés",
+    "back": "Retour au projet",
     "more": "Autres nouvelles",
     "read": "Lire l’article"
   },
-  "diagram": "Projet d’unité solaire",
-  "gasLabel": "Chaleur du gaz de procédé",
+  "diagram": "Installation BASOLA · Projet",
   "labNav": "Technique",
   "v5": {
     "identity": "Enactus Karlsruhe · Prototype à l’étude",
     "support": "Soutenir BASOLA",
     "places": [
-      "À Nuquí, nous travaillons avec Plástico Precioso. C’est ici que nous souhaitons tester notre installation pilote.",
+      "Nous souhaitons tester notre installation pilote ici.",
       "Notre équipe étudiante y développe le modèle et prépare les premiers essais.",
       "L’idée de BASOLA est née à Ladrilleros. Pour des raisons de sécurité, nous avons poursuivi la préparation du projet à Nuquí."
     ],
@@ -160,7 +159,7 @@
       "Quelle mesure ou question intéresse votre laboratoire ?"
     ],
     "status": "Décembre 2026",
-    "roles": "BASOLA est un projet d’Enactus Karlsruhe.",
+    "roles": "Nous préparons les essais à Nuquí avec Plástico Precioso.",
     "archive": "Notre histoire",
     "explore": "Explorer l’installation",
     "diary": [
@@ -179,9 +178,9 @@
     ],
     "scene": [
       [
-        "Nuquí",
-        "Transporter de petites quantités coûte cher.",
-        "D’où l’idée d’une petite unité sur place."
+        "",
+        "L’idée est née à Ladrilleros.",
+        "Nous préparons le projet pilote à Nuquí."
       ]
     ],
     "result": [
@@ -197,16 +196,21 @@
       "Préparer l’exploitation à Nuquí"
     ]
   },
-  "need": "Pour le premier prototype, nous cherchons des ateliers, des laboratoires et des personnes ayant de l’expérience en plasturgie.",
+  "need": "Tout le monde est bienvenu, même sans expérience.",
   "milestones": [
     "Étapes clés",
-    "Engagement financier des Elektrizitätswerke Schönau",
+    "20 000 € promis pour le développement",
     "Deuxième place mondiale à iTwin4Good",
     "Deuxième prix au concours d’idées du KIT"
   ],
   "sample": [
-    "Que contient",
-    "une goutte d’huile ?",
-    "Nous voulons mesurer la teneur en eau des premiers échantillons et la fluidité de l’huile. Ces deux propriétés orienteront le choix du traitement."
-  ]
+    "Peut-on en faire du carburant pour bateaux ?",
+    "Les analyses en laboratoire nous aideront à déterminer si l’huile peut être raffinée pour cet usage et comment.",
+    "Analyse de l’huile"
+  ],
+  "brief": "Nous préparons la construction d’un prototype à chauffage électrique. La consommation mesurée à chaque essai nous aidera à dimensionner l’installation solaire pour Nuquí.",
+  "moreStatus": "Suivre le projet",
+  "gating": "BASOLA devient un projet Enactus",
+  "pledge": "20 000 € promis pour le développement",
+  "scrollHint": "Faire défiler"
 }

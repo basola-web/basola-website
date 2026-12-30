@@ -13,6 +13,7 @@ import { afterOpening } from './afterOpening';
  const places=[[77.27,5.71],[-8.4,49.01],[77.36,3.93]];
  let index=0, selected=false;
 
+ map.style.opacity='1';
  let spin:((t:number)=>void)|undefined;
  let previous=-1;
  const loadWorld=new IntersectionObserver(async ([e])=>{
@@ -39,7 +40,7 @@ import { afterOpening } from './afterOpening';
    // Slow the descent as the chart arrives at the selected port.
    let k=t*t*(3-2*t);
    if(spin){
-     const mix=Math.max(0,Math.min(1,(t-.68)/.05));
+     const mix=Math.max(0,Math.min(1,(t-.68)/.08));
 
      map.style.opacity=String(mix);
      if(previous!==t)spin(t);

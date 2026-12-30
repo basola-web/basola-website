@@ -28,12 +28,8 @@ with sync_playwright() as pw:
   print(w,p.evaluate("""()=>[document.documentElement.scrollHeight/innerHeight,document.querySelector('.horizons').offsetHeight/innerHeight]"""),flush=True)
   assert p.locator('.dusk16,.group16').count()==0
   assert p.locator('#team + #mitmachen + #contact').count()==1
-  assert p.locator('#fortschritt li:last-child details').count()==3
-  at('#fortschritt li:last-child','next')
-  for d in p.locator('#fragen details').all():
-   d.locator('summary').click()
-   assert d.locator('p').first.is_visible()
-   d.locator('summary').click()
+  assert p.locator(".status191").count()==1
+  at("#fortschritt","next")
   for s,tag in [('.horizons','goals'),('#team','team'),('#contact','contact')]:at(s,tag)
   assert p.evaluate("getComputedStyle(document.querySelector('.exposure')).position!='sticky'")
   if p.locator('#surf17').is_visible():

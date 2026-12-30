@@ -10,7 +10,7 @@
     "Plastik an Land.",
     "Treibstoff per Boot."
   ],
-  "intro": "Wir sind ein studentisches Team aus Karlsruhe. Gemeinsam mit Partnern in Kolumbien entwickeln wir eine Anlage, die aus Kunststoffresten mithilfe von Sonnenenergie Öl gewinnen soll.",
+  "intro": "Mit unseren Partnern in Kolumbien entwickeln wir eine Anlage, die Kunststoffreste vor Ort mit Solarstrom in Öl umwandeln soll.",
   "start": [
     "Unsere Idee entdecken",
     "Pausieren",
@@ -38,14 +38,14 @@
     "Zerkleinern",
     "Erhitzen",
     "Abkühlen",
-    "Öl prüfen"
+    "Öl auffangen"
   ],
   "how": [
-    "Was sich direkt zu neuen Produkten verarbeiten lässt, sortieren wir aus. Für die Versuche suchen wir vor allem Reste aus Polyethylen und Polypropylen.",
+    "Was sich direkt recyceln lässt, sortieren wir aus. Für die Versuche suchen wir vor allem Reste aus Polyethylen und Polypropylen.",
     "Ein Schredder schneidet die Reste in kleine Stücke. So lassen sie sich gleichmäßiger erwärmen.",
     "Im Reaktor zerfallen die langen Molekülketten des Kunststoffs unter Hitze und ohne Sauerstoff in kürzere Ketten. Das nennt man Pyrolyse.",
-    "Beim Abkühlen wird ein Teil der Dämpfe flüssig. So entsteht Pyrolyseöl.",
-    "Pyrolyseöl ist noch kein Bootstreibstoff. Im Labor wollen wir untersuchen, ob und wie es sich dafür aufbereiten lässt."
+    "Im Kondensator kühlen die Dämpfe ab. Ein Teil davon wird flüssig und bildet das Pyrolyseöl.",
+    "Aus dem Auffangtank können wir nach jedem Durchlauf eine Probe entnehmen."
   ],
   "buttons": [
     "Zurück",
@@ -83,16 +83,16 @@
     "Fördern",
     "Material, Fertigung oder eine Ölanalyse finanzieren.",
     "Im Team mitarbeiten",
-    "Bauteile entwerfen, ins Spanische übersetzen oder die Website mitgestalten.",
+    "Bauteile entwerfen, übersetzen oder die Website mitgestalten.",
     "Technik einbringen",
-    "Den Entwurf mit uns prüfen oder die Fertigung einzelner Bauteile planen.",
+    "Den Entwurf prüfen oder Bauteile fertigen.",
     "Laborpartner werden",
-    "Ölproben untersuchen, den Energiebedarf messen oder eine Versuchsreihe mit uns planen."
+    "Ölproben analysieren oder den Energiebedarf messen."
   ],
   "team": {
     "label": "Enactus Karlsruhe",
     "title": "Unser Team",
-    "intro": "Wir studieren Chemie, Chemieingenieurwesen, Maschinenbau, Elektrotechnik oder Wirtschaftsingenieurwesen. An BASOLA arbeiten wir ehrenamtlich.",
+    "intro": "Wir studieren am KIT und arbeiten ehrenamtlich bei Enactus Karlsruhe an BASOLA.",
     "photo": "Das BASOLA-Team in der Werkhalle"
   },
   "notice": "Versand über FormSubmit. Hinweise zum Datenschutz",
@@ -119,20 +119,19 @@
     "title": "Aktuelles",
     "prev": "Vorheriger Artikel",
     "next": "Nächster Artikel",
-    "back": "Zurück zu den Meilensteinen",
+    "back": "Zurück zum Projekt",
     "more": "Weitere Updates",
     "read": "Zum Artikel"
   },
-  "diagram": "Solaranlage · Entwurf",
-  "gasLabel": "Wärme aus Prozessgas",
+  "diagram": "BASOLA-Anlage · Entwurf",
   "labNav": "Technik",
   "v5": {
     "identity": "Enactus Karlsruhe · Prototyp in Planung",
     "support": "BASOLA unterstützen",
     "places": [
-      "In Nuquí arbeiten wir mit Plástico Precioso zusammen. Hier wollen wir die Anlage später erproben.",
+      "Nuquí ist der geplante Standort der Pilotanlage.",
       "Hier entwickelt unser studentisches Team das Anlagenmodell und bereitet die ersten Versuche vor.",
-      "In Ladrilleros entstand die Idee zu BASOLA. Aus Sicherheitsgründen haben wir die weitere Planung nach Nuquí verlegt."
+      "Aus Sicherheitsgründen haben wir die weitere Planung von Ladrilleros nach Nuquí verlegt."
     ],
     "topic": "Was als Nächstes ansteht",
     "faq": [
@@ -160,7 +159,7 @@
       "Welche Messung oder Forschungsfrage interessiert dein Labor?"
     ],
     "status": "Stand Dezember 2026",
-    "roles": "BASOLA ist ein Projekt von Enactus Karlsruhe.",
+    "roles": "Mit Plástico Precioso planen wir den Pilotbetrieb in Nuquí.",
     "archive": "Unsere Geschichte",
     "explore": "Anlage erkunden",
     "diary": [
@@ -179,9 +178,9 @@
     ],
     "scene": [
       [
-        "Nuquí",
-        "Wie lässt sich Plastik vor Ort verarbeiten,",
-        "auch wenn nur kleine Mengen anfallen?"
+        "",
+        "In Ladrilleros entstand die Idee.",
+        "Heute planen wir den Einsatz in Nuquí."
       ]
     ],
     "result": [
@@ -197,16 +196,21 @@
       "Den Betrieb in Nuquí planen"
     ]
   },
-  "need": "Für den ersten Prototyp suchen wir vor allem Werkstätten, Labore und Menschen mit Erfahrung in der Kunststoffverarbeitung.",
+  "need": "Jeder ist willkommen, auch ohne Vorerfahrung.",
   "milestones": [
     "Meilensteine",
-    "Förderzusage der Elektrizitätswerke Schönau",
+    "20.000 € für die Entwicklung zugesagt",
     "2. Platz weltweit bei iTwin4Good",
     "2. Platz beim KIT-Ideenwettbewerb"
   ],
   "sample": [
-    "Was steckt in",
-    "einem Tropfen?",
-    "Wassergehalt und Fließverhalten geben erste Hinweise darauf, wie wir das Öl aufbereiten müssen. Beides wollen wir im Labor messen."
-  ]
+    "Kann aus dem Öl Bootstreibstoff werden?",
+    "Ob und wie sich das Öl dafür aufbereiten lässt, wollen wir im Labor klären.",
+    "Ölanalyse im Detail"
+  ],
+  "brief": "Wir planen den Bau eines elektrisch beheizten Prototyps. Damit wollen wir messen, wie viel Strom ein Durchlauf braucht. Die Messwerte helfen uns, die Solaranlage für Nuquí auszulegen.",
+  "moreStatus": "Zum Projektstand",
+  "gating": "BASOLA wird offiziell ein Projekt von Enactus",
+  "pledge": "20.000 € für die Entwicklung zugesagt",
+  "scrollHint": "Scrolle weiter"
 }

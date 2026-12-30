@@ -101,11 +101,11 @@ function translation(l: string) {
         >
         <nav id="menu">
           <a class="smallonly" href={root}>{u.home}</a>
-          {sections.map((s, i) => <a class={i===1?"ideaNav":""} href={root + "#" + s}>{t.nav[i]}</a>)}<a
+          {sections.map((s, i) => <a class={i===1?"ideaNav":""} href={i===2?root+"news/":root+"#"+s} aria-current={i===2&&page.endsWith("/news/")?"page":undefined}>{i===2?t.news.title:t.nav[i]}</a>)}<a
             class="smallonly joinMenu"
             href={root + "#mitmachen"}>{t.nav[4]}</a
           >
-          <a href={root + "#news"}>{t.news.title}</a>
+          
           <a class="labMenu" href={root + "lab/"}>{t.labNav}</a>
           <a class="smallonly" href={root + "#partner"}>{u.partners}</a>
           <a class="contactNav" href={root + "#contact"}>{t.contact.eyebrow}</a>
