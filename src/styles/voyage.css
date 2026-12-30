@@ -44,10 +44,6 @@
  .hero .heroInner{padding-block:98px 104px}
  .heroInner .actions{row-gap:4px}
 }
-/* The film controls sit in front of the waterline. */
-.home:has(#pacific) .hero .tide{display:none}
-.home:has(#pacific) .footline{z-index:5}
-.home:has(#pacific) #film,.home:has(#pacific) .footline a{filter:drop-shadow(0 2px 6px #00272c)}
 .home .model[data-view="3"] .turntable{z-index:6}
 .home .model[data-view="3"] .turntable input{cursor:ew-resize}
 @media(min-width:761px) and (max-height:900px){

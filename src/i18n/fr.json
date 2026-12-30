@@ -10,9 +10,9 @@
     "Du plastique à terre.",
     "Du carburant par bateau."
   ],
-  "intro": "À Nuquí, évacuer le plastique coûte cher. Le carburant arrive par bateau. Nous développons une installation pour transformer sur place certains déchets plastiques en huile grâce à l’énergie solaire.",
+  "intro": "Nous sommes une équipe étudiante de Karlsruhe. Avec nos partenaires en Colombie, nous concevons une installation qui utilisera l’énergie solaire pour extraire de l’huile de déchets plastiques.",
   "start": [
-    "Notre idée",
+    "Découvrir le projet",
     "Pause",
     "Lecture",
     "Nuquí · Côte pacifique colombienne",
@@ -27,7 +27,7 @@
     "Les bateaux livrent des vivres et du carburant à Nuquí. Au retour, le transport des déchets plastiques coûte souvent trop cher.",
     "Ce qui ne peut être vendu ou recyclé reste souvent sur la rive ou finit brûlé."
   ],
-  "loc": "Nous préparons le projet pilote à Nuquí avec notre partenaire local Plástico Precioso.",
+  "loc": "À Nuquí, nous travaillons avec Plástico Precioso. C’est ici que nous souhaitons tester notre installation pilote.",
   "solution": [
     "Notre idée",
     "Du plastique",
@@ -44,7 +44,7 @@
     "Nous sélectionnons des plastiques difficiles à recycler localement en nouveaux produits.",
     "Un broyeur réduit les déchets en petits fragments pour que la chaleur se répartisse mieux.",
     "Nous chauffons le réacteur à l’électricité. En l’absence d’oxygène, les longues chaînes moléculaires du plastique se scindent en chaînes plus courtes. C’est la pyrolyse.",
-    "En refroidissant, une partie des vapeurs se condense en huile de pyrolyse. Un brûleur pourrait valoriser une partie du gaz restant pour chauffer le réacteur.",
+    "En refroidissant, une partie des vapeurs se condense en un liquide appelé huile de pyrolyse.",
     "Quels traitements permettraient d’obtenir du carburant pour les bateaux ? Pour le savoir, nous prévoyons d’analyser l’huile en laboratoire."
   ],
   "buttons": [
@@ -63,17 +63,17 @@
   "phases": [
     "Résultats",
     "20 000 € pour le projet",
-    "En décembre 2026, Elektrizitätswerke Schönau nous a accordé un financement pour développer notre unité solaire.",
+    "En décembre 2026, Elektrizitätswerke Schönau s’est engagé à financer le développement.",
     "En cours",
     "Préparer les essais",
-    "Nous préparons les premières analyses d’huile et la construction d’un prototype électrique. Nous recherchons des laboratoires et des ateliers partenaires.",
+    "Nous préparons un prototype à chauffage électrique. Avant d’ajouter des panneaux solaires, nous voulons mesurer la consommation électrique par lot.",
     "Objectif",
     "Une unité pilote à Nuquí",
-    "Avec Plástico Precioso et la communauté, nous voulons tester à Nuquí une installation capable de traiter de petites quantités de déchets plastiques."
+    "Avec Plástico Precioso et la communauté, nous souhaitons tester une installation solaire à Nuquí."
   ],
   "impact": [
     "Notre ambition",
-    "Moins de plastique sur les rives. Des trajets plus courts. Des emplois sur place."
+    "Moins de plastique sur la côte. Des trajets plus courts. Des revenus sur place."
   ],
   "join": [
     "Comment",
@@ -92,7 +92,7 @@
   "team": {
     "label": "Enactus Karlsruhe",
     "title": "Notre équipe",
-    "intro": "Notre équipe étudiante à Enactus Karlsruhe réunit des compétences en chimie, en génie chimique, mécanique, électrique et industriel.",
+    "intro": "Nous travaillons bénévolement pour BASOLA. Notre équipe réunit des étudiants en chimie, en génie chimique, mécanique, électrique et industriel.",
     "photo": "L’équipe BASOLA dans l’atelier"
   },
   "notice": "Envoi via FormSubmit. Politique de confidentialité",
@@ -119,7 +119,7 @@
     "title": "Actualités",
     "prev": "Article précédent",
     "next": "Article suivant",
-    "back": "Retour aux actualités",
+    "back": "Retour aux étapes clés",
     "more": "Autres nouvelles",
     "read": "Lire l’article"
   },
@@ -130,7 +130,7 @@
     "identity": "Enactus Karlsruhe · Prototype à l’étude",
     "support": "Soutenir BASOLA",
     "places": [
-      "À Nuquí, nous préparons le projet pilote avec notre partenaire local Plástico Precioso. Ensemble, nous étudions les besoins en exploitation et en entretien.",
+      "À Nuquí, nous travaillons avec Plástico Precioso. C’est ici que nous souhaitons tester notre installation pilote.",
       "Notre équipe étudiante y développe le modèle et prépare les premiers essais.",
       "L’idée de BASOLA est née à Ladrilleros. Pour des raisons de sécurité, nous avons poursuivi la préparation du projet à Nuquí."
     ],
@@ -179,19 +179,9 @@
     ],
     "scene": [
       [
-        "Sur la côte pacifique",
-        "Le bateau repart.",
-        "Le plastique reste."
-      ],
-      [
         "Nuquí",
-        "Et si ces déchets",
-        "avaient de la valeur sur place ?"
-      ],
-      [
-        "Notre idée",
-        "D’abord, produire de l’huile.",
-        "Puis étudier son potentiel comme carburant marin."
+        "Transporter de petites quantités coûte cher.",
+        "D’où l’idée d’une petite unité sur place."
       ]
     ],
     "result": [
@@ -206,5 +196,17 @@
       "Analyser l’huile et mesurer la consommation d’énergie",
       "Préparer l’exploitation à Nuquí"
     ]
-  }
+  },
+  "need": "Pour le premier prototype, nous cherchons des ateliers, des laboratoires et des personnes ayant de l’expérience en plasturgie.",
+  "milestones": [
+    "Étapes clés",
+    "Engagement financier des Elektrizitätswerke Schönau",
+    "Deuxième place mondiale à iTwin4Good",
+    "Deuxième prix au concours d’idées du KIT"
+  ],
+  "sample": [
+    "Que contient",
+    "une goutte d’huile ?",
+    "Nous voulons mesurer la teneur en eau des premiers échantillons et la fluidité de l’huile. Ces deux propriétés orienteront le choix du traitement."
+  ]
 }

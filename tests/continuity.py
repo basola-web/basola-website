@@ -19,20 +19,20 @@ with sync_playwright() as pw:
   p.goto(root+path)
   p.wait_for_selector('.journey.ready',state='attached')
   p.evaluate('document.fonts.ready')
-  p.wait_for_timeout(410)
+  p.wait_for_timeout(2150)
   report=p.evaluate("""async()=>{
     const el=s=>document.querySelector(s),box=s=>el(s).getBoundingClientRect(),op=s=>Number(getComputedStyle(el(s)).opacity),frame=()=>new Promise(r=>requestAnimationFrame(r));
     const scenes=el('.coastScene'), travel=scenes.offsetHeight-el('.voice').offsetHeight;
-    let out={iris:el('.openingSequence').className,hero:box('.hero').height,headGap:box('.footline').top-box('.resultLink').bottom,story:scenes.className,stage:el('.journey').className,wide:document.body.scrollWidth,over:[]};
+    let out={iris:el('.openingSequence').className,hero:box('.hero').height,headGap:box('.footline').top-box('.identity').bottom,story:scenes.className,stage:el('.journey').className,wide:document.body.scrollWidth,over:[]};
     for(let n of document.querySelectorAll('header .bar,main h1,main h2,main button,main p,main summary,.frame,.chapter')){
       if(!n.closest('.points')&&n.clientWidth&&n.scrollWidth>n.clientWidth+5)out.over.push(n.innerText.slice(0,22))
     }
     const jump=async y=>{scrollTo({top:y,behavior:'instant'});await frame();await frame()};
-    await jump(h*.28);out.cta=op('.resultLink')*op('.heroInner');
+    await jump(h*.28);out.cta=op('.identity')*op('.heroInner');
     if(scenes.classList.contains('cinematic')){
      const top=scrollY+box('.coastScene').top;
      let samples=[];
-     for(let v of [.18,.204,.212,.215,.225,.3,.525,.532,.535,.55,.8,.807,.81,.82,.95,.535,.215,.06]){
+     for(let v of [.18,.44,.49,.52,.535,.55,.57,.6,.81,.95,.535,.215,.06]){
       await jump(top+v*travel);
       samples.push(+([...document.querySelectorAll('.frame')].reduce((sum,n)=>sum+Number(getComputedStyle(n).opacity),0)*op('.coastFrames')).toFixed(2))
      }

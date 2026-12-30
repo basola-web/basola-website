@@ -17,6 +17,7 @@ import { Picture } from "astro:assets";
 import Coast from "./Coast.astro";
 import { ui } from "../labels";
 import "../styles/sea17.css";
+import "../styles/edition19.css";
 import container from "../assets/Containersolution_basola.png";
 import Base from "../layouts/BaseLayout.astro";
 import Team from "./Team.astro";
@@ -27,7 +28,6 @@ const { lang, t } = Astro.props;
 const u = ui[lang as keyof typeof ui];
 const v=t.v5;
 const lab=(lang==="de"?"/":"/"+lang+"/")+"lab/";
-const national=({de:'1. Platz in Deutschland · München',en:'1st place in Germany · Munich',fr:'1ʳᵉ place en Allemagne · Munich',es:'Primer puesto en Alemania · Múnich'})[lang as 'de'|'en'|'es'|'fr'];
 const titles = {
  de:['Projekttagebuch','Von Karlsruhe bis an die Pazifikküste.'],
  en:['Project journal','From Karlsruhe to the Pacific coast.'],
@@ -92,7 +92,7 @@ const privacy =
       >
       <a class="support" href="#mitmachen">{v.support} <LinkArrow /></a></div>
       <div class="identity">{v.identity}</div>
-      <a class="resultLink" href="#news"><img alt="" src="/assets/mark.webp" width="32" height="32"/>{v.result[0]} <span aria-hidden="true">↘</span></a>
+
     </div>
     <div class="wrap footline">
       <a href="#warum"
@@ -145,7 +145,8 @@ const privacy =
   </div>
   <Voice lang={lang} caption={v.caption} scene={v.scene} />
   <Process t={t} lang={lang} />
-  <Drop lang={lang} />
+  <Drop lang={lang} sample={t.sample} />
+  <Horizons impact={t.impact} />
   <section id="fortschritt">
     <div class="wrap block">
       <p class="label">03 &nbsp; / &nbsp; {t.progress[0]} · {v.status}</p>
@@ -207,15 +208,10 @@ const privacy =
     </div>
   </section>
   <section id="news" class="journal17">
-    <div class="award">
-      <figure><img src="/assets/Updates/iTwin4Good_win.jpg" alt={v.result[4]} loading="lazy" decoding="async" /><figcaption>{national}</figcaption></figure>
-      <div class="awardCopy">
-        <p class="label">iTwin4Good &nbsp; / &nbsp; 2025</p>
-        <h2>{v.result[1]} <em>{v.result[2]}</em></h2>
-        <a href={(lang==='de'?'/':'/'+lang+'/')+'news/#2025-08-19-itwin4good-challenge'}>{v.result[3]} <LinkArrow /></a>
-      </div>
+    <div class="wrap entries17">
+      <h2>{t.milestones[0]}</h2>
+      <News lang={lang} labels={t.milestones} more={t.buttons[4]}/>
     </div>
-    <div class="wrap entries17"><h2>{titles[0]}</h2><News lang={lang}/></div>
   </section>
   <div class="partners17 wrap"><div class="crossing16"><p>{titles[1]}</p>
     <svg aria-hidden="true" viewBox="0 0 900 106" fill="none" stroke="currentColor">
@@ -223,7 +219,7 @@ const privacy =
      <circle cx="10" cy="80" r="6"/><circle cx="890" cy="39" r="6"/>
     </svg><div><span>Karlsruhe</span><span>Nuquí</span></div></div>
   <Partners roles={v.roles} lang={lang} /></div>
-  <Horizons impact={t.impact} />
+  <Team t={t.team} lang={lang} />
   <section class="wrap block" id="mitmachen">
     <div class="split">
       <div data-in>
@@ -231,6 +227,7 @@ const privacy =
           {t.join[0]}{' '}
           <em>{t.join[1]}</em>
         </h2>
+        <p class="need19">{t.need}</p>
         <div class="opportunity" aria-hidden="true">
          <img src="/assets/bank-25.webp" alt="" loading="lazy" decoding="async" data-active="yes"/>
          <img src="/assets/basola-team.webp" alt="" loading="lazy" decoding="async"/>
@@ -274,7 +271,7 @@ const privacy =
       </div>
     </div>
   </section>
-  <Team t={t.team} lang={lang} />
+
   <section id="contact">
     <svg class="returnTide" aria-hidden="true" viewBox="0 0 1440 210" preserveAspectRatio="none">
       {Array.from({length:12},(_,i)=><path pathLength="1" d={`M-8 ${32+i*14} C470 ${325-i*24} 910 ${-174+i*29} 1450 ${126-i*6}`}/>)}
@@ -388,11 +385,5 @@ const privacy =
   </section>
   <button id="mute17" hidden aria-label={sound[1]} title={sound[1]}><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg></button>
   <BoatFallback />
-  <script>
-    // Keep scene setup off the critical animation frames.
-    const start=()=>import('../main');
-    if(document.documentElement.dataset.arrival)
-      window.addEventListener('basola-arrived',start,{once:true});
-    else start();
-  </script>
+  <script src="../main.ts"></script>
 </Base>

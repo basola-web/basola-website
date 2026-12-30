@@ -1,3 +1,4 @@
+import { afterOpening } from './afterOpening';
 
  import { gsap } from 'gsap';
  import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -17,8 +18,7 @@
  const loadWorld=new IntersectionObserver(async ([e])=>{
    if(!e.isIntersecting)return;
    loadWorld.disconnect();
-   if(document.documentElement.dataset.arrival==='first')
-    await new Promise(resolve=>window.addEventListener('basola-arrived',resolve,{once:true}));
+   await afterOpening;
    if(reduced.matches)return;
    try{
     spin=(await import('./globe')).globe(map);

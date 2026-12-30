@@ -48,7 +48,7 @@
  .journal17 .awardCopy a{min-height:36px;font-size:13px}
 }
 @media(prefers-reduced-motion:no-preference){
- .home.directed .coastScene.cinematic{height:394svh}
+ .home.directed .coastScene.cinematic{height:266svh}
  .home.directed .held16{min-height:154svh}
  .home.directed #news h2:hover em .motionWord{color:#ffdc91}
 }

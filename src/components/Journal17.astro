@@ -28,7 +28,7 @@ const articles=await Promise.all(entries.map(async e=>({...e.data,key:e.id.repla
   }
   <Content/>
   {partner==='EWS' && <a href={home+'#partner'}>{ui[lang].fund} · EWS →</a>}
-  <div class="endLinks"><a href={home+'#news'}>← {t.buttons[4]}</a></div>
+  <div class="endLinks"><a href={home+'#news'}>← {t.news.back}</a></div>
   </div>
  </details>)}
 <script>

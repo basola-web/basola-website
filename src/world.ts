@@ -155,7 +155,9 @@ function createWorld(){
   if(story>.12&&story<1&&!inlet)inlet=coastland(scene,compact,refresh);
   coast.classList.toggle('inlet',blend>0);
   if(blend>0)coast.style.setProperty('--inlet',blend.toFixed(4));
-  const depth=mix(w<720?.057:.092,w<720?.014:.021,opening)+.056*Math.sin(Math.PI*travel)+end*.024+tide*(compact?.042:.077);
+  // Match the CSS sea strip at the top. Do not lift the boat into the controls.
+  const initialDepth=clamp(h*.018,9,18)/h;
+  const depth=mix(initialDepth,w<720?.014:.021,opening)+.056*Math.sin(Math.PI*travel)+end*.024+tide*(compact?.042:.077);
   sea.quaternion.copy(camera.quaternion);
   sea.position.set((w/2-x)*scale,(y-h+h*depth/2)*scale,-13).applyQuaternion(camera.quaternion).add(camera.position);
   sea.scale.set(w*scale/2,h*scale*depth/2,Math.min(5,h*scale*depth*1.6));
@@ -247,7 +249,8 @@ function createWorld(){
   if(!reduce.matches&&scrollY<hero.offsetHeight&&introBlock.classList.contains('iris')){
    drawFragments(renderer,w,h,scrollY/hero.offsetHeight,a,u.clock.value);
   }
-  if(story>-.08&&story<1.6&&!reduce.matches){
+  // The coast duration can change independently of the conveyor handoff.
+  if(story>-.08&&rect.bottom>0&&!reduce.matches){
    const path=plant.userData.materialPath;
    const follow=path&&b.width>0&&!journey.classList.contains('short');
    const p=follow&&showPlant?path.progress:0;
@@ -261,13 +264,18 @@ function createWorld(){
   if(!reduce.matches&&now<awake)schedule();
  }
  let dirty=true,tap=-10,awake=performance.now()/1000+5;
- function refresh(){dirty=true;awake=performance.now()/1000+2.6;schedule()}
+ function refresh(){
+  dirty=true;
+  // No need to keep redrawing a full-screen buffer over the playing video at rest.
+  awake=performance.now()/1000+(scrollY<=1?.48:2.6);
+  schedule();
+ }
  function interact(e:PointerEvent){
   if(reduce.matches)return;
   const at=1-e.clientY/innerHeight;
   if(follower.react(e,innerWidth,innerHeight)){awake=performance.now()/1000+1.5;schedule()}
   const inBay=canvas.dataset.view==='coast';
-  if(scrollY<innerHeight*.8&&e.pointerType==='mouse'){awake=performance.now()/1000+.6;schedule()}
+  if(scrollY>1&&scrollY<innerHeight*.8&&e.pointerType==='mouse'){awake=performance.now()/1000+.6;schedule()}
   if(!inBay&&at>u.height.value*1.7+.05&&e.type!=='pointerdown')return;
   u.pointer.value.set(e.clientX/innerWidth,inBay?at:Math.min(at,u.height.value));
   u.focus.value=1;

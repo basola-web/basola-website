@@ -83,6 +83,7 @@ function translation(l: string) {
       type="font/woff2"
       crossorigin
     />
+    {home && <link rel="preload" href="/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin/>}
     {home && <link rel="preload" as="image" href="/assets/ocean.webp" fetchpriority="high"/>}
   </head>
   <body class:list={{ home }}>
@@ -178,11 +179,6 @@ function translation(l: string) {
         {' · '+(lang==='de'?'Foto als 3D-Textur bearbeitet':lang==='es'?'Foto adaptada como textura 3D':lang==='fr'?'Photo adaptée en texture 3D':'Photo adapted as a 3D texture')}
       </p>}
     </footer>
-    <script>
-      const activateFlow=()=>import('../flow');
-      if(document.documentElement.dataset.arrival)
-        window.addEventListener('basola-arrived',activateFlow,{once:true});
-      else activateFlow();
-    </script><script src="../navigation.ts"></script>
+    <script src="../flow.ts"></script><script src="../navigation.ts"></script>
   </body>
 </html>

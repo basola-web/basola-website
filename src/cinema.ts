@@ -41,7 +41,7 @@ function opening(){
  tl.to(clock,{p:1,duration:1,onUpdate:circle},0)
    .fromTo('.dive14 div',{yPercent:103,y:0},{yPercent:-6,duration:.32,ease:'sine.inOut'},.185)
    .to('.hero video',{scale:1.28,xPercent:-3,duration:.85},0)
-   .to('.hero .footline,.hero .identity,.hero .actions,.hero .resultLink',{opacity:0,y:-16,duration:.17},.015)
+   .to('.hero .footline,.hero .identity,.hero .actions',{opacity:0,y:-16,duration:.17},.015)
    .to('.heroInner .label,.heroInner p',{opacity:0,y:-26,duration:.21},.04)
    .to('.hero h1 .lineA',{xPercent:innerWidth<=760?-3:-13,opacity:0,duration:.27},.05)
    .to('.hero h1 em',{xPercent:innerWidth<=760?3:12,opacity:0,duration:.27},.09)
@@ -65,7 +65,7 @@ function coastalStory(){
   portrait.addEventListener('playing',show);
   const sync=()=>{
    const p=chapter.progress();
-   const active=p>.215&&p<.534&&!document.hidden;
+   const active=p<cuts[1]&&!document.hidden;
    if(active===visible)return;
    visible=active;
    if(!active){portrait.pause();return}
@@ -92,8 +92,8 @@ function coastalStory(){
   // their combined opacity constant, including while scrolling backwards.
   const gap=()=>Math.round(.54*(frame.offsetHeight+(frames[i-1]?.offsetHeight||0)));
   const next=()=>-Math.round(.54*(frame.offsetHeight+(frames[i+1]?.offsetHeight||0)));
-  if(i)chapter.fromTo(frame,{autoAlpha:0,y:gap},{autoAlpha:1,y:0,ease:'sine.inOut',duration:.064,immediateRender:true},left-.032);
-  if(i<3)chapter.to(frame,{autoAlpha:0,y:next,duration:.064,ease:'sine.inOut',immediateRender:false},right-.032);
+  if(i)chapter.fromTo(frame,{autoAlpha:0,y:gap},{autoAlpha:1,y:0,ease:'sine.inOut',duration:.10,immediateRender:true},left-.05);
+  if(i<frames.length-1)chapter.to(frame,{autoAlpha:0,y:next,duration:.10,ease:'sine.inOut',immediateRender:false},right-.05);
  });
  const entry=sequence('landfall','.coastScene','top bottom','top top');
  entry.fromTo('.soundings',{opacity:0,attr:{transform:'scale(.16)'}},{opacity:.93,attr:{transform:'scale(.72)'},duration:.18,ease:'sine.out'},0)
@@ -153,13 +153,13 @@ function currents(){
  for(const item of all('#fortschritt ol li:not(:last-child)')){
   gsap.fromTo(item,{'--line-draw':0},{'--line-draw':1,ease:'none',scrollTrigger:{trigger:item,start:'top 78%',end:'bottom 58%',scrub:true}});
  }
- for(const item of all('.awardCopy,#partner,.fieldnote')){
+ for(const item of all('#partner,.fieldnote')){
   gsap.fromTo(item,{'--stroke':0},{'--stroke':1,ease:'sine.out',scrollTrigger:{trigger:item,start:'top 96%',end:'top 54%',scrub:true}});
  }
  sequence('drafting','.plan','top 92%','top 29%')
   .fromTo('.plan > div',{'--scan':'0%','--intensity':0},{'--scan':'24%','--intensity':.8,duration:.24},0)
   .to('.plan > div',{'--scan':'100%','--intensity':0,duration:.76},.24);
- const words=all('#warum em .motionWord,.dropCopy em,.processTitle em .motionWord,.awardCopy em .motionWord,#mitmachen em .motionWord,#contact em .motionWord');
+ const words=all('#warum em .motionWord,.dropCopy em,.processTitle em .motionWord,#mitmachen em .motionWord,#contact em .motionWord');
  for(const word of words){
   word.classList.add('currentTitle');
   gsap.fromTo(word,{'--glint':'0%'},{'--glint':'62%',ease:'sine.inOut',yoyo:true,repeat:1,scrollTrigger:{trigger:word,start:'top 84%',end:'top 38%',scrub:true}});
@@ -190,8 +190,6 @@ function panorama(){
 
 function closing(){
  // Pair the outgoing image with the incoming text, without pinning either.
- sequence('sample-to-award','.award','top bottom','top top')
-  .fromTo('.awardCopy',{yPercent:6,opacity:.48},{yPercent:0,opacity:1,duration:.64,ease:'sine.out'},.07);
  sequence('journal-tide','#news','top bottom','bottom 30%')
   .fromTo('#news',{'--tide-x':'16%'},{'--tide-x':'72%',duration:1,ease:'sine.inOut'},0);
  sequence('port-to-team','#team','top bottom','top 32%')
@@ -200,8 +198,8 @@ function closing(){
   .fromTo('.teamLead>div:first-child',{y:12},{y:0,duration:.7,ease:'sine.out'},0);
  const rows=['.reason'];
  all(rows.join(',')).forEach((row,i)=>{
-  gsap.fromTo(row,{y:22,opacity:.26},{y:0,opacity:1,ease:'power1.out',
-   scrollTrigger:{trigger:row,start:'top 100%',end:'top 79%',scrub:true}});
+  gsap.fromTo(row,{y:12,opacity:.9},{y:0,opacity:1,ease:'power1.out',
+   scrollTrigger:{trigger:row,start:'top 100%',end:'top 89%',scrub:true}});
  });
  sequence('route16','.crossing16','top 95%','bottom 45%')
   .fromTo('.crossing16 path',{strokeDashoffset:1},{strokeDashoffset:0,duration:.8},0)
@@ -233,11 +231,8 @@ function typography(){
  all('.reason p,#fortschritt li > p,.fieldnote > div:last-child p').forEach(node=>{
   const split=SplitText.create(node,{type:'words',wordsClass:'inkWord',aria:'auto'});
   splitters.push(split);
-  gsap.fromTo(split.words,{opacity:.48,yPercent:10},{opacity:1,yPercent:0,stagger:.034,duration:.27,scrollTrigger:{trigger:node,start:'top 94%',end:'bottom 66%',scrub:true}});
+  gsap.fromTo(split.words,{opacity:.78,yPercent:6},{opacity:1,yPercent:0,stagger:.034,duration:.27,scrollTrigger:{trigger:node,start:'top 100%',end:'top 82%',scrub:true}});
  });
- sequence('award-photo','.award','top bottom','bottom top')
-  .fromTo('.award figure img',{scale:1.075,yPercent:1},{scale:1.02,yPercent:0,duration:1},0)
-  .fromTo('.award figure',{'--aperture':'9%'},{'--aperture':'84%',duration:.41,ease:'sine.inOut'},0);
 
  
  all('#warum h2,.processTitle h2,#fortschritt h2,#news h2,#mitmachen h2,#team h2,.fieldnote h2,#contact h2').forEach(h=>{

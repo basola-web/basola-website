@@ -50,4 +50,19 @@
 @media(max-width:760px){.home .hero{background-position:72% center}}
 .home .hero video{opacity:0}
 .home .hero video.hasFrame181{opacity:1}
-@media(prefers-reduced-motion:no-preference){.home .hero video{transition:opacity .32s ease}}
+@media(prefers-reduced-motion:no-preference){.home .hero video{transition:opacity .48s ease-out}}
+
+/* Give the first frame the same dimensions and lighting as the sticky scene. */
+@media(prefers-reduced-motion:no-preference) and (min-height:630px){
+ .home .openingSequence .hero{min-height:100svh}
+ .home .openingSequence .hero:before{background:linear-gradient(180deg,#061c2873,transparent 42%,#041f2999),linear-gradient(95deg,#061f2ce0,#05263570 59%,#06273512)}
+}
+.home .hero .tide{display:none}
+.home .footline{z-index:5}
+.home #film,.home .footline a{filter:drop-shadow(0 2px 6px #00272c)}
+@media(prefers-reduced-motion:no-preference){
+ .home #pacific:not([data-view]){opacity:0}
+ .home #pacific[data-view]{animation:water183 .38s ease-out}
+ .home:has(#pacific[data-view]) .seaFallback{opacity:0;visibility:hidden;transition:opacity .38s,visibility 0s .38s}
+}
+@keyframes water183{from{opacity:0}to{opacity:1}}

@@ -23,7 +23,8 @@ export const lab = {
      ["Condensation et prélèvements","Une partie des vapeurs se condense au refroidissement. Pour chaque prélèvement, nous proposons de consigner l’heure, la quantité et les conditions de refroidissement et de stockage. L’huile de pyrolyse est un produit intermédiaire. Son utilisation comme carburant marin reste à démontrer."],
      ["Gaz et transfert thermique","Au démarrage, les colliers électriques fournissent la chaleur. Un brûleur externe pourrait ensuite utiliser une partie du gaz pour chauffer le fond du réacteur. Le débit disponible, les besoins simultanés et les échanges thermiques limitent la chaleur utile. Le modèle prévoit de brûler l’excédent à la torche sans comptabiliser cette chaleur comme énergie utile."],
      ["Alimentation et validation","Les premiers essais doivent mesurer la consommation électrique du réacteur par lot. Le dimensionnement solaire à Nuquí exige aussi des données sur les moteurs, le refroidissement, les pertes et les pointes de puissance. Les bilans actuels proviennent de simulations."],
-     ["Sécurité et préparation","Avant les essais, le laboratoire et l’équipe doivent examiner la gestion des gaz, le contrôle de pression, la prévention des incendies et explosions, le transfert des échantillons et l’élimination des déchets. Le schéma illustre un concept et ne constitue pas un plan technique approuvé."]
+     ["Sécurité et préparation","Avant les essais, le laboratoire et l’équipe doivent examiner la gestion des gaz, le contrôle de pression, la prévention des incendies et explosions, le transfert des échantillons et l’élimination des déchets. Le schéma illustre un concept et ne constitue pas un plan technique approuvé."],
+      ["Évaluer l’impact environnemental", "La fabrication directe de nouveaux produits reste prioritaire. Pour les autres déchets, nous voulons comparer la pyrolyse aux pratiques actuelles à Nuquí. À quantité égale de plastique, nous étudierons le transport, les besoins en énergie, les émissions et les résidus jusqu’à l’utilisation de l’huile."],
     ],
     invite:"Faisons connaissance",ask:"Votre laboratoire explore d’autres questions ? Nous aimerions savoir ce qui vous intéresse chez BASOLA et découvrir vos pistes de recherche. Nous serons également ravis de vous présenter le projet."
   },
@@ -98,9 +99,10 @@ export const lab = {
         "Sicherheit und Versuchsplanung",
         "Vor Versuchen sind mit dem Labor unter anderem Gasführung, Drucküberwachung, Brand- und Explosionsschutz sowie Probenübergabe und Entsorgung abzustimmen. Die Konzeptzeichnung ist kein freigegebenes Anlagenschema.",
       ],
+      ["Wie wir die Umweltwirkung bewerten wollen", "Lassen sich aus dem Kunststoff direkt neue Produkte herstellen, hat das Vorrang. Für die übrigen Reste wollen wir die Pyrolyse mit der heutigen Entsorgung in Nuquí vergleichen. Wir betrachten jeweils die gleiche Menge Kunststoff und berücksichtigen Transporte, Energiebedarf, Emissionen und Rückstände bis hin zur Nutzung des Öls."],
     ],
-    invite: "Lernen wir uns kennen",
-    ask: "Vielleicht beschäftigt sich Ihr Labor mit ganz anderen Fragen. Wir sind neugierig, was Sie an BASOLA spannend finden und welche Ideen Sie aus Ihrem Fachgebiet mitbringen. Auch wenn Sie erst einmal nur mehr über das Projekt erfahren möchten, freuen wir uns über eine Nachricht.",
+    invite: "Versuche gemeinsam planen",
+    ask: "Kann Ihr Labor Ölproben analysieren oder den Energiebedarf des Reaktors messen? Wir möchten mit Ihnen abstimmen, welche Proben Sie benötigen und welche Messungen möglich sind.",
   },
   en: {
     back: "Back to the process",
@@ -170,6 +172,7 @@ export const lab = {
         "Safety and planning",
         "Before trials, the laboratory and project team must review gas handling, pressure monitoring, fire and explosion protection, sample transfer and disposal. The illustration is a concept, not an approved engineering drawing.",
       ],
+      ["Assessing environmental impact", "Making new products directly from plastic takes priority. For the remaining waste, we plan to compare pyrolysis with current disposal practices in Nuquí. For equal amounts of plastic we will account for transport, energy use, emissions and residues through to the use of the oil."],
     ],
     invite: "Let’s get to know each other",
     ask: "Your lab may be exploring entirely different questions. We’d love to hear what caught your eye about BASOLA or what ideas come to mind from your field. If you’re simply curious about the project, we’d be happy to tell you more.",
@@ -245,6 +248,7 @@ export const lab = {
         "Seguridad y planificación",
         "Antes de los ensayos, el laboratorio y el equipo deberán revisar la gestión de gases, el control de presión, la protección contra incendios y explosiones, la entrega de muestras y la eliminación de residuos. El gráfico es conceptual y no constituye un plano aprobado.",
       ],
+      ["Cómo evaluaremos el impacto ambiental", "Damos prioridad a la fabricación directa de nuevos productos. Para los residuos restantes queremos comparar la pirólisis con la gestión actual en Nuquí. Para una misma cantidad de plástico tendremos en cuenta el transporte, el consumo de energía, las emisiones y los residuos hasta el uso del aceite."],
     ],
     invite: "Conozcámonos",
     ask: "Quizá en su laboratorio investiguen temas muy distintos. Nos encantaría saber qué les llamó la atención de BASOLA o qué ideas se les ocurren desde su campo de trabajo. Si por ahora solo quieren conocer mejor el proyecto, escríbannos. Nos dará gusto conversar.",

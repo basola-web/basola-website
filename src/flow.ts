@@ -49,7 +49,7 @@ new ResizeObserver(refreshLayout).observe(document.querySelector('main')!);
 if(!document.body.classList.contains('home')){
  gsap.matchMedia().add('(prefers-reduced-motion:no-preference)',()=>{
   for(const node of document.querySelectorAll('.specs dl > div,.prose .endLinks,.dossier .invite p:not(.paper)')){
-   gsap.fromTo(node,{opacity:.58,y:10},{opacity:1,y:0,ease:'sine.out',scrollTrigger:{
+   gsap.fromTo(node,{opacity:.8,y:10},{opacity:1,y:0,ease:'sine.out',scrollTrigger:{
     trigger:node,start:'top 99%',end:'clamp(top 80%)',scrub:true}});
   }
   // Only the rule moves. Headings, column labels and data keep their layout.
@@ -58,7 +58,7 @@ if(!document.body.classList.contains('home')){
     trigger:row,start:'top 92%',end:'top 58%',scrub:true}});
   }
   for(const node of document.querySelectorAll('main h2:not(.experiments h2),main .story,main .methods details,main .gallery img')){
-   gsap.fromTo(node,{y:22,opacity:.43},{y:0,opacity:1,scrollTrigger:{trigger:node,start:'top bottom',end:'top 78%',scrub:true}});
+   gsap.fromTo(node,{y:22,opacity:.76},{y:0,opacity:1,scrollTrigger:{trigger:node,start:'top bottom',end:'top 78%',scrub:true}});
   }
  });
 }

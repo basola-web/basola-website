@@ -10,9 +10,9 @@
     "Plastic on shore.",
     "Fuel by boat."
   ],
-  "intro": "In Nuquí, shipping plastic out is expensive. Fuel arrives by boat. We’re developing a system to turn suitable plastic waste into oil locally using solar energy.",
+  "intro": "We’re a student team from Karlsruhe. With partners in Colombia, we’re developing a small plant that would use solar energy to turn plastic waste into oil.",
   "start": [
-    "Our idea",
+    "Explore our idea",
     "Pause",
     "Play",
     "Nuquí · Colombia’s Pacific coast",
@@ -27,7 +27,7 @@
     "Boats bring food and fuel to Nuquí. Shipping plastic waste back out often costs too much.",
     "Waste that cannot be sold or reused often ends up on the shore or is burned."
   ],
-  "loc": "Nuquí is the planned site for our pilot plant. Together with our local partner Plástico Precioso, we want to work out how to operate and maintain it.",
+  "loc": "In Nuquí we work with Plástico Precioso. This is where we plan to run the pilot plant.",
   "solution": [
     "Our idea",
     "From plastic waste",
@@ -44,7 +44,7 @@
     "We select suitable plastics that are difficult to recycle into new products locally.",
     "A shredder cuts the plastic into small pieces so it can heat more evenly.",
     "We heat the reactor electrically. Without oxygen, the long molecular chains in the plastic break into shorter ones. This is called pyrolysis.",
-    "Cooling the vapours produces pyrolysis oil. We plan to burn some of the remaining gas to supply heat to the reactor.",
+    "As the vapours cool, some condense into a liquid called pyrolysis oil.",
     "Could this become boat fuel? We want to test the oil in a lab and find out what further processing it needs."
   ],
   "buttons": [
@@ -63,17 +63,17 @@
   "phases": [
     "Completed",
     "€20,000 for development",
-    "In December 2026, Elektrizitätswerke Schönau awarded us a grant to develop our solar-powered plant.",
+    "In December 2026, Elektrizitätswerke Schönau pledged funding for development.",
     "Now",
     "Preparing trials",
-    "We are preparing the first oil analyses and planning an electrically heated prototype. We are looking for labs and workshops to help with these tests.",
+    "We’re planning an electrically heated prototype. Before adding solar panels, we want to measure how much electricity each batch requires.",
     "Our goal",
     "Pilot plant in Nuquí",
-    "Together with Plástico Precioso and the community, we want to pilot a plant in Nuquí that can process small batches of plastic waste."
+    "With Plástico Precioso and the community, we want to test a solar-powered plant in Nuquí."
   ],
   "impact": [
     "Our aims",
-    "Less plastic on the shore. Shorter supply routes. Local jobs."
+    "Less plastic on the shore. Shorter journeys. Local income."
   ],
   "join": [
     "How can you",
@@ -92,7 +92,7 @@
   "team": {
     "label": "Enactus Karlsruhe",
     "title": "Our team",
-    "intro": "Our student team at Enactus Karlsruhe brings together chemistry, chemical engineering, mechanical engineering, electrical engineering and industrial engineering.",
+    "intro": "We volunteer our time to BASOLA. Our team brings together students of chemistry, chemical, mechanical, electrical and industrial engineering.",
     "photo": "The BASOLA team in the workshop"
   },
   "notice": "Sent via FormSubmit. Privacy information",
@@ -119,7 +119,7 @@
     "title": "Latest updates",
     "prev": "Previous article",
     "next": "Next article",
-    "back": "Back to overview",
+    "back": "Back to milestones",
     "more": "More updates",
     "read": "Read article"
   },
@@ -130,7 +130,7 @@
     "identity": "Enactus Karlsruhe · Prototype in planning",
     "support": "Support BASOLA",
     "places": [
-      "Nuquí is the planned site for our pilot plant. Together with our local partner Plástico Precioso, we want to work out how to operate and maintain it.",
+      "In Nuquí we work with Plástico Precioso. This is where we plan to run the pilot plant.",
       "Our student team develops the plant model here and is preparing the first experiments.",
       "BASOLA began in Ladrilleros. Safety concerns led us to move planning for the pilot to Nuquí."
     ],
@@ -179,19 +179,9 @@
     ],
     "scene": [
       [
-        "On the Pacific coast",
-        "The boat leaves again.",
-        "The plastic stays."
-      ],
-      [
         "Nuquí",
-        "What if this plastic had value",
-        "right here on the coast?"
-      ],
-      [
-        "Our idea",
-        "First, we want to produce oil.",
-        "Could it become fuel for boats?"
+        "Small loads are expensive to ship.",
+        "That’s why we’re designing a small plant for Nuquí."
       ]
     ],
     "result": [
@@ -206,5 +196,17 @@
       "Analyse the oil and measure energy use",
       "Plan operations in Nuquí"
     ]
-  }
+  },
+  "need": "For our first prototype, we’re looking for workshops, labs and people with experience in plastics processing.",
+  "milestones": [
+    "Milestones",
+    "Funding pledged by Elektrizitätswerke Schönau",
+    "Second worldwide at iTwin4Good",
+    "Second in the KIT ideas competition"
+  ],
+  "sample": [
+    "What’s in",
+    "a drop of oil?",
+    "We plan to measure how much water the first samples contain and how easily the oil flows. Both affect how we can process it further."
+  ]
 }

@@ -125,3 +125,18 @@ for(const [file,n] of [['Anschluss',1],['Kondensator-Verbindung',15],['Produktau
 assert(!existsSync('dist/CAD'));
 assert(gltf.animations[0].channels.some(c=>c.target.path==='scale'&&gltf.nodes[c.target.node].name==='Condensate'));
 console.log('Reference geometry, liquid animation and single home progress indicator OK');
+for (const base of ['/', '/en/', '/es/', '/fr/']) {
+ const page = pages.get(base);
+ const ordered = ['id="warum"', 'class="coastScene"', 'id="idee"', 'class="dropScene"', 'class="horizons"', 'id="fortschritt"', 'id="news"', 'id="partner"', 'id="team"', 'id="mitmachen"', 'id="contact"'];
+ let last=-1;
+ for(const marker of ordered){
+  const pos=page.indexOf(marker);
+  assert(pos>last,base+marker);
+  last=pos;
+ }
+ assert.equal((page.match(/class="frame /g)||[]).length,2);
+ assert.equal((page.match(/class="story"/g)||[]).length,3);
+ assert.equal((pages.get(base+'news/').match(/class="entry17"/g)||[]).length,4);
+ assert(!page.includes('class="resultLink"'));
+}
+console.log("Reading order, coast, milestones and complete archives OK");

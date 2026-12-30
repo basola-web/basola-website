@@ -1,64 +1,13 @@
 ---
 import LinkArrow from "./LinkArrow.astro";
-import { getCollection } from "astro:content";
-const { lang } = Astro.props;
-const items = (
-  await getCollection("news", ({ data }) => !data.draft && data.lang === lang)
-).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const {lang,labels,more}=Astro.props;
+const journal=(lang==='de'?'/':'/'+lang+'/')+'news/';
+const stories=['2026-12-11-sonnencent','2025-08-19-itwin4good-challenge','2024-11-04-kit-ideenwettbewerb'];
 ---
- <div>
-{
-  items.map(({ id, data }) => (
-    <a data-astro-prefetch="hover" class="story" href={(lang==='de'?'/':'/'+lang+'/')+'news/#'+id.replace(/-(en|fr|es)$/,'')}>
-      <>
-        <time>
-          {new Date(data.date).toLocaleDateString(lang, {
-            year: "numeric",
-            month: "short",
-            timeZone: "UTC",
-          })}
-        </time>
-        <strong style={"view-transition-name:story-" + id}>
-          {data.title.replace(/^[🥇🥈]\s*/u, "")}
-        </strong>
-        <b>
-          <svg
-            aria-hidden="true"
-            width="21"
-            height="21"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"
-          >
-            <path transform="rotate(-135 12 12)" d="M2 12H21M13 4l8 8-8 8" />
-          </svg>
-        </b>
-      </>
-    </a>
-  ))
-}
-<a class="follow" href="https://www.linkedin.com/company/basola/">
-  {
-    lang === "de"
-      ? "BASOLA auf LinkedIn"
-      : lang === "fr" ? "BASOLA sur LinkedIn" : lang === "es"
-        ? "BASOLA en LinkedIn"
-        : "BASOLA on LinkedIn"
-  }
-  <LinkArrow />
-</a>
+<div class="dates19">
+ {stories.map((slug,i)=><a class="story" href={journal+'#'+slug}>
+  <time datetime={slug.slice(0,10)}>{slug.slice(0,4)}</time>
+  <strong>{labels[i+1]}</strong><b><LinkArrow /></b>
+ </a>)}
 </div>
-<style>
-  .follow {
-    display: inline-block;
-    padding-block: 14px;
-    color: var(--rust);
-    font-size: 16px;
-    font-weight: 700;
-  }
-  .follow:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-</style>
+<a class="all19" href={journal}>{more} <LinkArrow /></a>

@@ -10,9 +10,9 @@
     "Plástico en tierra.",
     "Combustible por mar."
   ],
-  "intro": "En Nuquí, sacar el plástico es costoso. El combustible llega en lancha. Diseñamos una planta para transformar ciertos residuos plásticos en aceite en la comunidad con energía solar.",
+  "intro": "Somos un equipo de estudiantes de Karlsruhe. Junto con socios en Colombia diseñamos una planta que aproveche la energía solar para obtener aceite de residuos plásticos.",
   "start": [
-    "Nuestra idea",
+    "Conoce la idea",
     "Pausar",
     "Reproducir",
     "Nuquí · Pacífico colombiano",
@@ -27,7 +27,7 @@
     "Las lanchas llevan alimentos y combustible a Nuquí. Transportar los residuos plásticos de regreso suele resultar demasiado caro.",
     "Los residuos que no se pueden vender ni reutilizar suelen quedarse en la orilla o se queman."
   ],
-  "loc": "Nuquí es el lugar previsto para la planta piloto. Con nuestro socio local Plástico Precioso queremos definir cómo operarla y mantenerla.",
+  "loc": "En Nuquí trabajamos con Plástico Precioso. Aquí queremos probar la planta piloto.",
   "solution": [
     "Nuestra idea",
     "De residuos plásticos",
@@ -44,7 +44,7 @@
     "Elegimos plásticos aptos que son difíciles de reciclar localmente en nuevos productos.",
     "Una trituradora reduce el plástico a trozos pequeños para calentarlos de forma uniforme.",
     "Calentamos el reactor con electricidad. Sin oxígeno, las largas cadenas moleculares del plástico se rompen en cadenas más cortas. Este proceso se llama pirólisis.",
-    "Al enfriar los vapores obtenemos aceite de pirólisis. Prevemos usar parte del gas restante en un quemador para calentar el reactor.",
+    "Al enfriarse, parte de los vapores se condensa y forma un líquido llamado aceite de pirólisis.",
     "¿Se podrá producir combustible para lanchas? Queremos analizar el aceite en el laboratorio para saber qué tratamiento necesita."
   ],
   "buttons": [
@@ -63,17 +63,17 @@
   "phases": [
     "Logrado",
     "20.000 € para el desarrollo",
-    "En diciembre de 2026, Elektrizitätswerke Schönau nos concedió una ayuda para desarrollar nuestra planta solar.",
+    "En diciembre de 2026, Elektrizitätswerke Schönau se comprometió a financiar el desarrollo.",
     "Ahora",
     "Preparación de ensayos",
-    "Preparamos los primeros análisis del aceite y el diseño de un prototipo con calefacción eléctrica. Buscamos laboratorios y talleres para los ensayos.",
+    "Diseñamos un prototipo con calefacción eléctrica. Antes de instalar paneles solares queremos medir el consumo de electricidad por lote.",
     "Objetivo",
     "Planta piloto en Nuquí",
-    "Junto con Plástico Precioso y la comunidad queremos probar en Nuquí una planta que procese pequeñas cantidades de residuos plásticos."
+    "Con Plástico Precioso y la comunidad queremos probar una planta solar en Nuquí."
   ],
   "impact": [
     "Nuestras metas",
-    "Menos plástico en la costa. Trayectos más cortos. Empleo local."
+    "Menos plástico en la costa. Trayectos más cortos. Ingresos locales."
   ],
   "join": [
     "¿Cómo puedes",
@@ -92,7 +92,7 @@
   "team": {
     "label": "Enactus Karlsruhe",
     "title": "Nuestro equipo",
-    "intro": "En Enactus Karlsruhe reunimos a estudiantes de química e ingeniería química, mecánica, eléctrica e industrial.",
+    "intro": "En BASOLA trabajamos de forma voluntaria. Estudiamos química e ingeniería química, mecánica, eléctrica e industrial.",
     "photo": "El equipo de BASOLA en el taller"
   },
   "notice": "Envío mediante FormSubmit. Privacidad",
@@ -119,7 +119,7 @@
     "title": "Actualidad",
     "prev": "Artículo anterior",
     "next": "Artículo siguiente",
-    "back": "Volver al resumen",
+    "back": "Volver a los hitos",
     "more": "Más novedades",
     "read": "Leer artículo"
   },
@@ -130,7 +130,7 @@
     "identity": "Enactus Karlsruhe · Prototipo en diseño",
     "support": "Apoyar a BASOLA",
     "places": [
-      "Nuquí es el lugar previsto para la planta piloto. Con nuestro socio local Plástico Precioso queremos definir cómo operarla y mantenerla.",
+      "En Nuquí trabajamos con Plástico Precioso. Aquí queremos probar la planta piloto.",
       "Aquí nuestro equipo de estudiantes desarrolla el modelo de la planta y prepara los primeros ensayos.",
       "La idea de BASOLA nació en Ladrilleros. Por motivos de seguridad trasladamos la planificación del proyecto piloto a Nuquí."
     ],
@@ -179,19 +179,9 @@
     ],
     "scene": [
       [
-        "En la costa del Pacífico",
-        "La lancha se va.",
-        "El plástico se queda."
-      ],
-      [
         "Nuquí",
-        "¿Y si el plástico tuviera valor",
-        "aquí mismo en la costa?"
-      ],
-      [
-        "Nuestra idea",
-        "Primero queremos obtener aceite.",
-        "¿Podremos convertirlo en combustible para lanchas?"
+        "Transportar pequeñas cantidades resulta caro.",
+        "Por eso diseñamos una planta pequeña para Nuquí."
       ]
     ],
     "result": [
@@ -206,5 +196,17 @@
       "Analizar el aceite y medir el consumo de energía",
       "Planificar la operación en Nuquí"
     ]
-  }
+  },
+  "need": "Para el primer prototipo buscamos talleres, laboratorios y personas con experiencia en el procesamiento de plásticos.",
+  "milestones": [
+    "Hitos",
+    "Compromiso de financiación de Elektrizitätswerke Schönau",
+    "Segundo puesto mundial en iTwin4Good",
+    "Segundo puesto en el concurso de ideas del KIT"
+  ],
+  "sample": [
+    "¿Qué contiene",
+    "una gota de aceite?",
+    "Queremos medir cuánta agua contienen las primeras muestras y con qué facilidad fluye el aceite. Ambos factores influyen en su tratamiento posterior."
+  ]
 }

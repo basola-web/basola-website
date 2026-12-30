@@ -1,4 +1,19 @@
-# BASOLA 18.2
+# BASOLA 19.0
+
+Die Küstenszene besteht aus dem Zitat und der Begründung für die kleine Anlage. Die Ziele folgen auf die Ölprobe. Drei Meilensteine führen zum vollständigen Archiv. Nach dem Team folgen die Möglichkeiten zur Mitarbeit und das Formular.
+
+Für die lokale Vorschau unter Windows START.cmd öffnen. Für Änderungen Node.js 24 verwenden, npm ci und npm run build ausführen. npm test prüft den Build. Für die optionalen Browsertests werden Python, Playwright und Chromium benötigt. Alte Tests mit Versionsnummern dokumentieren frühere Seitenstände.
+
+## BASOLA 18.3
+
+## Übergang vom Intro zur Startseite
+
+- Startbild und Scrollszene verwenden von Anfang an dieselbe Höhe. Die Seite lädt beide Schriften vor. Das Video lädt während des Intros vor und startet stumm mit der Freigabe des Startbilds, sofern der Browser es erlaubt.
+- Bei wiederholten Bildaussetzern blendet das Zeichen sanft aus. Bei flüssiger Darstellung öffnet es sich wie gewohnt zur Küste.
+- src/afterOpening.ts koordiniert den Start der 3D-Karte und des Wassers. Die Ersatzgrafik bleibt bis zum ersten gerenderten Bild sichtbar. Die Höhe der Wasserlinie entspricht am Anfang der Ersatzgrafik.
+- Nach dem Build misst python tests/start183.py die Positionen von Titel und Bedienelementen in Chromium. Für den Durchlauf mit Software-WebGL die Umgebungsvariable GL16 auf 1 setzen.
+
+## Version 18.2
 
 ## Kürzere zweite Seitenhälfte
 
@@ -16,7 +31,7 @@ Die Ölprobe wird schon beim Einblenden der Überschrift sichtbar. Die Animation
 ## Einstieg und Schlussbild
 
 - Zum ersten Test START.cmd mit Node.js 24 öffnen. Beim ersten direkten Besuch der Startseite fällt ein Fragment ins Wasser und wird zum Öltropfen. Das BASOLA-Zeichen öffnet sich nach rund 1,2 Sekunden zur Küste.
-- Zum erneuten Abspielen die Startseite ganz oben ohne Sprungmarke neu laden. Bei interner Navigation entfällt die dunkle Zwischenblende. Die 3D-Szene und die Scrollanimationen starten erst nach dem Intro.
+- Zum erneuten Abspielen die Startseite ganz oben ohne Sprungmarke neu laden. Bei interner Navigation entfällt die dunkle Zwischenblende. Die Scrollanimationen werden vor der Öffnung eingerichtet. Die 3D-Szene startet danach.
 - Scrollen, Tastendruck oder Berühren beenden die Sequenz sofort. Interne Wechsel, direkte Kapitelaufrufe und reduzierte Bewegung überspringen sie. Das Video startet stumm. Im erkannten Datensparmodus oder bei 2G bleibt das Standbild bis zum manuellen Start.
 - Die Startanimation verwendet lokale Vektorgrafiken und CSS. Die vorhandene Animation an der Probe und das neue Schlussbild folgen dem Scrollen. Es gibt keine zusätzliche Scrollstrecke. Die Wiedergabe funktioniert auch ohne WebGL.
 - Die Dateien src/components/Arrival18.astro, src/components/Seal18.astro und src/styles/arrival18.css steuern den Einstieg.

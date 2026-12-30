@@ -89,8 +89,8 @@ with sync_playwright() as pw:
    p.locator('.labContact').first.click()
    p.wait_for_url(root+loc+'?topic=lab#contact')
    p.wait_for_function('document.querySelector("form select").value==="testing"')
-   assert p.locator('#news .story').count()==4
-   assert p.locator('#news .story:visible').count()==4
+   assert p.locator('#news .story').count()==3
+   assert p.locator('#news .story:visible').count()==3
    for a in p.locator('.option').all():
     a.click()
     assert p.input_value('form select')==a.get_attribute('data-key')

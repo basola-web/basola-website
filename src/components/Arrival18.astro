@@ -59,17 +59,32 @@ import '../styles/arrival18.css';
   if(!root.dataset.arrival||cover.dataset.running)return;
   // A slow first layout must not consume the entire drop or logo phase.
   // Limit each jump to 50 ms, keeping the CSS timings on responsive devices.
-  setTimeout(finish,2800);
+  // If the device is dropping frames, keep the mark but avoid animating
+  // a full-screen SVG mask. The compositor can dissolve a static layer.
+  let dissolving=false;
+  function dissolve(){
+   if(!root.dataset.arrival||dissolving)return;
+   dissolving=true;
+   setTimeout(finish,600);
+   if(!cover.animate){finish();return}
+   const opacity=getComputedStyle(cover).opacity;
+   const fade=cover.animate([{opacity},{opacity:'0'}],
+    {duration:360,fill:'forwards',easing:'ease-in-out'});
+   fade.onfinish=finish;
+  }
+  setTimeout(dissolve,3200);
   const tracks=cover.getAnimations?.({subtree:true})||[];
   if(tracks.length<7){cover.dataset.running='yes';return}
   cover.dataset.running='clock';
   tracks.forEach(track=>{track.pause();track.currentTime=0});
-  let previous=performance.now(),elapsed=0;
+  let previous=performance.now(),elapsed=0,misses=0;
   function paint(now){
-   if(!root.dataset.arrival)return;
+   if(!root.dataset.arrival||dissolving)return;
+   if(now-previous>45)misses++;
    elapsed+=Math.max(0,Math.min(50,now-previous));
    previous=now;
    for(const track of tracks)track.currentTime=elapsed;
+   if(elapsed>=815 && elapsed<870 && misses>=3){dissolve();return}
    if(elapsed>=1200)finish();
    else requestAnimationFrame(paint);
   }

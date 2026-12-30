@@ -31,7 +31,7 @@ const [quote, role] = {
   </div>
   <div class="coastFrames">
     {scene.map(([place,lead,accent], i) => <Fragment>
-      {i===1 && <figure class="frame testimony">
+      {i===0 && <figure class="frame testimony">
        <p class="label">{caption}</p>
        <blockquote>{quote}</blockquote>
        <figcaption>
@@ -45,6 +45,6 @@ const [quote, role] = {
       </div>
     </Fragment>)}
   </div>
-  <div class="sceneTicks" aria-hidden="true">{[0,1,2,3].map(()=><i></i>)}</div>
+  <div class="sceneTicks" aria-hidden="true">{[0,1].map(()=><i></i>)}</div>
  </div>
 </div>

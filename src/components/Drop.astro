@@ -1,5 +1,5 @@
 ---
-const {lang}=Astro.props;
+const {lang,sample}=Astro.props;
 const copy={
  de:['Vom Entwurf zum Versuch','Der erste Tropfen','ist der Anfang.','Wie viel Öl entsteht? Was steckt darin? Und wie viel Energie braucht der Prozess? Das wollen wir mit den ersten Versuchen messen.','Die drei Versuche ansehen'],
  en:['From design to testing','The first drop','is just the beginning.','How much oil can we recover? What does it contain? How much energy does the process require? Our first tests will investigate these questions.','Explore the three tests'],
@@ -55,8 +55,8 @@ const copy={
   </svg>
   <div class="dropCopy">
    <p class="label">{copy[0]}</p>
-   <h2>{copy[1]} <em>{copy[2]}</em></h2>
-   <p class="assay">{copy[3].split(/(?<=\?)\s+/).map(part=><span>{part}{' '}</span>)}</p>
+   <h2>{sample[0]} <em>{sample[1]}</em></h2>
+   <p class="assay"><span>{sample[2]}</span></p>
    <a href={(lang==='de'?'/':'/'+lang+'/')+'lab/#tests'}>{copy[4]} <span aria-hidden="true">→</span></a>
   </div>
  </div>

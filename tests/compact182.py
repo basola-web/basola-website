@@ -27,7 +27,7 @@ with sync_playwright() as pw:
    if os.getenv('SNAPS'):p.screenshot(path='/tmp/c182'+str(w)+tag+'.jpg')
   print(w,p.evaluate("""()=>[document.documentElement.scrollHeight/innerHeight,document.querySelector('.horizons').offsetHeight/innerHeight]"""),flush=True)
   assert p.locator('.dusk16,.group16').count()==0
-  assert p.locator('#team + #contact').count()==1
+  assert p.locator('#team + #mitmachen + #contact').count()==1
   assert p.locator('#fortschritt li:last-child details').count()==3
   at('#fortschritt li:last-child','next')
   for d in p.locator('#fragen details').all():

@@ -23,9 +23,18 @@ const connection=(navigator as Navigator & {connection?:{saveData?:boolean,effec
 let wantsVideo=!motion.matches&&!connection?.saveData&&!['slow-2g','2g'].includes(connection?.effectiveType||'');
 update();
 let inView=false;
-let arriving=document.documentElement.dataset.arrival==='first';
+let opening=!!document.documentElement.dataset.arrival;
+// Buffer without compositing a moving video underneath the expanding mask.
+if(opening){
+ if(wantsVideo)video.preload='auto';
+ window.addEventListener('basola-arrived',()=>{
+  opening=false;
+  requestAnimationFrame(syncVideo);
+ },{once:true});
+}
+
 function syncVideo(){
- if(!arriving && wantsVideo && inView && !document.hidden)play();
+ if(!opening && wantsVideo && inView && !document.hidden)play();
  else video.pause();
 }
 film.onclick=()=>{wantsVideo=video.paused;syncVideo()};
@@ -108,13 +117,10 @@ showPrompt();
 
 import './cinema';
 
-function beginScene(){
- arriving=false;
- syncVideo();
- if(!motion.matches) import('./world').then(m=>m.world()).catch(()=>{});
-}
-if(arriving)window.addEventListener('basola-arrived',beginScene,{once:true});
-else beginScene();
+// Let the video start before the shared renderer. Wait for
+// the first unobstructed paint and is shared with the map.
+import { afterOpening } from './afterOpening';
+afterOpening.then(()=>{if(!motion.matches) import('./world').then(m=>m.world()).catch(()=>{})});
 
 // Keep existing single-tap links. Only the decorative preview changes.
 const offers=Array.from(document.querySelectorAll<HTMLAnchorElement>('#mitmachen .option'));
